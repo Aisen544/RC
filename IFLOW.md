@@ -166,12 +166,13 @@ mybatis.type-aliases-package=com.lv.rc.mybatis.entity
 ## 开发约定
 
 ### 代码规范
-- 使用 Java 8 语法
+- 使用 Java 17 语法
 - 遵循 Spring Boot 最佳实践
 - 使用 Lombok 简化实体类
 - Controller 层使用 `@Controller` 或 `@RestController` 注解
 - Service 层使用 `@Service` 注解
 - Mapper/Repository 层使用 `@Mapper` 或 `@Repository` 注解
+- 每次推进时同步相关文档
 
 ### 包结构约定
 ```
@@ -214,6 +215,7 @@ com.lv.rc
 - [x] Spring Boot 基础项目搭建
 - [x] 基础 Controller 示例
 - [x] Maven 依赖配置
+- [x] 适配no4j5.2.0的jdk17
 
 ### 进行中 🚧
 - [ ] 数据库设计与建表
@@ -291,7 +293,7 @@ Maven 项目配置文件，包含所有依赖项：
 ## 常见问题
 
 ### Q: 如何修改数据库连接配置？
-A: 在 `application.properties` 中添加 MySQL、Neo4j、Redis 连接配置（当前文件中尚未配置）
+A: 在 `application.properties` 中添加 MySQL、Neo4j、Redis 连接配置（当前文件中MySQL,neo4j已完成）
 
 ### Q: 如何添加新的 API 接口？
 A: 在 `com.lv.rc.controller` 包下创建新的 Controller 类，使用 `@RestController` 或 `@Controller` 注解
@@ -317,5 +319,5 @@ A: 爬虫使用 Python 开发，需单独安装 Python 环境和依赖，然后�
 ---
 
 **最后更新时间**: 2025-01-08  
-**文档版本**: v1.0  
+**文档版本**: v1.2 
 **项目状态**: 基础框架搭建阶段
