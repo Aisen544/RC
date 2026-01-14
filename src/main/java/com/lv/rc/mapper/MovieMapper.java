@@ -1,0 +1,75 @@
+package com.lv.rc.mapper;
+
+import com.lv.rc.entity.Movie;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+/**
+ * 电影Mapper接口
+ */
+@Mapper
+public interface MovieMapper {
+
+    /**
+     * 根据ID查询电影
+     */
+    Movie findById(@Param("id") Integer id);
+
+    /**
+     * 根据标题模糊查询电影
+     */
+    List<Movie> findByTitleLike(@Param("title") String title);
+
+    /**
+     * 插入电影
+     */
+    int insert(Movie movie);
+
+    /**
+     * 更新电影
+     */
+    int update(Movie movie);
+
+    /**
+     * 删除电影
+     */
+    int deleteById(@Param("id") Integer id);
+
+    /**
+     * 查询所有电影
+     */
+    List<Movie> findAll();
+
+    /**
+     * 分页查询电影
+     */
+    List<Movie> findByPage(@Param("offset") int offset, @Param("limit") int limit);
+
+    /**
+     * 统计电影总数
+     */
+    int count();
+
+    /**
+     * 根据数据来源查询电影
+     */
+    List<Movie> findBySource(@Param("source") String source);
+
+    /**
+     * 查询指定时间后爬取的电影
+     */
+    List<Movie> findMoviesCrawledSince(@Param("since") LocalDateTime since);
+
+    /**
+     * 查询评分最高的新电影
+     */
+    List<Movie> findPopularNewMovies(@Param("limit") int limit);
+
+    /**
+     * 更新电影评分
+     */
+    int updateRating(@Param("id") Integer id, @Param("rating") Double rating, @Param("count") Integer count);
+}

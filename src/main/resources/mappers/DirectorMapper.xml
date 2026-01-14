@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lv.rc.mapper.DirectorMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="DirectorResultMap" type="com.lv.rc.entity.Director">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="birthDate" column="birth_date"/>
+        <result property="nationality" column="nationality"/>
+        <result property="bio" column="bio"/>
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, name, birth_date, nationality, bio
+    </sql>
+
+    <!-- 根据ID查询导演 -->
+    <select id="findById" resultMap="DirectorResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `director`
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据姓名查询导演 -->
+    <select id="findByName" resultMap="DirectorResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `director`
+        WHERE name = #{name}
+        LIMIT 1
+    </select>
+
+    <!-- 插入导演 -->
+    <insert id="insert" parameterType="com.lv.rc.entity.Director" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `director`
+        (name, birth_date, nationality, bio)
+        VALUES
+        (#{name}, #{birthDate}, #{nationality}, #{bio})
+    </insert>
+
+    <!-- 更新导演 -->
+    <update id="update" parameterType="com.lv.rc.entity.Director">
+        UPDATE `director`
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="birthDate != null">birth_date = #{birthDate},</if>
+            <if test="nationality != null">nationality = #{nationality},</if>
+            <if test="bio != null">bio = #{bio},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除导演 -->
+    <delete id="deleteById">
+        DELETE FROM `director`
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 查询所有导演 -->
+    <select id="findAll" resultMap="DirectorResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `director`
+        ORDER BY name
+    </select>
+
+    <!-- 查询电影的导演 -->
+    <select id="findByMovieId" resultMap="DirectorResultMap">
+        SELECT
+        d.id, d.name, d.birth_date, d.nationality, d.bio, md.`order`
+        FROM `director` d
+        INNER JOIN `movie_director` md ON d.id = md.director_id
+        WHERE md.movie_id = #{movieId}
+        ORDER BY md.`order`
+    </select>
+
+    <!-- 批量插入电影导演关联 -->
+    <insert id="batchInsertMovieDirector">
+        INSERT INTO `movie_director`
+        (movie_id, director_id, `order`)
+        VALUES
+        <foreach collection="directorIds" item="directorId" separator=",">
+            (#{movieId}, #{directorId}, 0)
+        </foreach>
+    </insert>
+
+</mapper>

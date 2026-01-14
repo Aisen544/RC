@@ -215,19 +215,27 @@ com.lv.rc
 - [x] Spring Boot 基础项目搭建
 - [x] 基础 Controller 示例
 - [x] Maven 依赖配置
-- [x] 适配no4j5.2.0的jdk17
+- [x] 适配 Neo4j 5.2.0 的 JDK 17
+- [x] MySQL 数据库表结构设计（9张核心表）
+- [x] SQL 建表脚本创建（schema.sql）
+- [x] Entity 实体类实现（User, Movie, Rating, Genre, Director, Actor）
+- [x] MyBatis Mapper 接口实现（6个Mapper）
+- [x] Neo4j 节点类实现（5个Node）
+- [x] Neo4j Repository 接口实现（MovieRepository）
 
 ### 进行中 🚧
-- [ ] 数据库设计与建表
+- [ ] MyBatis XML 映射文件编写
 - [ ] MovieLens 数据集导入
-- [ ] Neo4j 知识图谱设计
+- [ ] Redis 环境配置
+- [ ] Neo4j 环境配置
 
 ### 待开发 📋
+- [ ] Service 业务层实现
+- [ ] Controller 接口实现
 - [ ] 协同过滤算法实现
 - [ ] 知识图谱推荐算法
 - [ ] 新片爬虫开发
 - [ ] 新片推荐算法
-- [ ] RESTful API 接口开发
 - [ ] 前端界面开发
 - [ ] 系统测试与优化
 

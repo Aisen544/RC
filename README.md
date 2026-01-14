@@ -110,7 +110,7 @@ python scheduler.py
 
 ## 开发进度
 
-当前开发阶段：**基础框架搭建** 🚧
+当前开发阶段：**数据库设计与实体类开发** 🚧
 
 已完成任务：
 - [x] 项目结构规划
@@ -118,22 +118,29 @@ python scheduler.py
 - [x] 文档框架搭建
 - [x] Spring Boot 基础项目搭建
 - [x] Maven 依赖配置（使用 mahout-math:0.13.0）
-- [x] Java 编译器配置
+- [x] Java 编译器配置（Java 17）
 - [x] 项目构建成功
 - [x] 数据库环境检查（MySQL 8.0.41 已安装）
+- [x] MySQL 数据库表结构设计（9张核心表）
+- [x] SQL 建表脚本创建（schema.sql）
+- [x] Entity 实体类实现（User, Movie, Rating, Genre, Director, Actor）
+- [x] MyBatis Mapper 接口实现（6个Mapper）
+- [x] Neo4j 节点类实现（5个Node）
+- [x] Neo4j Repository 接口实现（MovieRepository）
 
 进行中任务：
-- [ ] Redis 6.x 安装
-- [ ] Neo4j 4.4 安装
-- [ ] 数据库设计与建表
-- [ ] 配置 Spring Boot 数据库连接
+- [ ] Redis 6.x 安装与配置
+- [ ] Neo4j 4.4 安装与配置
+- [ ] MyBatis XML 映射文件编写
+- [ ] 导入 MovieLens 数据集
 
 待办任务：
-- [ ] 创建数据库 SQL 脚本文件
-- [ ] 实现基础 Entity 实体类
-- [ ] 实现基础 Mapper/Repository 接口
 - [ ] 实现基础 Service 业务层
 - [ ] 实现基础 Controller 接口
+- [ ] 协同过滤算法实现
+- [ ] 知识图谱推荐算法实现
+- [ ] 新片爬虫开发
+- [ ] 前端界面开发
 
 详细开发日志请参考：[开发日志.md](docs/开发日志.md)
 

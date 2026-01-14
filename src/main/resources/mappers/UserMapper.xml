@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lv.rc.mapper.UserMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="UserResultMap" type="com.lv.rc.entity.User">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="email" column="email"/>
+        <result property="nickname" column="nickname"/>
+        <result property="avatar" column="avatar"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, username, password, email, nickname, avatar, created_at, updated_at
+    </sql>
+
+    <!-- 根据ID查询用户 -->
+    <select id="findById" resultMap="UserResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `user`
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据用户名查询用户 -->
+    <select id="findByUsername" resultMap="UserResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `user`
+        WHERE username = #{username}
+    </select>
+
+    <!-- 根据邮箱查询用户 -->
+    <select id="findByEmail" resultMap="UserResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `user`
+        WHERE email = #{email}
+    </select>
+
+    <!-- 插入用户 -->
+    <insert id="insert" parameterType="com.lv.rc.entity.User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `user`
+        (username, password, email, nickname, avatar, created_at, updated_at)
+        VALUES
+        (#{username}, #{password}, #{email}, #{nickname}, #{avatar}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新用户 -->
+    <update id="update" parameterType="com.lv.rc.entity.User">
+        UPDATE `user`
+        <set>
+            <if test="username != null">username = #{username},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="nickname != null">nickname = #{nickname},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            updated_at = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除用户 -->
+    <delete id="deleteById">
+        DELETE FROM `user`
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 查询所有用户 -->
+    <select id="findAll" resultMap="UserResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `user`
+        ORDER BY created_at DESC
+    </select>
+
+    <!-- 统计用户总数 -->
+    <select id="count" resultType="int">
+        SELECT COUNT(*)
+        FROM `user`
+    </select>
+
+</mapper>

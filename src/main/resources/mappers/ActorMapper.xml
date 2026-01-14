@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lv.rc.mapper.ActorMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="ActorResultMap" type="com.lv.rc.entity.Actor">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="birthDate" column="birth_date"/>
+        <result property="nationality" column="nationality"/>
+        <result property="gender" column="gender"/>
+        <result property="bio" column="bio"/>
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, name, birth_date, nationality, gender, bio
+    </sql>
+
+    <!-- 根据ID查询演员 -->
+    <select id="findById" resultMap="ActorResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `actor`
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据姓名查询演员 -->
+    <select id="findByName" resultMap="ActorResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `actor`
+        WHERE name = #{name}
+        LIMIT 1
+    </select>
+
+    <!-- 插入演员 -->
+    <insert id="insert" parameterType="com.lv.rc.entity.Actor" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `actor`
+        (name, birth_date, nationality, gender, bio)
+        VALUES
+        (#{name}, #{birthDate}, #{nationality}, #{gender}, #{bio})
+    </insert>
+
+    <!-- 更新演员 -->
+    <update id="update" parameterType="com.lv.rc.entity.Actor">
+        UPDATE `actor`
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="birthDate != null">birth_date = #{birthDate},</if>
+            <if test="nationality != null">nationality = #{nationality},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="bio != null">bio = #{bio},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除演员 -->
+    <delete id="deleteById">
+        DELETE FROM `actor`
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 查询所有演员 -->
+    <select id="findAll" resultMap="ActorResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `actor`
+        ORDER BY name
+    </select>
+
+    <!-- 查询电影的演员 -->
+    <select id="findByMovieId" resultMap="ActorResultMap">
+        SELECT
+        a.id, a.name, a.birth_date, a.nationality, a.gender, a.bio,
+        ma.character_name, ma.`order`
+        FROM `actor` a
+        INNER JOIN `movie_actor` ma ON a.id = ma.actor_id
+        WHERE ma.movie_id = #{movieId}
+        ORDER BY ma.`order`
+    </select>
+
+    <!-- 批量插入电影演员关联 -->
+    <insert id="batchInsertMovieActor">
+        INSERT INTO `movie_actor`
+        (movie_id, actor_id, character_name, `order`)
+        VALUES
+        <foreach collection="actorIds" item="actorId" separator=",">
+            (#{movieId}, #{actorId}, NULL, 0)
+        </foreach>
+    </insert>
+
+</mapper>

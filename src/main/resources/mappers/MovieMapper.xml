@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lv.rc.mapper.MovieMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="MovieResultMap" type="com.lv.rc.entity.Movie">
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="releaseDate" column="release_date"/>
+        <result property="runtime" column="runtime"/>
+        <result property="rating" column="rating"/>
+        <result property="ratingCount" column="rating_count"/>
+        <result property="posterUrl" column="poster_url"/>
+        <result property="overview" column="overview"/>
+        <result property="source" column="source"/>
+        <result property="importedAt" column="imported_at"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, title, release_date, runtime, rating, rating_count, poster_url, overview,
+        source, imported_at, created_at, updated_at
+    </sql>
+
+    <!-- 根据ID查询电影 -->
+    <select id="findById" resultMap="MovieResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `movie`
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据标题模糊查询电影 -->
+    <select id="findByTitleLike" resultMap="MovieResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `movie`
+        WHERE title LIKE CONCAT('%', #{title}, '%')
+        ORDER BY rating DESC
+        LIMIT 50
+    </select>
+
+    <!-- 插入电影 -->
+    <insert id="insert" parameterType="com.lv.rc.entity.Movie" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `movie`
+        (title, release_date, runtime, rating, rating_count, poster_url, overview, source, imported_at, created_at, updated_at)
+        VALUES
+        (#{title}, #{releaseDate}, #{runtime}, #{rating}, #{ratingCount}, #{posterUrl}, #{overview},
+         #{source}, NOW(), NOW(), NOW())
+    </insert>
+
+    <!-- 更新电影 -->
+    <update id="update" parameterType="com.lv.rc.entity.Movie">
+        UPDATE `movie`
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="releaseDate != null">release_date = #{releaseDate},</if>
+            <if test="runtime != null">runtime = #{runtime},</if>
+            <if test="rating != null">rating = #{rating},</if>
+            <if test="ratingCount != null">rating_count = #{ratingCount},</if>
+            <if test="posterUrl != null">poster_url = #{posterUrl},</if>
+            <if test="overview != null">overview = #{overview},</if>
+            <if test="source != null">source = #{source},</if>
+            updated_at = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除电影 -->
+    <delete id="deleteById">
+        DELETE FROM `movie`
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 查询所有电影 -->
+    <select id="findAll" resultMap="MovieResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `movie`
+        ORDER BY rating DESC, release_date DESC
+    </select>
+
+    <!-- 分页查询电影 -->
+    <select id="findByPage" resultMap="MovieResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `movie`
+        ORDER BY rating DESC, release_date DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 统计电影总数 -->
+    <select id="count" resultType="int">
+        SELECT COUNT(*)
+        FROM `movie`
+    </select>
+
+    <!-- 根据数据来源查询电影 -->
+    <select id="findBySource" resultMap="MovieResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `movie`
+        WHERE source = #{source}
+        ORDER BY imported_at DESC
+    </select>
+
+    <!-- 查询指定时间后爬取的电影 -->
+    <select id="findMoviesCrawledSince" resultMap="MovieResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `movie`
+        WHERE source = 'crawler'
+          AND imported_at >= #{since}
+        ORDER BY imported_at DESC
+    </select>
+
+    <!-- 查询评分最高的新电影 -->
+    <select id="findPopularNewMovies" resultMap="MovieResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `movie`
+        WHERE source = 'crawler'
+          AND rating_count > 0
+        ORDER BY rating DESC, rating_count DESC
+        LIMIT #{limit}
+    </select>
+
+    <!-- 更新电影评分 -->
+    <update id="updateRating">
+        UPDATE `movie`
+        SET rating = #{rating},
+            rating_count = #{count},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>

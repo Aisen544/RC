@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lv.rc.mapper.RatingMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="RatingResultMap" type="com.lv.rc.entity.Rating">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="movieId" column="movie_id"/>
+        <result property="rating" column="rating"/>
+        <result property="timestamp" column="timestamp"/>
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, user_id, movie_id, rating, timestamp
+    </sql>
+
+    <!-- 根据ID查询评分 -->
+    <select id="findById" resultMap="RatingResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `rating`
+        WHERE id = #{id}
+    </select>
+
+    <!-- 查询用户对某部电影的评分 -->
+    <select id="findByUserAndMovie" resultMap="RatingResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `rating`
+        WHERE user_id = #{userId}
+          AND movie_id = #{movieId}
+    </select>
+
+    <!-- 插入评分 -->
+    <insert id="insert" parameterType="com.lv.rc.entity.Rating" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `rating`
+        (user_id, movie_id, rating, timestamp)
+        VALUES
+        (#{userId}, #{movieId}, #{rating}, NOW())
+    </insert>
+
+    <!-- 更新评分 -->
+    <update id="update" parameterType="com.lv.rc.entity.Rating">
+        UPDATE `rating`
+        SET rating = #{rating},
+            timestamp = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除评分 -->
+    <delete id="deleteById">
+        DELETE FROM `rating`
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 查询某用户的所有评分 -->
+    <select id="findByUserId" resultMap="RatingResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `rating`
+        WHERE user_id = #{userId}
+        ORDER BY timestamp DESC
+    </select>
+
+    <!-- 查询某电影的所有评分 -->
+    <select id="findByMovieId" resultMap="RatingResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `rating`
+        WHERE movie_id = #{movieId}
+        ORDER BY timestamp DESC
+    </select>
+
+    <!-- 获取用户评分最高的N部电影 -->
+    <select id="getTopRatingsByUser" resultMap="RatingResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `rating`
+        WHERE user_id = #{userId}
+        ORDER BY rating DESC, timestamp DESC
+        LIMIT #{limit}
+    </select>
+
+    <!-- 统计用户评分数量 -->
+    <select id="countByUserId" resultType="int">
+        SELECT COUNT(*)
+        FROM `rating`
+        WHERE user_id = #{userId}
+    </select>
+
+    <!-- 统计电影评分数量 -->
+    <select id="countByMovieId" resultType="int">
+        SELECT COUNT(*)
+        FROM `rating`
+        WHERE movie_id = #{movieId}
+    </select>
+
+    <!-- 计算电影平均评分 -->
+    <select id="getAverageRating" resultType="java.lang.Double">
+        SELECT AVG(rating)
+        FROM `rating`
+        WHERE movie_id = #{movieId}
+    </select>
+
+    <!-- 批量插入评分 -->
+    <insert id="batchInsert" parameterType="java.util.List" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `rating`
+        (user_id, movie_id, rating, timestamp)
+        VALUES
+        <foreach collection="ratings" item="item" separator=",">
+            (#{item.userId}, #{item.movieId}, #{item.rating}, NOW())
+        </foreach>
+    </insert>
+
+</mapper>

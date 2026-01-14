@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lv.rc.mapper.GenreMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="GenreResultMap" type="com.lv.rc.entity.Genre">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="description" column="description"/>
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, name, description
+    </sql>
+
+    <!-- 根据ID查询类型 -->
+    <select id="findById" resultMap="GenreResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `genre`
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据名称查询类型 -->
+    <select id="findByName" resultMap="GenreResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `genre`
+        WHERE name = #{name}
+    </select>
+
+    <!-- 插入类型 -->
+    <insert id="insert" parameterType="com.lv.rc.entity.Genre" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `genre`
+        (name, description)
+        VALUES
+        (#{name}, #{description})
+    </insert>
+
+    <!-- 更新类型 -->
+    <update id="update" parameterType="com.lv.rc.entity.Genre">
+        UPDATE `genre`
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除类型 -->
+    <delete id="deleteById">
+        DELETE FROM `genre`
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 查询所有类型 -->
+    <select id="findAll" resultMap="GenreResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `genre`
+        ORDER BY name
+    </select>
+
+    <!-- 查询电影的类型 -->
+    <select id="findByMovieId" resultMap="GenreResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `genre` g
+        INNER JOIN `movie_genre` mg ON g.id = mg.genre_id
+        WHERE mg.movie_id = #{movieId}
+        ORDER BY g.name
+    </select>
+
+    <!-- 批量插入电影类型关联 -->
+    <insert id="batchInsertMovieGenre">
+        INSERT INTO `movie_genre`
+        (movie_id, genre_id)
+        VALUES
+        <foreach collection="genreIds" item="genreId" separator=",">
+            (#{movieId}, #{genreId})
+        </foreach>
+    </insert>
+
+</mapper>
