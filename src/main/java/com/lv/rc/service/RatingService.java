@@ -46,6 +46,16 @@ public interface RatingService {
     List<Rating> findByMovieId(Integer movieId);
 
     /**
+     * 查询所有评分
+     */
+    List<Rating> findAll();
+
+    /**
+     * 获取所有用户ID
+     */
+    List<Integer> getAllUserIds();
+
+    /**
      * 获取用户评分最高的N部电影
      */
     List<Rating> getTopRatingsByUser(Integer userId, int limit);

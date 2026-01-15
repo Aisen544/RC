@@ -62,6 +62,11 @@ public class MovieServiceImpl implements MovieService {
     }
 
     @Override
+    public List<Integer> getAllMovieIds() {
+        return movieMapper.getAllMovieIds();
+    }
+
+    @Override
     public List<Movie> findByPage(int offset, int limit) {
         return movieMapper.findByPage(offset, limit);
     }

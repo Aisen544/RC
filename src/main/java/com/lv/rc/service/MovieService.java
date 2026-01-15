@@ -42,6 +42,11 @@ public interface MovieService {
     List<Movie> findAll();
 
     /**
+     * 获取所有电影ID
+     */
+    List<Integer> getAllMovieIds();
+
+    /**
      * 分页查询电影
      */
     List<Movie> findByPage(int offset, int limit);

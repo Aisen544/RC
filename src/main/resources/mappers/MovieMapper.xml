@@ -84,6 +84,13 @@
         ORDER BY rating DESC, release_date DESC
     </select>
 
+    <!-- 获取所有电影ID -->
+    <select id="getAllMovieIds" resultType="java.lang.Integer">
+        SELECT id
+        FROM `movie`
+        ORDER BY id
+    </select>
+
     <!-- 分页查询电影 -->
     <select id="findByPage" resultMap="MovieResultMap">
         SELECT

@@ -48,6 +48,16 @@ public interface RatingMapper {
     List<Rating> findByMovieId(@Param("movieId") Integer movieId);
 
     /**
+     * 查询所有评分
+     */
+    List<Rating> findAll();
+
+    /**
+     * 获取所有用户ID
+     */
+    List<Integer> getAllUserIds();
+
+    /**
      * 获取用户评分最高的N部电影
      */
     List<Rating> getTopRatingsByUser(@Param("userId") Integer userId, @Param("limit") int limit);

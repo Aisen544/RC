@@ -75,6 +75,21 @@
         ORDER BY timestamp DESC
     </select>
 
+    <!-- 查询所有评分 -->
+    <select id="findAll" resultMap="RatingResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `rating`
+        ORDER BY timestamp DESC
+    </select>
+
+    <!-- 获取所有用户ID -->
+    <select id="getAllUserIds" resultType="java.lang.Integer">
+        SELECT DISTINCT user_id
+        FROM `rating`
+        ORDER BY user_id
+    </select>
+
     <!-- 获取用户评分最高的N部电影 -->
     <select id="getTopRatingsByUser" resultMap="RatingResultMap">
         SELECT

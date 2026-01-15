@@ -213,27 +213,32 @@ com.lv.rc
 - [x] 项目结构规划
 - [x] 技术栈选型
 - [x] Spring Boot 基础项目搭建
-- [x] 基础 Controller 示例
 - [x] Maven 依赖配置
 - [x] 适配 Neo4j 5.2.0 的 JDK 17
 - [x] MySQL 数据库表结构设计（9张核心表）
 - [x] SQL 建表脚本创建（schema.sql）
+- [x] 测试数据导入（20用户/20电影/225评分）
 - [x] Entity 实体类实现（User, Movie, Rating, Genre, Director, Actor）
 - [x] MyBatis Mapper 接口实现（6个Mapper）
+- [x] MyBatis XML 映射文件实现（6个XML）
 - [x] Neo4j 节点类实现（5个Node）
 - [x] Neo4j Repository 接口实现（MovieRepository）
+- [x] Service 业务层实现（6个Service）
+- [x] Controller 接口实现（5个Controller）
+- [x] 统一响应格式（Result）
+- [x] 全局异常处理（GlobalExceptionHandler）
+- [x] Spring Security 配置
+- [x] 协同过滤算法实现（ItemCF + UserCF）
+- [x] 混合推荐策略实现
+- [x] 推荐算法测试通过
 
 ### 进行中 🚧
-- [ ] MyBatis XML 映射文件编写
-- [ ] MovieLens 数据集导入
+- [ ] 知识图谱数据导入
+- [ ] 知识图谱推荐算法实现
 - [ ] Redis 环境配置
 - [ ] Neo4j 环境配置
 
 ### 待开发 📋
-- [ ] Service 业务层实现
-- [ ] Controller 接口实现
-- [ ] 协同过滤算法实现
-- [ ] 知识图谱推荐算法
 - [ ] 新片爬虫开发
 - [ ] 新片推荐算法
 - [ ] 前端界面开发
@@ -326,6 +331,6 @@ A: 爬虫使用 Python 开发，需单独安装 Python 环境和依赖，然后�
 
 ---
 
-**最后更新时间**: 2025-01-08  
-**文档版本**: v1.2 
-**项目状态**: 基础框架搭建阶段
+**最后更新时间**: 2026-01-15
+**文档版本**: v2.0
+**项目状态**: 核心算法实现与测试完成

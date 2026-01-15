@@ -88,6 +88,16 @@ public class RatingServiceImpl implements RatingService {
     }
 
     @Override
+    public List<Rating> findAll() {
+        return ratingMapper.findAll();
+    }
+
+    @Override
+    public List<Integer> getAllUserIds() {
+        return ratingMapper.getAllUserIds();
+    }
+
+    @Override
     public List<Rating> getTopRatingsByUser(Integer userId, int limit) {
         return ratingMapper.getTopRatingsByUser(userId, limit);
     }

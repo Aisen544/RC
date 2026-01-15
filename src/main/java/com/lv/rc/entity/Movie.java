@@ -75,4 +75,9 @@ public class Movie {
      * 更新时间
      */
     private LocalDateTime updatedAt;
+
+    /**
+     * 推荐权重（用于推荐排序）
+     */
+    private Double priority;
 }

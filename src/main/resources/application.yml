@@ -11,6 +11,11 @@ spring:
   application:
     name: rc-movie-recommendation
 
+  # MVC 配置（解决 Swagger 兼容性问题）
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
   # MySQL 数据源配置
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
