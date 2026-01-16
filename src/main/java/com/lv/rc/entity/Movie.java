@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * 电影实体类
@@ -80,4 +81,19 @@ public class Movie {
      * 推荐权重（用于推荐排序）
      */
     private Double priority;
+
+    /**
+     * 导演列表（用于知识图谱推荐）
+     */
+    private List<String> directors;
+
+    /**
+     * 演员列表（用于知识图谱推荐）
+     */
+    private List<String> actors;
+
+    /**
+     * 类型列表（用于知识图谱推荐）
+     */
+    private List<String> genres;
 }

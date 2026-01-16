@@ -5,14 +5,14 @@
 这是一个基于 Spring Boot 的智能电影推荐系统，结合协同过滤算法、知识图谱和实时新片爬取功能。该系统旨在解决传统推荐系统只能推荐历史电影的问题，通过实时爬取最新上映电影并提供个性化推荐，显著提升用户体验和系统实用价值。
 
 **项目类型**: Java 后端项目（Spring Boot 应用）  
-**开发阶段**: 基础框架搭建阶段 🚧  
+**开发阶段**: 核心算法实现与测试完成 ✅  
 **主要目标**: 构建一个融合多种推荐算法的智能电影推荐系统
 
 ## 技术栈
 
 ### 后端技术
-- **框架**: Spring Boot 2.6.13
-- **语言**: Java 8
+- **框架**: Spring Boot 2.7.13
+- **语言**: Java 17
 - **构建工具**: Maven
 - **数据库**:
   - MySQL 8.0（关系数据存储）
@@ -51,23 +51,31 @@ F:\JavaWEB\RC\
 │   │   │       └───lv\
 │   │   │           └───rc\
 │   │   │               ├───RcApplication.java          # Spring Boot 主应用类
-│   │   │               └───demos\
-│   │   │                   └───web\
-│   │   │                       ├───BasicController.java      # 基础控制器示例
-│   │   │                       ├───PathVariableController.java # 路径变量控制器示例
-│   │   │                       └───User.java                  # 用户实体示例
+│   │   │               ├───algorithm\                  # 推荐算法
+│   │   │               │   ├───ItemBasedCF.java        # 基于物品的协同过滤
+│   │   │               │   ├───UserBasedCF.java        # 基于用户的协同过滤
+│   │   │               │   └───KnowledgeGraphRecommendation.java  # 知识图谱推荐
+│   │   │               ├───config\                     # 配置类
+│   │   │               ├───controller\                 # 控制器层
+│   │   │               ├───dto\                        # 数据传输对象
+│   │   │               ├───entity\                     # 实体类
+│   │   │               ├───exception\                  # 异常处理
+│   │   │               ├───mapper\                     # MyBatis Mapper
+│   │   │               ├───neo4j\                      # Neo4j 节点类
+│   │   │               ├───repository\                 # Neo4j Repository
+│   │   │               ├───service\                    # 服务层
+│   │   │               └───util\                       # 工具类
 │   │   └───resources\
-│   │       ├───application.properties           # 应用配置文件
-│   │       └───static\
-│   │           └───index.html                  # 静态页面示例
+│   │       ├───application.yml           # 应用配置文件
+│   │       ├───db\                        # 数据库脚本
+│   │       │   ├───schema.sql            # 建表脚本
+│   │       │   ├───test_data.sql         # 测试数据
+│   │       │   └───add_directors_actors.sql  # 导演演员数据
+│   │       └───mappers\                   # MyBatis XML 映射
 │   └───test\
-│       └───java\
-│           └───com\
-│               └───lv\
-│                   └───rc\
-│                       └───RcApplicationTests.java  # 测试类
 ├───pom.xml                                    # Maven 项目配置文件
 ├───README.md                                  # 项目说明文档
+├───PROJECT_TODO.md                            # 项目进度规划
 ├───智能电影推荐系统设计文档.md                 # 详细设计文档
 ├───创新方案-实时新片推荐系统.md               # 创新方案文档
 └───.gitignore                                 # Git 忽略配置
@@ -76,7 +84,7 @@ F:\JavaWEB\RC\
 ## 构建和运行
 
 ### 环境要求
-- JDK 8+
+- JDK 17+
 - Maven 3.6+
 - MySQL 8.0
 - Neo4j 4.4
@@ -85,7 +93,6 @@ F:\JavaWEB\RC\
 - Node.js 16+（用于前端）
 
 ### 构建项目
-
 ```bash
 # 编译项目
 mvn clean compile
@@ -98,67 +105,49 @@ mvn clean package -DskipTests
 ```
 
 ### 运行项目
-
 ```bash
 # 使用 Maven 运行
 mvn spring-boot:run
 
-# 使用 Java 运行打包后的 JAR
-java -jar target/RC-0.0.1-SNAPSHOT.jar
+# 使用 Java 17 运行打包后的 JAR
+"C:\Users\Aisen\.jdks\corretto-17.0.12\bin\java.exe" -jar target/RC-0.0.1-SNAPSHOT.jar
 ```
 
-### 测试项目
-
+### 数据库初始化
 ```bash
-# 运行所有测试
-mvn test
+# 创建数据库并执行建表脚本
+mysql -u root -p123456 < src/main/resources/db/schema.sql
 
-# 运行特定测试类
-mvn test -Dtest=RcApplicationTests
+# 执行测试数据脚本
+mysql -u root -p123456 rc_movie < src/main/resources/db/test_data.sql
+
+# 执行导演、演员和关联数据脚本
+mysql -u root -p123456 rc_movie < src/main/resources/db/add_directors_actors.sql
 ```
 
 ### 应用配置
-
-应用运行在端口 `8080`，可在 `application.properties` 中修改：
-
-```properties
-# 应用服务 WEB 访问端口
-server.port=8080
-
-# MyBatis 配置
-mybatis.mapper-locations=classpath:mappers/*xml
-mybatis.type-aliases-package=com.lv.rc.mybatis.entity
-```
-
-### 访问示例接口
-
-项目启动后，可以访问以下示例接口：
-
-- `http://127.0.0.1:8080/hello?name=lisi` - Hello 接口
-- `http://127.0.0.1:8080/user` - 获取用户信息
-- `http://127.0.0.1:8080/html` - 静态页面
-- `http://127.0.0.1:8080/user/123/roles/222` - 路径变量示例
+应用运行在端口 `8080`，可在 `application.yml` 中修改。
 
 ## 核心功能模块
 
-### 1. 协同过滤推荐（计划中）
+### 1. 协同过滤推荐（已完成 ✅）
 - **User-based CF**: 基于用户的协同过滤
 - **Item-based CF**: 基于物品的协同过滤
 - 使用 Apache Mahout 库实现
 
-### 2. 知识图谱推荐（计划中）
-- 基于导演关系推荐
-- 基于演员关系推荐
-- 基于类型关系推荐
-- 使用 Neo4j 图数据库
+### 2. 知识图谱推荐（已完成 ✅）
+- 基于导演关系推荐（权重 0.4）
+- 基于演员关系推荐（权重 0.3）
+- 基于类型关系推荐（权重 0.3）
+- 使用 MySQL 数据库查询
 
-### 3. 新片推荐（创新点，计划中）
+### 3. 新片推荐（创新点，计划中 📋）
 - 实时爬取豆瓣新上映电影
 - 基于用户历史偏好匹配新片
 - 知识图谱关系推荐
 - 使用 Python 爬虫 + Spring Boot 集成
 
-### 4. 混合推荐策略（计划中）
+### 4. 混合推荐策略（已完成 ✅）
 - 融合协同过滤和知识图谱推荐
 - 动态权重调整
 - 多样化推荐
@@ -185,8 +174,8 @@ com.lv.rc
 ├── dto/             # 数据传输对象
 ├── config/          # 配置类
 ├── util/            # 工具类
-├── crawler/         # 爬虫相关（新增）
-└── algorithm/       # 推荐算法（新增）
+├── algorithm/       # 推荐算法
+└── exception/       # 异常处理
 ```
 
 ### API 接口规范
@@ -214,29 +203,29 @@ com.lv.rc
 - [x] 技术栈选型
 - [x] Spring Boot 基础项目搭建
 - [x] Maven 依赖配置
-- [x] 适配 Neo4j 5.2.0 的 JDK 17
 - [x] MySQL 数据库表结构设计（9张核心表）
 - [x] SQL 建表脚本创建（schema.sql）
 - [x] 测试数据导入（20用户/20电影/225评分）
+- [x] 导演、演员和关联数据导入（20导演/40演员）
 - [x] Entity 实体类实现（User, Movie, Rating, Genre, Director, Actor）
 - [x] MyBatis Mapper 接口实现（6个Mapper）
 - [x] MyBatis XML 映射文件实现（6个XML）
 - [x] Neo4j 节点类实现（5个Node）
 - [x] Neo4j Repository 接口实现（MovieRepository）
 - [x] Service 业务层实现（6个Service）
-- [x] Controller 接口实现（5个Controller）
+- [x] Controller 接口实现（6个Controller）
 - [x] 统一响应格式（Result）
 - [x] 全局异常处理（GlobalExceptionHandler）
-- [x] Spring Security 配置
+- [x] Spring Security 配置（允许所有请求）
 - [x] 协同过滤算法实现（ItemCF + UserCF）
+- [x] 知识图谱推荐算法实现
 - [x] 混合推荐策略实现
+- [x] MovieServiceImpl 优化（移除模拟数据，使用真实查询）
 - [x] 推荐算法测试通过
 
 ### 进行中 🚧
-- [ ] 知识图谱数据导入
-- [ ] 知识图谱推荐算法实现
+- [ ] 知识图谱数据导入到 Neo4j
 - [ ] Redis 环境配置
-- [ ] Neo4j 环境配置
 
 ### 待开发 📋
 - [ ] 新片爬虫开发
@@ -253,10 +242,10 @@ com.lv.rc
 - 时间衰减因子
 
 ### 知识图谱推荐
-- 基于 Neo4j 图数据库
-- Cypher 查询语言
+- 基于导演关系推荐（权重 0.4）
+- 基于演员关系推荐（权重 0.3）
+- 基于类型关系推荐（权重 0.3）
 - 多维度关系权重融合
-- 图路径推荐算法
 
 ### 新片推荐算法（创新点）
 - 爬虫数据源：豆瓣、IMDb
@@ -273,11 +262,12 @@ Maven 项目配置文件，包含所有依赖项：
 - Apache Mahout 推荐算法库
 - Hutool、Gson 工具库
 
-### application.properties
+### application.yml
 应用配置文件：
 - 服务器端口配置
 - MyBatis 映射文件位置
 - 实体类包路径配置
+- MySQL、Neo4j、Redis 连接配置
 
 ### 智能电影推荐系统设计文档.md
 详细的系统设计文档，包含：
@@ -306,7 +296,7 @@ Maven 项目配置文件，包含所有依赖项：
 ## 常见问题
 
 ### Q: 如何修改数据库连接配置？
-A: 在 `application.properties` 中添加 MySQL、Neo4j、Redis 连接配置（当前文件中MySQL,neo4j已完成）
+A: 在 `application.yml` 中修改 MySQL、Neo4j、Redis 连接配置
 
 ### Q: 如何添加新的 API 接口？
 A: 在 `com.lv.rc.controller` 包下创建新的 Controller 类，使用 `@RestController` 或 `@Controller` 注解
@@ -327,10 +317,10 @@ A: 爬虫使用 Python 开发，需单独安装 Python 环境和依赖，然后�
 ## 联系方式
 
 - 项目负责人：ALE
-- 邮箱：[待填写]
+- 项目仓库：https://gitee.com/ale544/rc.git
 
 ---
 
-**最后更新时间**: 2026-01-15
+**最后更新时间**: 2026-01-16
 **文档版本**: v2.0
 **项目状态**: 核心算法实现与测试完成

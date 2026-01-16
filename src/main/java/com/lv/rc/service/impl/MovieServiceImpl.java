@@ -1,7 +1,11 @@
 package com.lv.rc.service.impl;
 
+import com.lv.rc.entity.Actor;
+import com.lv.rc.entity.Director;
 import com.lv.rc.entity.Genre;
 import com.lv.rc.entity.Movie;
+import com.lv.rc.mapper.ActorMapper;
+import com.lv.rc.mapper.DirectorMapper;
 import com.lv.rc.mapper.GenreMapper;
 import com.lv.rc.mapper.MovieMapper;
 import com.lv.rc.service.MovieService;
@@ -12,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 电影服务实现类
@@ -26,9 +31,19 @@ public class MovieServiceImpl implements MovieService {
     @Autowired
     private GenreMapper genreMapper;
 
+    @Autowired
+    private DirectorMapper directorMapper;
+
+    @Autowired
+    private ActorMapper actorMapper;
+
     @Override
     public Movie findById(Integer id) {
-        return movieMapper.findById(id);
+        Movie movie = movieMapper.findById(id);
+        if (movie != null) {
+            fillRelatedData(movie);
+        }
+        return movie;
     }
 
     @Override
@@ -58,7 +73,11 @@ public class MovieServiceImpl implements MovieService {
 
     @Override
     public List<Movie> findAll() {
-        return movieMapper.findAll();
+        List<Movie> movies = movieMapper.findAll();
+        for (Movie movie : movies) {
+            fillRelatedData(movie);
+        }
+        return movies;
     }
 
     @Override
@@ -98,7 +117,7 @@ public class MovieServiceImpl implements MovieService {
                 .filter(m -> m.getRatingCount() != null && m.getRatingCount() > 0)
                 .sorted((m1, m2) -> m2.getRating().compareTo(m1.getRating()))
                 .limit(limit)
-                .toList();
+                .collect(Collectors.toList());
     }
 
     @Override
@@ -108,7 +127,7 @@ public class MovieServiceImpl implements MovieService {
                 .filter(m -> m.getReleaseDate() != null)
                 .sorted((m1, m2) -> m2.getReleaseDate().compareTo(m1.getReleaseDate()))
                 .limit(limit)
-                .toList();
+                .collect(Collectors.toList());
     }
 
     @Override
@@ -132,12 +151,38 @@ public class MovieServiceImpl implements MovieService {
 
     @Override
     public Movie getMovieDetail(Integer id) {
-        Movie movie = findById(id);
-        if (movie != null) {
-            List<Genre> genres = findGenresByMovieId(id);
-            // 注意：这里需要扩展 Movie 实体类来包含 genres 字段
-            // 或者使用 DTO 来返回完整信息
+        return findById(id);
+    }
+
+    /**
+     * 为电影填充关联数据（导演、演员、类型）
+     * 从数据库中查询真实的关联数据
+     */
+    private void fillRelatedData(Movie movie) {
+        if (movie == null) return;
+
+        // 查询导演
+        List<Director> directors = directorMapper.findByMovieId(movie.getId());
+        if (directors != null && !directors.isEmpty()) {
+            movie.setDirectors(directors.stream()
+                    .map(Director::getName)
+                    .collect(Collectors.toList()));
         }
-        return movie;
+
+        // 查询演员
+        List<Actor> actors = actorMapper.findByMovieId(movie.getId());
+        if (actors != null && !actors.isEmpty()) {
+            movie.setActors(actors.stream()
+                    .map(Actor::getName)
+                    .collect(Collectors.toList()));
+        }
+
+        // 查询类型
+        List<Genre> genres = genreMapper.findByMovieId(movie.getId());
+        if (genres != null && !genres.isEmpty()) {
+            movie.setGenres(genres.stream()
+                    .map(Genre::getName)
+                    .collect(Collectors.toList()));
+        }
     }
 }

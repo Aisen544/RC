@@ -18,6 +18,7 @@
         <result property="importedAt" column="imported_at"/>
         <result property="createdAt" column="created_at"/>
         <result property="updatedAt" column="updated_at"/>
+        <!-- 注意：directors、actors、genres 字段不在数据库中，通过 Java 代码模拟 -->
     </resultMap>
 
     <!-- 基础列 -->
