@@ -15,11 +15,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * 电影服务实现类
+ * 电影服务实现类（优化版）
  */
 @Slf4j
 @Service
@@ -71,12 +71,55 @@ public class MovieServiceImpl implements MovieService {
         return movieMapper.deleteById(id) > 0;
     }
 
+    /**
+     * 优化后的 findAll 方法 - 使用批量查询解决 N+1 问题
+     * 将原来的 1 + N×3 次查询优化为 4 次查询
+     */
     @Override
     public List<Movie> findAll() {
         List<Movie> movies = movieMapper.findAll();
-        for (Movie movie : movies) {
-            fillRelatedData(movie);
+        
+        if (movies.isEmpty()) {
+            return movies;
         }
+        
+        // 批量查询所有电影的ID
+        List<Integer> movieIds = movies.stream()
+                .map(Movie::getId)
+                .collect(Collectors.toList());
+        
+        // 批量查询所有电影的导演（1次查询）
+        Map<Integer, List<String>> directorMap = directorMapper.findByMovieIds(movieIds)
+                .stream()
+                .collect(Collectors.groupingBy(
+                        Director::getMovieId,
+                        Collectors.mapping(Director::getName, Collectors.toList())
+                ));
+        
+        // 批量查询所有电影的演员（1次查询）
+        Map<Integer, List<String>> actorMap = actorMapper.findByMovieIds(movieIds)
+                .stream()
+                .collect(Collectors.groupingBy(
+                        Actor::getMovieId,
+                        Collectors.mapping(Actor::getName, Collectors.toList())
+                ));
+        
+        // 批量查询所有电影的类型（1次查询）
+        Map<Integer, List<String>> genreMap = genreMapper.findByMovieIds(movieIds)
+                .stream()
+                .collect(Collectors.groupingBy(
+                        Genre::getMovieId,
+                        Collectors.mapping(Genre::getName, Collectors.toList())
+                ));
+        
+        // 填充关联数据
+        for (Movie movie : movies) {
+            movie.setDirectors(directorMap.getOrDefault(movie.getId(), Collections.emptyList()));
+            movie.setActors(actorMap.getOrDefault(movie.getId(), Collections.emptyList()));
+            movie.setGenres(genreMap.getOrDefault(movie.getId(), Collections.emptyList()));
+        }
+        
+        log.info("批量查询完成，查询了 {} 部电影的关联数据", movies.size());
         return movies;
     }
 
@@ -110,24 +153,20 @@ public class MovieServiceImpl implements MovieService {
         return movieMapper.findPopularNewMovies(limit);
     }
 
+    /**
+     * 优化后的热门电影查询 - 使用 SQL 直接排序
+     */
     @Override
     public List<Movie> findPopularMovies(int limit) {
-        List<Movie> movies = movieMapper.findAll();
-        return movies.stream()
-                .filter(m -> m.getRatingCount() != null && m.getRatingCount() > 0)
-                .sorted((m1, m2) -> m2.getRating().compareTo(m1.getRating()))
-                .limit(limit)
-                .collect(Collectors.toList());
+        return movieMapper.findPopularMovies(limit);
     }
 
+    /**
+     * 优化后的最新电影查询 - 使用 SQL 直接排序
+     */
     @Override
     public List<Movie> findLatestMovies(int limit) {
-        List<Movie> movies = movieMapper.findAll();
-        return movies.stream()
-                .filter(m -> m.getReleaseDate() != null)
-                .sorted((m1, m2) -> m2.getReleaseDate().compareTo(m1.getReleaseDate()))
-                .limit(limit)
-                .collect(Collectors.toList());
+        return movieMapper.findLatestMovies(limit);
     }
 
     @Override
@@ -155,8 +194,8 @@ public class MovieServiceImpl implements MovieService {
     }
 
     /**
-     * 为电影填充关联数据（导演、演员、类型）
-     * 从数据库中查询真实的关联数据
+     * 为单个电影填充关联数据
+     * 用于 findById 方法
      */
     private void fillRelatedData(Movie movie) {
         if (movie == null) return;

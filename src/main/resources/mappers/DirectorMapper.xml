@@ -11,6 +11,7 @@
         <result property="birthDate" column="birth_date"/>
         <result property="nationality" column="nationality"/>
         <result property="bio" column="bio"/>
+        <result property="movieId" column="movie_id"/>
     </resultMap>
 
     <!-- 基础列 -->
@@ -77,6 +78,19 @@
         INNER JOIN `movie_director` md ON d.id = md.director_id
         WHERE md.movie_id = #{movieId}
         ORDER BY md.`order`
+    </select>
+
+    <!-- 批量查询多部电影的导演 -->
+    <select id="findByMovieIds" resultMap="DirectorResultMap">
+        SELECT
+        d.id, d.name, d.birth_date, d.nationality, d.bio, md.movie_id
+        FROM `director` d
+        INNER JOIN `movie_director` md ON d.id = md.director_id
+        WHERE md.movie_id IN
+        <foreach collection="movieIds" item="movieId" open="(" separator="," close=")">
+            #{movieId}
+        </foreach>
+        ORDER BY md.movie_id, md.`order`
     </select>
 
     <!-- 批量插入电影导演关联 -->

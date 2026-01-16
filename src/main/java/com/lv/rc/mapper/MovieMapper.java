@@ -74,6 +74,16 @@ public interface MovieMapper {
     List<Movie> findPopularNewMovies(@Param("limit") int limit);
 
     /**
+     * 查询热门电影（使用 SQL 直接排序）
+     */
+    List<Movie> findPopularMovies(@Param("limit") int limit);
+
+    /**
+     * 查询最新电影（使用 SQL 直接排序）
+     */
+    List<Movie> findLatestMovies(@Param("limit") int limit);
+
+    /**
      * 更新电影评分
      */
     int updateRating(@Param("id") Integer id, @Param("rating") Double rating, @Param("count") Integer count);

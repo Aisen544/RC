@@ -15533,3 +15533,307 @@ This generated password is for development use only. Your security configuration
 2026-01-16 20:11:30 [http-nio-8080-exec-8] INFO  com.lv.rc.controller.GraphController - 获取与电影 1 相关的电影，数量: 5
 2026-01-16 20:11:30 [http-nio-8080-exec-8] INFO  c.l.r.a.KnowledgeGraphRecommendation - 查找与电影 1 相关的电影
 2026-01-16 20:11:53 [http-nio-8080-exec-9] INFO  com.lv.rc.controller.GraphController - 获取知识图谱统计信息
+2026-01-16 20:27:28 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 2 class path changes (0 additions, 2 deletions, 0 modifications)
+2026-01-16 20:27:28 [Thread-4] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-01-16 20:27:28 [Thread-4] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Destroying Spring FrameworkServlet 'dispatcherServlet'
+2026-01-16 20:27:28 [Thread-4] DEBUG o.s.d.r.l.RedisMessageListenerContainer - Stopped RedisMessageListenerContainer.
+2026-01-16 20:27:28 [Thread-4] INFO  o.n.driver.internal.InternalDriver - Closing driver instance 1057279247
+2026-01-16 20:27:28 [Thread-4] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-16 20:27:28 [Thread-4] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-16 20:27:28 [Thread-4] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-16 20:27:28 [restartedMain] INFO  com.lv.rc.RcApplication - Starting RcApplication using Java 17.0.12 on LAPTOP-PBNMMUC0 with PID 7896 (F:\JavaWEB\RC\target\classes started by Aisen in F:\JavaWEB\RC)
+2026-01-16 20:27:28 [restartedMain] DEBUG com.lv.rc.RcApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-01-16 20:27:28 [restartedMain] INFO  com.lv.rc.RcApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: javax.persistence.Entity, javax.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 10 ms. Found 0 JPA repository interfaces.
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:27:29 [restartedMain] DEBUG o.s.d.n.r.config.StartupLogger - Bootstrapping reactive Neo4j repositories based on SDN v6.3.18 with Spring Data Commons v2.7.18 and Neo4j Driver v4.4.12.
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 6 ms. Found 0 Neo4j repository interfaces.
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:27:29 [restartedMain] DEBUG o.s.d.n.r.config.StartupLogger - Bootstrapping imperative Neo4j repositories based on SDN v6.3.18 with Spring Data Commons v2.7.18 and Neo4j Driver v4.4.12.
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 16 ms. Found 1 Neo4j repository interfaces.
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-01-16 20:27:29 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-01-16 20:27:29 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-01-16 20:27:29 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 786 ms
+2026-01-16 20:27:29 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-16 20:27:29 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+2026-01-16 20:27:29 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+2026-01-16 20:27:29 [restartedMain] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
+2026-01-16 20:27:29 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-16 20:27:29 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'itemBasedCF': Unsatisfied dependency expressed through field 'ratingService'; nested exception is org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'ratingServiceImpl': Unsatisfied dependency expressed through field 'movieService'; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.lv.rc.service.MovieService' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-16 20:27:29 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+2026-01-16 20:27:29 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+2026-01-16 20:27:29 [restartedMain] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-01-16 20:27:29 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLoggingListener - 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+2026-01-16 20:27:29 [restartedMain] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Field movieService in com.lv.rc.service.impl.RatingServiceImpl required a bean of type 'com.lv.rc.service.MovieService' that could not be found.
+
+The injection point has the following annotations:
+	- @org.springframework.beans.factory.annotation.Autowired(required=true)
+
+
+Action:
+
+Consider defining a bean of type 'com.lv.rc.service.MovieService' in your configuration.
+
+2026-01-16 20:31:06 [restartedMain] INFO  com.lv.rc.RcApplication - Starting RcApplication using Java 17.0.12 on LAPTOP-PBNMMUC0 with PID 7896 (F:\JavaWEB\RC\target\classes started by Aisen in F:\JavaWEB\RC)
+2026-01-16 20:31:06 [restartedMain] DEBUG com.lv.rc.RcApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-01-16 20:31:06 [restartedMain] INFO  com.lv.rc.RcApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: javax.persistence.Entity, javax.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 14 ms. Found 0 JPA repository interfaces.
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:31:07 [restartedMain] DEBUG o.s.d.n.r.config.StartupLogger - Bootstrapping reactive Neo4j repositories based on SDN v6.3.18 with Spring Data Commons v2.7.18 and Neo4j Driver v4.4.12.
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Neo4j repository interfaces.
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:31:07 [restartedMain] DEBUG o.s.d.n.r.config.StartupLogger - Bootstrapping imperative Neo4j repositories based on SDN v6.3.18 with Spring Data Commons v2.7.18 and Neo4j Driver v4.4.12.
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 18 ms. Found 1 Neo4j repository interfaces.
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 6 ms. Found 0 Redis repository interfaces.
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-01-16 20:31:07 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-01-16 20:31:07 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-01-16 20:31:07 [restartedMain] INFO  o.a.c.c.C.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 745 ms
+2026-01-16 20:31:07 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-16 20:31:07 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Starting...
+2026-01-16 20:31:07 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Start completed.
+2026-01-16 20:31:07 [restartedMain] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
+2026-01-16 20:31:07 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-16 20:31:07 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'itemBasedCF': Unsatisfied dependency expressed through field 'ratingService'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'ratingServiceImpl' defined in file [F:\JavaWEB\RC\target\classes\com\lv\rc\service\impl\RatingServiceImpl.class]: Post-processing of merged bean definition failed; nested exception is java.lang.IllegalStateException: Failed to introspect Class [com.lv.rc.service.impl.RatingServiceImpl] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@42848293]
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-16 20:31:07 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown initiated...
+2026-01-16 20:31:07 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown completed.
+2026-01-16 20:31:07 [restartedMain] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-01-16 20:31:07 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLoggingListener - 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+2026-01-16 20:31:07 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'itemBasedCF': Unsatisfied dependency expressed through field 'ratingService'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'ratingServiceImpl' defined in file [F:\JavaWEB\RC\target\classes\com\lv\rc\service\impl\RatingServiceImpl.class]: Post-processing of merged bean definition failed; nested exception is java.lang.IllegalStateException: Failed to introspect Class [com.lv.rc.service.impl.RatingServiceImpl] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@42848293]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:713) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:693) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:119) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:408) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1431) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:619) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:955) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:929) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591) ~[spring-context-5.3.31.jar:5.3.31]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300) ~[spring-boot-2.7.18.jar:2.7.18]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289) ~[spring-boot-2.7.18.jar:2.7.18]
+	at com.lv.rc.RcApplication.main(RcApplication.java:10) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50) ~[spring-boot-devtools-2.7.18.jar:2.7.18]
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'ratingServiceImpl' defined in file [F:\JavaWEB\RC\target\classes\com\lv\rc\service\impl\RatingServiceImpl.class]: Post-processing of merged bean definition failed; nested exception is java.lang.IllegalStateException: Failed to introspect Class [com.lv.rc.service.impl.RatingServiceImpl] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@42848293]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:597) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:276) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1391) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1311) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:710) ~[spring-beans-5.3.31.jar:5.3.31]
+	... 25 common frames omitted
+Caused by: java.lang.IllegalStateException: Failed to introspect Class [com.lv.rc.service.impl.RatingServiceImpl] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@42848293]
+	at org.springframework.util.ReflectionUtils.getDeclaredFields(ReflectionUtils.java:735) ~[spring-core-5.3.31.jar:5.3.31]
+	at org.springframework.util.ReflectionUtils.doWithLocalFields(ReflectionUtils.java:667) ~[spring-core-5.3.31.jar:5.3.31]
+	at org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor.buildPersistenceMetadata(PersistenceAnnotationBeanPostProcessor.java:407) ~[spring-orm-5.3.31.jar:5.3.31]
+	at org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor.findPersistenceMetadata(PersistenceAnnotationBeanPostProcessor.java:388) ~[spring-orm-5.3.31.jar:5.3.31]
+	at org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor.postProcessMergedBeanDefinition(PersistenceAnnotationBeanPostProcessor.java:335) ~[spring-orm-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyMergedBeanDefinitionPostProcessors(AbstractAutowireCapableBeanFactory.java:1116) ~[spring-beans-5.3.31.jar:5.3.31]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:594) ~[spring-beans-5.3.31.jar:5.3.31]
+	... 34 common frames omitted
+Caused by: java.lang.NoClassDefFoundError: com/lv/rc/mapper/MovieMapper
+	at java.base/java.lang.Class.getDeclaredFields0(Native Method) ~[na:na]
+	at java.base/java.lang.Class.privateGetDeclaredFields(Class.java:3297) ~[na:na]
+	at java.base/java.lang.Class.getDeclaredFields(Class.java:2371) ~[na:na]
+	at org.springframework.util.ReflectionUtils.getDeclaredFields(ReflectionUtils.java:730) ~[spring-core-5.3.31.jar:5.3.31]
+	... 40 common frames omitted
+Caused by: java.lang.ClassNotFoundException: com.lv.rc.mapper.MovieMapper
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641) ~[na:na]
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188) ~[na:na]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525) ~[na:na]
+	at java.base/java.lang.Class.forName0(Native Method) ~[na:na]
+	at java.base/java.lang.Class.forName(Class.java:467) ~[na:na]
+	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:145) ~[spring-boot-devtools-2.7.18.jar:2.7.18]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525) ~[na:na]
+	... 44 common frames omitted
+2026-01-16 20:31:09 [restartedMain] INFO  com.lv.rc.RcApplication - Starting RcApplication using Java 17.0.12 on LAPTOP-PBNMMUC0 with PID 7896 (F:\JavaWEB\RC\target\classes started by Aisen in F:\JavaWEB\RC)
+2026-01-16 20:31:09 [restartedMain] DEBUG com.lv.rc.RcApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-01-16 20:31:09 [restartedMain] INFO  com.lv.rc.RcApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: javax.persistence.Entity, javax.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 9 ms. Found 0 JPA repository interfaces.
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:31:09 [restartedMain] DEBUG o.s.d.n.r.config.StartupLogger - Bootstrapping reactive Neo4j repositories based on SDN v6.3.18 with Spring Data Commons v2.7.18 and Neo4j Driver v4.4.12.
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Neo4j repository interfaces.
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:31:09 [restartedMain] DEBUG o.s.d.n.r.config.StartupLogger - Bootstrapping imperative Neo4j repositories based on SDN v6.3.18 with Spring Data Commons v2.7.18 and Neo4j Driver v4.4.12.
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 13 ms. Found 1 Neo4j repository interfaces.
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 6 ms. Found 0 Redis repository interfaces.
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 579 ms
+2026-01-16 20:31:09 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-16 20:31:09 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Starting...
+2026-01-16 20:31:09 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Start completed.
+2026-01-16 20:31:09 [restartedMain] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
+2026-01-16 20:31:09 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-01-16 20:31:09 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-16 20:31:10 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'itemBasedCF': Unsatisfied dependency expressed through field 'ratingService'; nested exception is org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'ratingServiceImpl': Unsatisfied dependency expressed through field 'movieService'; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.lv.rc.service.MovieService' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}
+2026-01-16 20:31:10 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-16 20:31:10 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown initiated...
+2026-01-16 20:31:10 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown completed.
+2026-01-16 20:37:33 [restartedMain] INFO  com.lv.rc.RcApplication - Starting RcApplication using Java 17.0.12 on LAPTOP-PBNMMUC0 with PID 23872 (F:\JavaWEB\RC\target\classes started by Aisen in F:\JavaWEB\RC)
+2026-01-16 20:37:33 [restartedMain] DEBUG com.lv.rc.RcApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-01-16 20:37:33 [restartedMain] INFO  com.lv.rc.RcApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-16 20:37:33 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-01-16 20:37:33 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-01-16 20:37:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:37:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-16 20:37:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: javax.persistence.Entity, javax.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2026-01-16 20:37:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 30 ms. Found 0 JPA repository interfaces.
+2026-01-16 20:37:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:37:35 [restartedMain] DEBUG o.s.d.n.r.config.StartupLogger - Bootstrapping reactive Neo4j repositories based on SDN v6.3.18 with Spring Data Commons v2.7.18 and Neo4j Driver v4.4.12.
+2026-01-16 20:37:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
+2026-01-16 20:37:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 108 ms. Found 0 Neo4j repository interfaces.
+2026-01-16 20:37:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:37:35 [restartedMain] DEBUG o.s.d.n.r.config.StartupLogger - Bootstrapping imperative Neo4j repositories based on SDN v6.3.18 with Spring Data Commons v2.7.18 and Neo4j Driver v4.4.12.
+2026-01-16 20:37:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
+2026-01-16 20:37:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 35 ms. Found 1 Neo4j repository interfaces.
+2026-01-16 20:37:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-01-16 20:37:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-01-16 20:37:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-01-16 20:37:35 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 10 ms. Found 0 Redis repository interfaces.
+2026-01-16 20:37:36 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-01-16 20:37:36 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-01-16 20:37:36 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-01-16 20:37:36 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-01-16 20:37:36 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2471 ms
+2026-01-16 20:37:36 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-16 20:37:36 [restartedMain] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-01-16 20:37:36 [restartedMain] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-01-16 20:37:36 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-16 20:37:37 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-16 20:37:37 [restartedMain] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
+2026-01-16 20:37:37 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-01-16 20:37:37 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-16 20:37:38 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 73eb02f7-3843-4e8e-9bd9-e95efae5b435
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-01-16 20:37:38 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@75af621b, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@5e9fa0a8, org.springframework.security.web.context.SecurityContextPersistenceFilter@56d9a485, org.springframework.security.web.header.HeaderWriterFilter@4ab916ec, org.springframework.security.web.authentication.logout.LogoutFilter@50607127, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1c6eec2f, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@8e62130, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@63f7149d, org.springframework.security.web.session.SessionManagementFilter@771c958c, org.springframework.security.web.access.ExceptionTranslationFilter@5fac78a, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@2f9a808]
+2026-01-16 20:37:38 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-01-16 20:37:38 [restartedMain] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-01-16 20:37:39 [restartedMain] INFO  o.n.driver.internal.DriverFactory - Direct driver instance 242499512 created for server address localhost:7687
+2026-01-16 20:37:39 [restartedMain] DEBUG o.s.d.r.l.RedisMessageListenerContainer - Starting RedisMessageListenerContainer...
+2026-01-16 20:37:39 [restartedMain] DEBUG o.s.d.r.l.RedisMessageListenerContainer - Postpone listening for Redis messages until actual listeners are added.
+2026-01-16 20:37:39 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-01-16 20:37:39 [restartedMain] INFO  com.lv.rc.RcApplication - Started RcApplication in 6.607 seconds (JVM running for 8.044)
+2026-01-16 20:38:06 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-16 20:38:06 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-01-16 20:38:06 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 4 ms
+2026-01-16 20:38:06 [http-nio-8080-exec-1] INFO  com.lv.rc.controller.GraphController - 为用户 1 进行知识图谱推荐，数量: 5
+2026-01-16 20:38:06 [http-nio-8080-exec-1] INFO  c.l.r.a.KnowledgeGraphRecommendation - 为用户 1 进行知识图谱推荐
+2026-01-16 20:38:07 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:08 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:08 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:09 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:10 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:10 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:10 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:11 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:11 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:11 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:11 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:12 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:12 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:12 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:12 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:12 [http-nio-8080-exec-1] INFO  c.l.r.a.KnowledgeGraphRecommendation - 知识图谱推荐完成，为用户 1 推荐了 5 部电影
+2026-01-16 20:38:22 [http-nio-8080-exec-6] INFO  com.lv.rc.controller.GraphController - 获取与电影 1 相关的电影，数量: 5
+2026-01-16 20:38:22 [http-nio-8080-exec-6] INFO  c.l.r.a.KnowledgeGraphRecommendation - 查找与电影 1 相关的电影
+2026-01-16 20:38:23 [http-nio-8080-exec-6] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:23 [http-nio-8080-exec-6] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:24 [http-nio-8080-exec-6] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:30 [http-nio-8080-exec-8] INFO  com.lv.rc.controller.GraphController - 获取与电影 1 相关的电影，数量: 4
+2026-01-16 20:38:30 [http-nio-8080-exec-8] INFO  c.l.r.a.KnowledgeGraphRecommendation - 查找与电影 1 相关的电影
+2026-01-16 20:38:30 [http-nio-8080-exec-8] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:31 [http-nio-8080-exec-8] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:31 [http-nio-8080-exec-8] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:38 [http-nio-8080-exec-4] INFO  com.lv.rc.controller.GraphController - 获取与电影 2 相关的电影，数量: 4
+2026-01-16 20:38:38 [http-nio-8080-exec-4] INFO  c.l.r.a.KnowledgeGraphRecommendation - 查找与电影 2 相关的电影
+2026-01-16 20:38:38 [http-nio-8080-exec-4] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:39 [http-nio-8080-exec-4] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:39 [http-nio-8080-exec-4] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:47 [http-nio-8080-exec-5] INFO  com.lv.rc.controller.GraphController - 为用户 2 进行知识图谱推荐，数量: 5
+2026-01-16 20:38:47 [http-nio-8080-exec-5] INFO  c.l.r.a.KnowledgeGraphRecommendation - 为用户 2 进行知识图谱推荐
+2026-01-16 20:38:48 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:48 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:49 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:49 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:50 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:50 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:51 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:51 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:51 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:52 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:52 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:53 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:53 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:54 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:54 [http-nio-8080-exec-5] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1752 部电影的关联数据
+2026-01-16 20:38:54 [http-nio-8080-exec-5] INFO  c.l.r.a.KnowledgeGraphRecommendation - 知识图谱推荐完成，为用户 2 推荐了 5 部电影
+2026-01-16 20:41:57 [SpringApplicationShutdownHook] DEBUG o.s.d.r.l.RedisMessageListenerContainer - Stopped RedisMessageListenerContainer.
+2026-01-16 20:41:57 [SpringApplicationShutdownHook] INFO  o.n.driver.internal.InternalDriver - Closing driver instance 242499512
+2026-01-16 20:41:57 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-16 20:41:57 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-16 20:41:57 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

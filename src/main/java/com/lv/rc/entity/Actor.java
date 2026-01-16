@@ -43,4 +43,9 @@ public class Actor {
      * 简介
      */
     private String bio;
+
+    /**
+     * 电影ID（用于批量查询时的关联）
+     */
+    private Integer movieId;
 }

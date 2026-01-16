@@ -48,6 +48,11 @@ public interface DirectorMapper {
     List<Director> findByMovieId(@Param("movieId") Integer movieId);
 
     /**
+     * 批量查询多部电影的导演
+     */
+    List<Director> findByMovieIds(@Param("movieIds") List<Integer> movieIds);
+
+    /**
      * 批量插入电影导演关联
      */
     int batchInsertMovieDirector(@Param("movieId") Integer movieId, @Param("directorIds") List<Integer> directorIds);

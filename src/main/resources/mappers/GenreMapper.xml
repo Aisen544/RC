@@ -9,6 +9,7 @@
         <id property="id" column="id"/>
         <result property="name" column="name"/>
         <result property="description" column="description"/>
+        <result property="movieId" column="movie_id"/>
     </resultMap>
 
     <!-- 基础列 -->
@@ -72,6 +73,19 @@
         INNER JOIN `movie_genre` mg ON g.id = mg.genre_id
         WHERE mg.movie_id = #{movieId}
         ORDER BY g.name
+    </select>
+
+    <!-- 批量查询多部电影的类型 -->
+    <select id="findByMovieIds" resultMap="GenreResultMap">
+        SELECT
+        g.id, g.name, g.description, mg.movie_id
+        FROM `genre` g
+        INNER JOIN `movie_genre` mg ON g.id = mg.genre_id
+        WHERE mg.movie_id IN
+        <foreach collection="movieIds" item="movieId" open="(" separator="," close=")">
+            #{movieId}
+        </foreach>
+        ORDER BY mg.movie_id, g.name
     </select>
 
     <!-- 批量插入电影类型关联 -->

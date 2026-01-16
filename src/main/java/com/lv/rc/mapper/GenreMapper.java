@@ -48,6 +48,11 @@ public interface GenreMapper {
     List<Genre> findByMovieId(@Param("movieId") Integer movieId);
 
     /**
+     * 批量查询多部电影的类型
+     */
+    List<Genre> findByMovieIds(@Param("movieIds") List<Integer> movieIds);
+
+    /**
      * 批量插入电影类型关联
      */
     int batchInsertMovieGenre(@Param("movieId") Integer movieId, @Param("genreIds") List<Integer> genreIds);

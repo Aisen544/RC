@@ -26,4 +26,9 @@ public class Genre {
      * 类型描述
      */
     private String description;
+
+    /**
+     * 电影ID（用于批量查询时的关联）
+     */
+    private Integer movieId;
 }
