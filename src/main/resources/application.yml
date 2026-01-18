@@ -42,9 +42,11 @@ spring:
     open-in-view: false
 
   # Neo4j 数据库配置
-  data:
-    neo4j:
-      password: 请填写你的Neo4j密码
+  neo4j:
+    uri: bolt://localhost:7687
+    authentication:
+      username: neo4j
+      password: anq35426
 
   # Redis 配置
   redis:
@@ -59,11 +61,6 @@ spring:
         max-wait: -1
         max-idle: 8
         min-idle: 0
-  neo4j:
-    uri:
-    authentication:
-      username: neo4j
-      password: anq35426
 
 # MyBatis 配置
 mybatis:
