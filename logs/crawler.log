@@ -1,0 +1,1170 @@
+2026-01-30 19:23:05,483 - main - INFO - ============================================================
+2026-01-30 19:23:05,483 - main - INFO - 豆瓣电影爬虫启动
+2026-01-30 19:23:05,484 - main - INFO - ============================================================
+2026-01-30 19:23:05,484 - main - INFO - 初始化爬虫...
+2026-01-30 19:23:05,485 - main - INFO - 连接MySQL数据库...
+2026-01-30 19:23:05,494 - mysql_store - INFO - MySQL数据库连接成功
+2026-01-30 19:23:05,494 - main - INFO - 连接Neo4j数据库...
+2026-01-30 19:23:09,564 - neo4j_store - ERROR - Neo4j数据库连接失败: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+2026-01-30 19:23:09,589 - main - ERROR - 爬虫执行失败: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Traceback (most recent call last):
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\neo4j\io\_socket.py", line 146, in _connect
+    s.connect(resolved_address)
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\neo4j\io\_socket.py", line 300, in connect
+    keep_alive)
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\neo4j\io\_socket.py", line 165, in _connect
+    resolved_address, error))
+neo4j.exceptions.ServiceUnavailable: Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "main.py", line 87, in main
+    neo4j_store = Neo4jStore()
+  File "F:\JavaWEB\RC\crawler\storage\neo4j_store.py", line 21, in __init__
+    self.connect()
+  File "F:\JavaWEB\RC\crawler\storage\neo4j_store.py", line 32, in connect
+    session.run("RETURN 1")
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\neo4j\work\simple.py", line 205, in run
+    self._connect(self._config.default_access_mode)
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\neo4j\work\simple.py", line 108, in _connect
+    super()._connect(access_mode)
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\neo4j\work\__init__.py", line 87, in _connect
+    bookmarks=self._bookmarks
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\neo4j\io\__init__.py", line 962, in acquire
+    return self._acquire(self.address, deadline)
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\neo4j\io\__init__.py", line 835, in _acquire
+    return connection_creator()
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\neo4j\io\__init__.py", line 765, in connection_creator
+    connection = self.opener(address, deadline)
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\neo4j\io\__init__.py", line 945, in opener
+    pool_config=pool_config
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\neo4j\io\__init__.py", line 346, in open
+    keep_alive=pool_config.keep_alive,
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\neo4j\io\_socket.py", line 332, in connect
+    ) from errors[0]
+neo4j.exceptions.ServiceUnavailable: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+2026-01-30 19:23:09,594 - main - INFO - 清理资源...
+2026-01-30 19:23:09,594 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:23:09,595 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-01-30 19:23:09,595 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-01-30 19:23:09,595 - main - INFO - 爬虫退出
+2026-01-30 19:23:40,513 - main - INFO - ============================================================
+2026-01-30 19:23:40,514 - main - INFO - 豆瓣电影爬虫启动
+2026-01-30 19:23:40,514 - main - INFO - ============================================================
+2026-01-30 19:23:40,514 - main - INFO - 初始化爬虫...
+2026-01-30 19:23:40,516 - main - INFO - 连接MySQL数据库...
+2026-01-30 19:23:40,529 - mysql_store - INFO - MySQL数据库连接成功
+2026-01-30 19:23:40,529 - main - INFO - 连接Neo4j数据库...
+2026-01-30 19:23:44,603 - neo4j_store - ERROR - Neo4j数据库连接失败: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+2026-01-30 19:23:44,603 - main - WARNING - Neo4j数据库连接失败，将只使用MySQL存储: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+2026-01-30 19:23:44,603 - main - INFO - 开始爬取即将上映的电影...
+2026-01-30 19:23:44,604 - douban_crawler - INFO - 开始爬取电影列表及详情，类别: upcoming, 限制: 50
+2026-01-30 19:23:44,604 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-01-30 19:23:48,869 - parser - INFO - 成功解析 0 部电影
+2026-01-30 19:23:48,869 - douban_crawler - INFO - 成功爬取 0 部即将上映的电影
+2026-01-30 19:23:48,869 - douban_crawler - INFO - 成功爬取 0 部电影的详情
+2026-01-30 19:23:48,870 - main - INFO - 共爬取 0 部电影
+2026-01-30 19:23:48,870 - main - INFO - 开始保存到数据库...
+2026-01-30 19:23:48,870 - main - INFO - 爬虫执行完成
+2026-01-30 19:23:48,870 - main - INFO - 清理资源...
+2026-01-30 19:23:48,872 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:23:48,872 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-01-30 19:23:48,873 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-01-30 19:23:48,873 - main - INFO - 爬虫退出
+2026-01-30 19:24:04,116 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-01-30 19:24:08,649 - test - INFO - 状态码: 200
+2026-01-30 19:24:08,650 - test - INFO - 响应长度: 13245
+2026-01-30 19:24:08,652 - test - INFO - 响应内容已保存到 douban_response.html
+2026-01-30 19:24:08,653 - test - INFO - 响应内容正常
+2026-01-30 19:24:08,653 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:24:31,856 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-01-30 19:24:36,193 - test - INFO - 状态码: 200
+2026-01-30 19:24:36,196 - test - INFO - 响应长度: 12890
+2026-01-30 19:24:36,200 - test - INFO - 响应内容已保存到 douban_response.html
+2026-01-30 19:24:36,205 - test - INFO - 响应内容正常
+2026-01-30 19:24:36,206 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:24:56,985 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-01-30 19:25:00,793 - test - INFO - 状态码: 200
+2026-01-30 19:25:00,796 - test - INFO - 响应长度: 12939
+2026-01-30 19:25:00,796 - test - INFO - 响应编码: None
+2026-01-30 19:25:00,798 - test - INFO - 响应内容前500字符:
+U��1a�iH��1 ���y���L��Q���i/cw@,�q=�����i*-/��(#�c^
+��"	�@,�I>��U;��P��<� z�*���I��fv/�am�x�t�6���q ��N���^�Rt{z�,ڄM�j�D�,�LMS��0ґ��)�v�/H9h��0Ѝ�Lg>���a���4;J�5�+$w��l�两��������A�����E(ڤJ��@T�l���~�9����>��{��?��H�I�"qGE����R�#-�,ZAm�
+�J���K���-�Y✺��T6�p!�
+#f~wu�	ݟ� �{9[B_�"y�C��ZU���}�G1nu�n�]����	qB�{�>��D�=l���u�,%��_�98_����x � iD[1-��bq�m�̿����E@�W�?��pٙ�H}dj�$���f�&m�����[������5��?,�*�ҟhT�!,�NURя���s�O]u�c��S��H���M�y))��7q8Ƨ
+2026-01-30 19:25:00,801 - test - INFO - 响应内容已保存到 douban_response.html
+2026-01-30 19:25:00,806 - test - INFO - 响应内容正常
+2026-01-30 19:25:00,806 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:25:18,190 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-01-30 19:25:23,237 - test - INFO - 状态码: 200
+2026-01-30 19:25:23,239 - test - INFO - 响应长度: 12874
+2026-01-30 19:25:23,239 - test - INFO - 响应编码: None
+2026-01-30 19:25:23,239 - test - INFO - Content-Type: text/html; charset=utf-8
+2026-01-30 19:25:23,239 - test - INFO - Content-Encoding: br
+2026-01-30 19:25:23,242 - test - WARNING - 响应内容不包含HTML标签
+2026-01-30 19:25:23,247 - test - INFO - 响应内容正常
+2026-01-30 19:25:23,248 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:25:39,556 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-01-30 19:25:43,225 - test - INFO - 状态码: 200
+2026-01-30 19:25:43,225 - test - INFO - 响应长度: 101008
+2026-01-30 19:25:43,225 - test - INFO - 响应编码: utf-8
+2026-01-30 19:25:43,225 - test - INFO - Content-Type: text/html; charset=utf-8
+2026-01-30 19:25:43,225 - test - INFO - Content-Encoding: br
+2026-01-30 19:25:43,227 - test - INFO - 响应内容包含HTML标签
+2026-01-30 19:25:43,227 - test - INFO - 响应内容正常
+2026-01-30 19:25:43,228 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:25:51,408 - main - INFO - ============================================================
+2026-01-30 19:25:51,408 - main - INFO - 豆瓣电影爬虫启动
+2026-01-30 19:25:51,408 - main - INFO - ============================================================
+2026-01-30 19:25:51,408 - main - INFO - 初始化爬虫...
+2026-01-30 19:25:51,410 - main - INFO - 连接MySQL数据库...
+2026-01-30 19:25:51,439 - mysql_store - INFO - MySQL数据库连接成功
+2026-01-30 19:25:51,439 - main - INFO - 连接Neo4j数据库...
+2026-01-30 19:25:51,474 - neo4j_store - ERROR - Neo4j数据库连接失败: {code: Neo.ClientError.Security.Unauthorized} {message: The client is unauthorized due to authentication failure.}
+2026-01-30 19:25:51,475 - main - WARNING - Neo4j数据库连接失败，将只使用MySQL存储: {code: Neo.ClientError.Security.Unauthorized} {message: The client is unauthorized due to authentication failure.}
+2026-01-30 19:25:51,475 - main - INFO - 开始爬取即将上映的电影...
+2026-01-30 19:25:51,475 - douban_crawler - INFO - 开始爬取电影列表及详情，类别: upcoming, 限制: 50
+2026-01-30 19:25:51,475 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-01-30 19:25:56,037 - parser - INFO - 成功解析 0 部电影
+2026-01-30 19:25:56,037 - douban_crawler - INFO - 成功爬取 0 部即将上映的电影
+2026-01-30 19:25:56,037 - douban_crawler - INFO - 成功爬取 0 部电影的详情
+2026-01-30 19:25:56,038 - main - INFO - 共爬取 0 部电影
+2026-01-30 19:25:56,038 - main - INFO - 开始保存到数据库...
+2026-01-30 19:25:56,038 - main - INFO - 爬虫执行完成
+2026-01-30 19:25:56,038 - main - INFO - 清理资源...
+2026-01-30 19:25:56,039 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:25:56,039 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-01-30 19:25:56,039 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-01-30 19:25:56,039 - main - INFO - 爬虫退出
+2026-01-30 19:26:34,173 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-01-30 19:26:38,391 - test - INFO - === 查找电影列表容器 ===
+2026-01-30 19:26:38,431 - test - INFO - class="list-item": 找到 0 个元素
+2026-01-30 19:26:38,431 - test - INFO - class="item": 找到 21 个元素
+2026-01-30 19:26:38,431 - test - INFO - 第一个元素的HTML: <div class="item mod">
+<a class="thumb" href="https://movie.douban.com/subject/37296908/">
+<img class="" src="https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2928951663.webp"/>
+</a>
+<div c
+2026-01-30 19:26:38,431 - test - INFO - class="movie-item": 找到 0 个元素
+2026-01-30 19:26:38,431 - test - INFO - data-sid: 找到 0 个元素
+2026-01-30 19:26:38,437 - test - INFO - 
+=== 找到 471 个链接 ===
+2026-01-30 19:26:38,437 - test - INFO - 链接 1: https://accounts.douban.com/passport/login?source=main - 登录/注册
+2026-01-30 19:26:38,437 - test - INFO - 链接 2: https://www.douban.com/doubanapp/app?channel=top-nav - 下载豆瓣客户端
+2026-01-30 19:26:38,437 - test - INFO - 链接 3: https://www.douban.com/doubanapp/app?channel=qipao - 豆瓣 6.0 全新发布
+2026-01-30 19:26:38,437 - test - INFO - 链接 4: javascript: void 0; - ×
+2026-01-30 19:26:38,437 - test - INFO - 链接 5: https://www.douban.com/doubanapp/redirect?channel=top-nav&direct_dl=1&download=iOS - iPhone
+2026-01-30 19:26:38,437 - test - INFO - 
+=== 查找包含'电影'的元素 ===
+2026-01-30 19:26:38,441 - test - INFO - 找到 4 个包含'电影'的文本
+2026-01-30 19:26:38,441 - test - INFO - 文本 1: 电影
+2026-01-30 19:26:38,441 - test - INFO - 文本 2: 豆瓣电影
+2026-01-30 19:26:38,441 - test - INFO - 文本 3: 选电影
+2026-01-30 19:26:38,441 - test - INFO - 文本 4: 电影院小站
+2026-01-30 19:26:38,441 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:28:26,321 - main - INFO - ============================================================
+2026-01-30 19:28:26,321 - main - INFO - 豆瓣电影爬虫启动
+2026-01-30 19:28:26,321 - main - INFO - ============================================================
+2026-01-30 19:28:26,321 - main - INFO - 初始化爬虫...
+2026-01-30 19:28:26,323 - main - INFO - 连接MySQL数据库...
+2026-01-30 19:28:26,350 - mysql_store - INFO - MySQL数据库连接成功
+2026-01-30 19:28:26,351 - main - INFO - 连接Neo4j数据库...
+2026-01-30 19:28:26,376 - neo4j_store - ERROR - Neo4j数据库连接失败: {code: Neo.ClientError.Security.Unauthorized} {message: The client is unauthorized due to authentication failure.}
+2026-01-30 19:28:26,377 - main - WARNING - Neo4j数据库连接失败，将只使用MySQL存储: {code: Neo.ClientError.Security.Unauthorized} {message: The client is unauthorized due to authentication failure.}
+2026-01-30 19:28:26,377 - main - INFO - 开始爬取即将上映的电影...
+2026-01-30 19:28:26,377 - douban_crawler - INFO - 开始爬取电影列表及详情，类别: upcoming, 限制: 50
+2026-01-30 19:28:26,377 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-01-30 19:28:30,418 - parser - INFO - 成功解析 0 部电影
+2026-01-30 19:28:30,418 - douban_crawler - INFO - 成功爬取 0 部即将上映的电影
+2026-01-30 19:28:30,418 - douban_crawler - INFO - 成功爬取 0 部电影的详情
+2026-01-30 19:28:30,418 - main - INFO - 共爬取 0 部电影
+2026-01-30 19:28:30,418 - main - INFO - 开始保存到数据库...
+2026-01-30 19:28:30,418 - main - INFO - 爬虫执行完成
+2026-01-30 19:28:30,418 - main - INFO - 清理资源...
+2026-01-30 19:28:30,420 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:28:30,420 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-01-30 19:28:30,420 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-01-30 19:28:30,420 - main - INFO - 爬虫退出
+2026-01-30 19:28:50,839 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-01-30 19:28:55,072 - parser - INFO - 成功解析 0 部电影
+2026-01-30 19:28:55,073 - test - INFO - 解析结果: 0 部电影
+2026-01-30 19:28:55,073 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:29:15,667 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-01-30 19:29:19,844 - parser - WARNING - 缺少必要信息 - 标题: , ID: 37296908
+2026-01-30 19:29:19,845 - parser - WARNING - 缺少必要信息 - 标题: , ID: 35496209
+2026-01-30 19:29:19,845 - parser - WARNING - 缺少必要信息 - 标题: , ID: 34921171
+2026-01-30 19:29:19,846 - parser - WARNING - 缺少必要信息 - 标题: , ID: 1306951
+2026-01-30 19:29:19,846 - parser - WARNING - 缺少必要信息 - 标题: , ID: 25934014
+2026-01-30 19:29:19,847 - parser - WARNING - 缺少必要信息 - 标题: , ID: 26930565
+2026-01-30 19:29:19,847 - parser - WARNING - 缺少必要信息 - 标题: , ID: 25853741
+2026-01-30 19:29:19,848 - parser - WARNING - 缺少必要信息 - 标题: , ID: 36054516
+2026-01-30 19:29:19,849 - parser - WARNING - 缺少必要信息 - 标题: , ID: 36779597
+2026-01-30 19:29:19,849 - parser - WARNING - 缺少必要信息 - 标题: , ID: 37395676
+2026-01-30 19:29:19,850 - parser - WARNING - 缺少必要信息 - 标题: , ID: 36474027
+2026-01-30 19:29:19,850 - parser - WARNING - 缺少必要信息 - 标题: , ID: 37242440
+2026-01-30 19:29:19,851 - parser - WARNING - 缺少必要信息 - 标题: , ID: 37311135
+2026-01-30 19:29:19,851 - parser - WARNING - 缺少必要信息 - 标题: , ID: 36883105
+2026-01-30 19:29:19,852 - parser - WARNING - 缺少必要信息 - 标题: , ID: 37211128
+2026-01-30 19:29:19,852 - parser - WARNING - 缺少必要信息 - 标题: , ID: 37427493
+2026-01-30 19:29:19,852 - parser - WARNING - 缺少必要信息 - 标题: , ID: 37155804
+2026-01-30 19:29:19,853 - parser - WARNING - 缺少必要信息 - 标题: , ID: 36503073
+2026-01-30 19:29:19,853 - parser - WARNING - 缺少必要信息 - 标题: , ID: 36963690
+2026-01-30 19:29:19,854 - parser - WARNING - 缺少必要信息 - 标题: , ID: 36910970
+2026-01-30 19:29:19,854 - parser - WARNING - 缺少必要信息 - 标题: , ID: 36650727
+2026-01-30 19:29:19,855 - parser - INFO - 成功解析 0 部电影
+2026-01-30 19:29:19,855 - test - INFO - 解析结果: 0 部电影
+2026-01-30 19:29:19,856 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:29:48,169 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-01-30 19:29:52,541 - test - INFO - 第一个电影项的HTML:
+<div class="item mod">
+<a class="thumb" href="https://movie.douban.com/subject/37296908/">
+<img class="" src="https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2928951663.webp"/>
+</a>
+<div class="intro">
+<h3>
+<a class="" href="https://movie.douban.com/subject/37296908/">非传统浪漫关系</a>
+<span class="icon"></span>
+</h3>
+<ul>
+<li class="dt">01月31日</li>
+<li class="dt">剧情 / 喜剧 / 爱情</li>
+<li class="dt">中国大陆</li>
+<li class="dt last"><span class="">4441人想看</span></li>
+<a class="trailer_icon" href="https://movie.douban.com/trailer/323459/#content">预告片</a>
+</ul>
+</div>
+</div>
+2026-01-30 19:29:52,541 - test - INFO - 
+链接元素属性:
+2026-01-30 19:29:52,541 - test - INFO -   class: ['thumb']
+2026-01-30 19:29:52,541 - test - INFO -   href: https://movie.douban.com/subject/37296908/
+2026-01-30 19:29:52,541 - test - INFO - 
+图片元素属性:
+2026-01-30 19:29:52,541 - test - INFO -   src: https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2928951663.webp
+2026-01-30 19:29:52,541 - test - INFO -   class: []
+2026-01-30 19:29:52,541 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:30:17,815 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-01-30 19:30:22,336 - parser - INFO - 成功解析 21 部电影
+2026-01-30 19:30:22,337 - test - INFO - 解析结果: 21 部电影
+2026-01-30 19:30:22,337 - test - INFO - 电影 1: {'title': '非传统浪漫关系', 'douban_id': '37296908', 'rating': None, 'release_date': '01月31日', 'genres': ['剧情', '喜剧', '爱情'], 'poster_url': 'https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2928951663.webp'}
+2026-01-30 19:30:22,337 - test - INFO - 电影 2: {'title': '末日逃生2：迁移', 'douban_id': '35496209', 'rating': None, 'release_date': '01月31日', 'genres': ['动作', '科幻', '惊悚'], 'poster_url': 'https://img1.doubanio.com/view/photo/s_ratio_poster/public/p2929176289.webp'}
+2026-01-30 19:30:22,337 - test - INFO - 电影 3: {'title': '没问题', 'douban_id': '34921171', 'rating': None, 'release_date': '01月31日', 'genres': ['剧情', '喜剧', '家庭'], 'poster_url': 'https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2929224501.webp'}
+2026-01-30 19:30:22,337 - test - INFO - 电影 4: {'title': '鹿鼎记2', 'douban_id': '1306951', 'rating': None, 'release_date': '02月07日', 'genres': ['喜剧', '动作', '武侠'], 'poster_url': 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2929349766.webp'}
+2026-01-30 19:30:22,337 - test - INFO - 电影 5: {'title': '爱乐之城', 'douban_id': '25934014', 'rating': None, 'release_date': '02月14日', 'genres': ['剧情', '爱情', '歌舞'], 'poster_url': 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2929224846.webp'}
+2026-01-30 19:30:22,337 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:30:30,714 - main - INFO - ============================================================
+2026-01-30 19:30:30,714 - main - INFO - 豆瓣电影爬虫启动
+2026-01-30 19:30:30,715 - main - INFO - ============================================================
+2026-01-30 19:30:30,715 - main - INFO - 初始化爬虫...
+2026-01-30 19:30:30,716 - main - INFO - 连接MySQL数据库...
+2026-01-30 19:30:30,726 - mysql_store - INFO - MySQL数据库连接成功
+2026-01-30 19:30:30,726 - main - INFO - 连接Neo4j数据库...
+2026-01-30 19:30:30,735 - neo4j_store - ERROR - Neo4j数据库连接失败: {code: Neo.ClientError.Security.Unauthorized} {message: The client is unauthorized due to authentication failure.}
+2026-01-30 19:30:30,735 - main - WARNING - Neo4j数据库连接失败，将只使用MySQL存储: {code: Neo.ClientError.Security.Unauthorized} {message: The client is unauthorized due to authentication failure.}
+2026-01-30 19:30:30,735 - main - INFO - 开始爬取即将上映的电影...
+2026-01-30 19:30:30,735 - douban_crawler - INFO - 开始爬取电影列表及详情，类别: upcoming, 限制: 50
+2026-01-30 19:30:30,735 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-01-30 19:30:35,283 - parser - INFO - 成功解析 21 部电影
+2026-01-30 19:30:35,284 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-01-30 19:30:35,284 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37296908
+2026-01-30 19:30:38,761 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:30:38,761 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:30:38,761 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 35496209
+2026-01-30 19:30:42,252 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:30:42,252 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:30:42,252 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 34921171
+2026-01-30 19:30:44,937 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:30:44,937 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:30:44,937 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 1306951
+2026-01-30 19:30:47,853 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:30:47,853 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:30:47,854 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 25934014
+2026-01-30 19:30:50,904 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:30:50,904 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:30:50,905 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 26930565
+2026-01-30 19:30:54,266 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:30:54,267 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:30:54,267 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 25853741
+2026-01-30 19:30:56,985 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:30:56,985 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:30:56,986 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36054516
+2026-01-30 19:31:00,507 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:31:00,507 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:31:00,508 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36779597
+2026-01-30 19:31:04,083 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:31:04,084 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:31:04,084 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37395676
+2026-01-30 19:31:06,823 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37395676/
+2026-01-30 19:31:06,823 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:31:07,912 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37395676/
+2026-01-30 19:31:07,912 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:31:10,007 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37395676/
+2026-01-30 19:31:10,007 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:31:14,104 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37395676/
+2026-01-30 19:31:14,105 - requester - ERROR - 请求失败，已重试 3 次: https://movie.douban.com/subject/37395676/
+2026-01-30 19:31:14,105 - douban_crawler - ERROR - 获取电影详情失败，豆瓣ID: 37395676
+2026-01-30 19:31:14,106 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36474027
+2026-01-30 19:31:17,435 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:31:17,435 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:31:17,436 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37242440
+2026-01-30 19:31:20,723 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37242440/
+2026-01-30 19:31:20,723 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:31:21,821 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37242440/
+2026-01-30 19:31:21,822 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:31:23,920 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37242440/
+2026-01-30 19:31:23,920 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:31:28,052 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:31:28,052 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:31:28,052 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37311135
+2026-01-30 19:31:31,545 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37311135/
+2026-01-30 19:31:31,546 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:31:32,650 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37311135/
+2026-01-30 19:31:32,650 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:31:34,739 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37311135/
+2026-01-30 19:31:34,739 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:31:38,840 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37311135/
+2026-01-30 19:31:38,842 - requester - ERROR - 请求失败，已重试 3 次: https://movie.douban.com/subject/37311135/
+2026-01-30 19:31:38,842 - douban_crawler - ERROR - 获取电影详情失败，豆瓣ID: 37311135
+2026-01-30 19:31:38,842 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36883105
+2026-01-30 19:31:42,159 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:31:42,161 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:31:42,161 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37211128
+2026-01-30 19:31:45,253 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37211128/
+2026-01-30 19:31:45,254 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:31:46,346 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37211128/
+2026-01-30 19:31:46,348 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:31:48,453 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37211128/
+2026-01-30 19:31:48,453 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:31:52,586 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:31:52,586 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:31:52,587 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37427493
+2026-01-30 19:31:55,741 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37427493/
+2026-01-30 19:31:55,741 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:31:56,833 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37427493/
+2026-01-30 19:31:56,834 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:31:58,936 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37427493/
+2026-01-30 19:31:58,936 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:32:03,026 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37427493/
+2026-01-30 19:32:03,026 - requester - ERROR - 请求失败，已重试 3 次: https://movie.douban.com/subject/37427493/
+2026-01-30 19:32:03,026 - douban_crawler - ERROR - 获取电影详情失败，豆瓣ID: 37427493
+2026-01-30 19:32:03,027 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37155804
+2026-01-30 19:32:06,423 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:32:06,423 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:32:06,423 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36503073
+2026-01-30 19:32:09,308 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36503073/
+2026-01-30 19:32:09,309 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:32:10,410 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36503073/
+2026-01-30 19:32:10,410 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:32:12,508 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36503073/
+2026-01-30 19:32:12,508 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:32:16,634 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:32:16,638 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:32:16,638 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36963690
+2026-01-30 19:32:19,297 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36963690/
+2026-01-30 19:32:19,298 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:32:20,399 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36963690/
+2026-01-30 19:32:20,400 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:32:22,502 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36963690/
+2026-01-30 19:32:22,503 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:32:26,599 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36963690/
+2026-01-30 19:32:26,600 - requester - ERROR - 请求失败，已重试 3 次: https://movie.douban.com/subject/36963690/
+2026-01-30 19:32:26,600 - douban_crawler - ERROR - 获取电影详情失败，豆瓣ID: 36963690
+2026-01-30 19:32:26,600 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36910970
+2026-01-30 19:32:29,978 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:32:29,983 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:32:29,983 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36650727
+2026-01-30 19:32:33,024 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36650727/
+2026-01-30 19:32:33,025 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:32:34,114 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36650727/
+2026-01-30 19:32:34,114 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:32:36,200 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36650727/
+2026-01-30 19:32:36,200 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:32:40,342 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:32:40,342 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:32:40,342 - douban_crawler - INFO - 成功爬取 17 部电影的详情
+2026-01-30 19:32:40,344 - main - INFO - 共爬取 17 部电影
+2026-01-30 19:32:40,344 - main - INFO - 开始保存到数据库...
+2026-01-30 19:32:40,355 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,359 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,360 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,362 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,363 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,364 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,366 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,367 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,368 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,369 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,370 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,371 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,372 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,372 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,373 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,373 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,374 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,374 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,375 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,375 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,376 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,377 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,377 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,378 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,379 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,379 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,380 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,380 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,380 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,382 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,383 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,383 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,384 - mysql_store - ERROR - 检查重复失败: (1054, "Unknown column 'source_id' in 'where clause'")
+2026-01-30 19:32:40,384 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'original_title' in 'field list'")
+2026-01-30 19:32:40,385 - main - INFO - 爬虫执行完成
+2026-01-30 19:32:40,385 - main - INFO - 清理资源...
+2026-01-30 19:32:40,388 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:32:40,388 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-01-30 19:32:40,389 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-01-30 19:32:40,389 - main - INFO - 爬虫退出
+2026-01-30 19:33:23,835 - main - INFO - ============================================================
+2026-01-30 19:33:23,835 - main - INFO - 豆瓣电影爬虫启动
+2026-01-30 19:33:23,835 - main - INFO - ============================================================
+2026-01-30 19:33:23,835 - main - INFO - 初始化爬虫...
+2026-01-30 19:33:23,836 - main - INFO - 连接MySQL数据库...
+2026-01-30 19:33:23,845 - mysql_store - INFO - MySQL数据库连接成功
+2026-01-30 19:33:23,845 - main - INFO - 连接Neo4j数据库...
+2026-01-30 19:33:23,856 - neo4j_store - ERROR - Neo4j数据库连接失败: {code: Neo.ClientError.Security.Unauthorized} {message: The client is unauthorized due to authentication failure.}
+2026-01-30 19:33:23,856 - main - WARNING - Neo4j数据库连接失败，将只使用MySQL存储: {code: Neo.ClientError.Security.Unauthorized} {message: The client is unauthorized due to authentication failure.}
+2026-01-30 19:33:23,856 - main - INFO - 开始爬取即将上映的电影...
+2026-01-30 19:33:23,856 - douban_crawler - INFO - 开始爬取电影列表及详情，类别: upcoming, 限制: 50
+2026-01-30 19:33:23,856 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-01-30 19:33:28,802 - parser - INFO - 成功解析 21 部电影
+2026-01-30 19:33:28,802 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-01-30 19:33:28,802 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37296908
+2026-01-30 19:33:33,226 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:33:33,226 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:33:33,226 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 35496209
+2026-01-30 19:33:36,722 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:33:36,722 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:33:36,722 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 34921171
+2026-01-30 19:33:40,063 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:33:40,064 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:33:40,064 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 1306951
+2026-01-30 19:33:43,342 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:33:43,342 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:33:43,343 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 25934014
+2026-01-30 19:33:46,898 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:33:46,898 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:33:46,898 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 26930565
+2026-01-30 19:33:49,654 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:33:49,655 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:33:49,655 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 25853741
+2026-01-30 19:33:52,649 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:33:52,649 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:33:52,649 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36054516
+2026-01-30 19:33:55,935 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:33:55,935 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:33:55,936 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36779597
+2026-01-30 19:33:59,163 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:33:59,164 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:33:59,164 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37395676
+2026-01-30 19:34:02,010 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37395676/
+2026-01-30 19:34:02,011 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:34:03,129 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37395676/
+2026-01-30 19:34:03,130 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:34:05,245 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37395676/
+2026-01-30 19:34:05,246 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:34:09,354 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37395676/
+2026-01-30 19:34:09,355 - requester - ERROR - 请求失败，已重试 3 次: https://movie.douban.com/subject/37395676/
+2026-01-30 19:34:09,356 - douban_crawler - ERROR - 获取电影详情失败，豆瓣ID: 37395676
+2026-01-30 19:34:09,356 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36474027
+2026-01-30 19:34:12,379 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:34:12,379 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:34:12,380 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37242440
+2026-01-30 19:34:15,588 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37242440/
+2026-01-30 19:34:15,589 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:34:16,706 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37242440/
+2026-01-30 19:34:16,710 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:34:18,826 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37242440/
+2026-01-30 19:34:18,827 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:34:22,958 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:34:22,959 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:34:22,960 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37311135
+2026-01-30 19:34:26,529 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37311135/
+2026-01-30 19:34:26,529 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:34:27,637 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37311135/
+2026-01-30 19:34:27,638 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:34:29,758 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37311135/
+2026-01-30 19:34:29,759 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:34:33,905 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:34:33,906 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:34:33,906 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36883105
+2026-01-30 19:34:36,822 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36883105/
+2026-01-30 19:34:36,822 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:34:37,941 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36883105/
+2026-01-30 19:34:37,942 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:34:40,061 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36883105/
+2026-01-30 19:34:40,061 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:34:44,170 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36883105/
+2026-01-30 19:34:44,172 - requester - ERROR - 请求失败，已重试 3 次: https://movie.douban.com/subject/36883105/
+2026-01-30 19:34:44,172 - douban_crawler - ERROR - 获取电影详情失败，豆瓣ID: 36883105
+2026-01-30 19:34:44,172 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37211128
+2026-01-30 19:34:47,004 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:34:47,004 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:34:47,005 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37427493
+2026-01-30 19:34:49,745 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37427493/
+2026-01-30 19:34:49,746 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:34:50,854 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37427493/
+2026-01-30 19:34:50,854 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:34:52,967 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37427493/
+2026-01-30 19:34:52,968 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:34:57,079 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37427493/
+2026-01-30 19:34:57,080 - requester - ERROR - 请求失败，已重试 3 次: https://movie.douban.com/subject/37427493/
+2026-01-30 19:34:57,080 - douban_crawler - ERROR - 获取电影详情失败，豆瓣ID: 37427493
+2026-01-30 19:34:57,080 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37155804
+2026-01-30 19:35:00,223 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:35:00,224 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:35:00,224 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36503073
+2026-01-30 19:35:03,350 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36503073/
+2026-01-30 19:35:03,350 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:35:04,456 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36503073/
+2026-01-30 19:35:04,456 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:35:06,572 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36503073/
+2026-01-30 19:35:06,572 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:35:10,706 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:35:10,707 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:35:10,707 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36963690
+2026-01-30 19:35:13,516 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36963690/
+2026-01-30 19:35:13,517 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:35:14,640 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36963690/
+2026-01-30 19:35:14,640 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:35:16,745 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36963690/
+2026-01-30 19:35:16,746 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:35:20,855 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36963690/
+2026-01-30 19:35:20,855 - requester - ERROR - 请求失败，已重试 3 次: https://movie.douban.com/subject/36963690/
+2026-01-30 19:35:20,856 - douban_crawler - ERROR - 获取电影详情失败，豆瓣ID: 36963690
+2026-01-30 19:35:20,856 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36910970
+2026-01-30 19:35:24,249 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:35:24,250 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:35:24,250 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36650727
+2026-01-30 19:35:27,737 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36650727/
+2026-01-30 19:35:27,737 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:35:28,849 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36650727/
+2026-01-30 19:35:28,849 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:35:30,959 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36650727/
+2026-01-30 19:35:30,960 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:35:35,109 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:35:35,109 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:35:35,109 - douban_crawler - INFO - 成功爬取 17 部电影的详情
+2026-01-30 19:35:35,110 - main - INFO - 共爬取 17 部电影
+2026-01-30 19:35:35,110 - main - INFO - 开始保存到数据库...
+2026-01-30 19:35:35,114 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,117 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,120 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,123 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,126 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,128 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,130 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,132 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,134 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,136 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,138 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,140 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,142 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,144 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,146 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,148 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,150 - mysql_store - ERROR - 保存电影失败: (1054, "Unknown column 'crawled_at' in 'field list'")
+2026-01-30 19:35:35,150 - main - INFO - 爬虫执行完成
+2026-01-30 19:35:35,151 - main - INFO - 清理资源...
+2026-01-30 19:35:35,154 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:35:35,154 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-01-30 19:35:35,155 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-01-30 19:35:35,155 - main - INFO - 爬虫退出
+2026-01-30 19:35:51,746 - main - INFO - ============================================================
+2026-01-30 19:35:51,747 - main - INFO - 豆瓣电影爬虫启动
+2026-01-30 19:35:51,747 - main - INFO - ============================================================
+2026-01-30 19:35:51,747 - main - INFO - 初始化爬虫...
+2026-01-30 19:35:51,749 - main - INFO - 连接MySQL数据库...
+2026-01-30 19:35:51,757 - mysql_store - INFO - MySQL数据库连接成功
+2026-01-30 19:35:51,757 - main - INFO - 连接Neo4j数据库...
+2026-01-30 19:35:51,768 - neo4j_store - ERROR - Neo4j数据库连接失败: {code: Neo.ClientError.Security.Unauthorized} {message: The client is unauthorized due to authentication failure.}
+2026-01-30 19:35:51,768 - main - WARNING - Neo4j数据库连接失败，将只使用MySQL存储: {code: Neo.ClientError.Security.Unauthorized} {message: The client is unauthorized due to authentication failure.}
+2026-01-30 19:35:51,769 - main - INFO - 开始爬取即将上映的电影...
+2026-01-30 19:35:51,769 - douban_crawler - INFO - 开始爬取电影列表及详情，类别: upcoming, 限制: 50
+2026-01-30 19:35:51,769 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-01-30 19:35:56,006 - parser - INFO - 成功解析 21 部电影
+2026-01-30 19:35:56,007 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-01-30 19:35:56,007 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37296908
+2026-01-30 19:35:59,009 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:35:59,009 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:35:59,010 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 35496209
+2026-01-30 19:36:01,963 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:36:01,963 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:36:01,964 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 34921171
+2026-01-30 19:36:04,984 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:36:04,985 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:36:04,985 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 1306951
+2026-01-30 19:36:08,079 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:36:08,079 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:36:08,080 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 25934014
+2026-01-30 19:36:11,370 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:36:11,370 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:36:11,371 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 26930565
+2026-01-30 19:36:14,670 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:36:14,672 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:36:14,672 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 25853741
+2026-01-30 19:36:18,127 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:36:18,127 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:36:18,128 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36054516
+2026-01-30 19:36:21,464 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:36:21,464 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:36:21,464 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36779597
+2026-01-30 19:36:24,838 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:36:24,840 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:36:24,840 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37395676
+2026-01-30 19:36:27,565 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37395676/
+2026-01-30 19:36:27,566 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:36:28,673 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37395676/
+2026-01-30 19:36:28,674 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:36:30,782 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37395676/
+2026-01-30 19:36:30,782 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:36:34,887 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37395676/
+2026-01-30 19:36:34,887 - requester - ERROR - 请求失败，已重试 3 次: https://movie.douban.com/subject/37395676/
+2026-01-30 19:36:34,888 - douban_crawler - ERROR - 获取电影详情失败，豆瓣ID: 37395676
+2026-01-30 19:36:34,888 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36474027
+2026-01-30 19:36:38,352 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:36:38,352 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:36:38,353 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37242440
+2026-01-30 19:36:41,554 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37242440/
+2026-01-30 19:36:41,554 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:36:42,665 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37242440/
+2026-01-30 19:36:42,666 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:36:44,768 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37242440/
+2026-01-30 19:36:44,768 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:36:48,892 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:36:48,892 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:36:48,892 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37311135
+2026-01-30 19:36:51,563 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37311135/
+2026-01-30 19:36:51,564 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:36:52,670 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37311135/
+2026-01-30 19:36:52,670 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:36:54,776 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37311135/
+2026-01-30 19:36:54,776 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:36:58,890 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37311135/
+2026-01-30 19:36:58,890 - requester - ERROR - 请求失败，已重试 3 次: https://movie.douban.com/subject/37311135/
+2026-01-30 19:36:58,890 - douban_crawler - ERROR - 获取电影详情失败，豆瓣ID: 37311135
+2026-01-30 19:36:58,890 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36883105
+2026-01-30 19:37:02,124 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:37:02,125 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:37:02,126 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37211128
+2026-01-30 19:37:05,116 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37211128/
+2026-01-30 19:37:05,117 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:37:06,228 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37211128/
+2026-01-30 19:37:06,228 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:37:08,330 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37211128/
+2026-01-30 19:37:08,330 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:37:12,455 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:37:12,455 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:37:12,456 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37427493
+2026-01-30 19:37:15,185 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37427493/
+2026-01-30 19:37:15,186 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:37:16,298 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37427493/
+2026-01-30 19:37:16,298 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:37:18,403 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37427493/
+2026-01-30 19:37:18,403 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:37:22,512 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/37427493/
+2026-01-30 19:37:22,512 - requester - ERROR - 请求失败，已重试 3 次: https://movie.douban.com/subject/37427493/
+2026-01-30 19:37:22,512 - douban_crawler - ERROR - 获取电影详情失败，豆瓣ID: 37427493
+2026-01-30 19:37:22,512 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 37155804
+2026-01-30 19:37:25,880 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:37:25,880 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:37:25,880 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36503073
+2026-01-30 19:37:28,836 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36503073/
+2026-01-30 19:37:28,837 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:37:29,940 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36503073/
+2026-01-30 19:37:29,941 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:37:32,055 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36503073/
+2026-01-30 19:37:32,055 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:37:36,189 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:37:36,189 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:37:36,189 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36963690
+2026-01-30 19:37:39,604 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36963690/
+2026-01-30 19:37:39,604 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:37:40,711 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36963690/
+2026-01-30 19:37:40,711 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:37:42,811 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36963690/
+2026-01-30 19:37:42,811 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:37:46,917 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36963690/
+2026-01-30 19:37:46,917 - requester - ERROR - 请求失败，已重试 3 次: https://movie.douban.com/subject/36963690/
+2026-01-30 19:37:46,917 - douban_crawler - ERROR - 获取电影详情失败，豆瓣ID: 36963690
+2026-01-30 19:37:46,917 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36910970
+2026-01-30 19:37:50,283 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:37:50,284 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:37:50,284 - douban_crawler - INFO - 开始爬取电影详情，豆瓣ID: 36650727
+2026-01-30 19:37:53,329 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36650727/
+2026-01-30 19:37:53,329 - requester - INFO - 等待 1 秒后重试...
+2026-01-30 19:37:54,435 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36650727/
+2026-01-30 19:37:54,435 - requester - INFO - 等待 2 秒后重试...
+2026-01-30 19:37:56,541 - requester - WARNING - 请求失败，状态码: 429, URL: https://movie.douban.com/subject/36650727/
+2026-01-30 19:37:56,541 - requester - INFO - 等待 4 秒后重试...
+2026-01-30 19:38:00,662 - parser - INFO - 成功解析电影详情: None
+2026-01-30 19:38:00,663 - douban_crawler - INFO - 成功爬取电影详情: None
+2026-01-30 19:38:00,663 - douban_crawler - INFO - 成功爬取 17 部电影的详情
+2026-01-30 19:38:00,663 - main - INFO - 共爬取 17 部电影
+2026-01-30 19:38:00,663 - main - INFO - 开始保存到数据库...
+2026-01-30 19:38:00,675 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,678 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,680 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,682 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,684 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,687 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,689 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,691 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,693 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,694 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,695 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,697 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,698 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,699 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,701 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,703 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,706 - mysql_store - ERROR - 保存电影失败: (1048, "Column 'title' cannot be null")
+2026-01-30 19:38:00,708 - main - INFO - 爬虫执行完成
+2026-01-30 19:38:00,708 - main - INFO - 清理资源...
+2026-01-30 19:38:00,712 - requester - INFO - HTTP会话已关闭
+2026-01-30 19:38:00,712 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-01-30 19:38:00,713 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-01-30 19:38:00,713 - main - INFO - 爬虫退出
+2026-01-30 19:42:37,089 - test - INFO - 尝试连接Neo4j: bolt://localhost:7687
+2026-01-30 19:42:37,089 - test - INFO - 用户名: neo4j
+2026-01-30 19:42:37,105 - test - ERROR - Neo4j连接失败: {code: Neo.ClientError.Security.Unauthorized} {message: The client is unauthorized due to authentication failure.}
+2026-01-30 19:42:37,105 - test - INFO - 尝试第二个密码...
+2026-01-30 19:42:37,130 - test - ERROR - Neo4j连接失败（密码2）: The client has provided incorrect authentication details too many times in a row.
+2026-01-30 19:48:23,131 - test - INFO - 尝试连接Neo4j: bolt://localhost:7687
+2026-01-30 19:48:23,131 - test - INFO - 用户名: neo4j
+2026-01-30 19:48:23,214 - test - INFO - Neo4j连接成功！测试查询结果: 1
+2026-01-30 19:48:23,268 - test - INFO - Neo4j数据库信息:
+2026-01-30 19:48:23,271 - test - INFO -   - Neo4j Kernel: ['2025.10.1'] enterprise
+2026-01-30 19:48:23,271 - test - INFO -   - Cypher: ['5', '25'] 
+2026-01-30 19:48:23,272 - test - INFO - Neo4j连接测试完成
+2026-01-30 19:57:46,150 - test - INFO - 请求URL: https://movie.douban.com/subject/37296908/
+2026-01-30 19:57:49,538 - test - INFO - 状态码: 200
+2026-01-30 19:57:49,538 - test - INFO - 响应长度: 2710
+2026-01-30 19:57:49,542 - test - INFO - 详情页面HTML已保存到 douban_detail.html
+2026-01-30 19:57:49,651 - test - INFO - 导演数量: 0
+2026-01-30 19:57:49,651 - test - INFO - 演员数量: 0
+2026-01-30 19:57:49,651 - test - INFO - 类型数量: 0
+2026-01-30 19:57:49,651 - test - INFO - 类型: []
+2026-01-30 19:57:49,652 - test - INFO - 总链接数: 0
+2026-01-30 19:57:49,652 - test - INFO - 包含'导演'的文本数量: 0
+2026-01-30 19:57:49,652 - requester - INFO - HTTP会话已关闭
+2026-01-30 20:07:27,523 - main - INFO - ============================================================
+2026-01-30 20:07:27,524 - main - INFO - 豆瓣电影爬虫启动
+2026-01-30 20:07:27,524 - main - INFO - ============================================================
+2026-01-30 20:07:27,524 - main - INFO - 初始化爬虫...
+2026-01-30 20:07:27,525 - main - INFO - 连接MySQL数据库...
+2026-01-30 20:07:27,557 - mysql_store - INFO - MySQL数据库连接成功
+2026-01-30 20:07:27,559 - main - INFO - 连接Neo4j数据库...
+2026-01-30 20:07:27,656 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-01-30 20:07:27,656 - main - INFO - Neo4j数据库连接成功
+2026-01-30 20:07:27,657 - main - INFO - 开始爬取即将上映的电影...
+2026-01-30 20:07:27,657 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-01-30 20:07:27,657 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-01-30 20:07:32,275 - parser - INFO - 成功解析 21 部电影
+2026-01-30 20:07:32,275 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-01-30 20:07:32,275 - douban_crawler - INFO - 成功爬取 21 部电影（仅列表页数据）
+2026-01-30 20:07:32,275 - main - INFO - 共爬取 21 部电影
+2026-01-30 20:07:32,276 - main - INFO - 开始保存到数据库...
+2026-01-30 20:07:32,280 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '01月31日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,282 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '01月31日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,282 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '01月31日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,283 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '02月07日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,284 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '02月14日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,285 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '02月14日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,286 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '02月14日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,287 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '02月14日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,289 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '02月14日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,291 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '02月14日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,292 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '02月17日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,293 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '02月17日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,295 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '02月17日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,296 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '02月17日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,298 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '02月17日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,299 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '02月17日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,301 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '02月' for column 'release_date' at row 1")
+2026-01-30 20:07:32,303 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '03月06日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,304 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '03月13日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,306 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '03月14日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,307 - mysql_store - ERROR - 保存电影失败: (1292, "Incorrect date value: '03月14日' for column 'release_date' at row 1")
+2026-01-30 20:07:32,652 - main - INFO - 爬虫执行完成
+2026-01-30 20:07:32,652 - main - INFO - 清理资源...
+2026-01-30 20:07:32,655 - requester - INFO - HTTP会话已关闭
+2026-01-30 20:07:32,655 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-01-30 20:07:32,655 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-01-30 20:07:32,656 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-01-30 20:07:32,656 - main - INFO - 爬虫退出
+2026-01-30 20:07:58,673 - main - INFO - ============================================================
+2026-01-30 20:07:58,674 - main - INFO - 豆瓣电影爬虫启动
+2026-01-30 20:07:58,674 - main - INFO - ============================================================
+2026-01-30 20:07:58,674 - main - INFO - 初始化爬虫...
+2026-01-30 20:07:58,677 - main - INFO - 连接MySQL数据库...
+2026-01-30 20:07:58,690 - mysql_store - INFO - MySQL数据库连接成功
+2026-01-30 20:07:58,690 - main - INFO - 连接Neo4j数据库...
+2026-01-30 20:07:58,711 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-01-30 20:07:58,711 - main - INFO - Neo4j数据库连接成功
+2026-01-30 20:07:58,712 - main - INFO - 开始爬取即将上映的电影...
+2026-01-30 20:07:58,712 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-01-30 20:07:58,712 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-01-30 20:08:03,569 - parser - INFO - 成功解析 21 部电影
+2026-01-30 20:08:03,570 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-01-30 20:08:03,570 - douban_crawler - INFO - 成功爬取 21 部电影（仅列表页数据）
+2026-01-30 20:08:03,570 - main - INFO - 共爬取 21 部电影
+2026-01-30 20:08:03,570 - main - INFO - 开始保存到数据库...
+2026-01-30 20:08:03,593 - mysql_store - INFO - 成功保存电影: 非传统浪漫关系, ID: 1753
+2026-01-30 20:08:03,599 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:03,600 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:03,601 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:03,601 - mysql_store - INFO - 成功保存电影详情: 非传统浪漫关系
+2026-01-30 20:08:04,672 - neo4j_store - INFO - 成功保存电影到Neo4j: 非传统浪漫关系
+2026-01-30 20:08:04,699 - mysql_store - INFO - 成功保存电影: 末日逃生2：迁移, ID: 1754
+2026-01-30 20:08:04,701 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:04,702 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:04,703 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:04,703 - mysql_store - INFO - 成功保存电影详情: 末日逃生2：迁移
+2026-01-30 20:08:04,791 - neo4j_store - INFO - 成功保存电影到Neo4j: 末日逃生2：迁移
+2026-01-30 20:08:04,802 - mysql_store - INFO - 成功保存电影: 没问题, ID: 1755
+2026-01-30 20:08:04,803 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:04,803 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:04,805 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:04,805 - mysql_store - INFO - 成功保存电影详情: 没问题
+2026-01-30 20:08:04,872 - neo4j_store - INFO - 成功保存电影到Neo4j: 没问题
+2026-01-30 20:08:04,887 - mysql_store - INFO - 成功保存电影: 鹿鼎记2, ID: 1756
+2026-01-30 20:08:04,888 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:04,889 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:04,890 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:04,890 - mysql_store - INFO - 成功保存电影详情: 鹿鼎记2
+2026-01-30 20:08:04,993 - neo4j_store - INFO - 成功保存电影到Neo4j: 鹿鼎记2
+2026-01-30 20:08:05,005 - mysql_store - INFO - 成功保存电影: 爱乐之城, ID: 1757
+2026-01-30 20:08:05,007 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,008 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,009 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,009 - mysql_store - INFO - 成功保存电影详情: 爱乐之城
+2026-01-30 20:08:05,045 - neo4j_store - INFO - 成功保存电影到Neo4j: 爱乐之城
+2026-01-30 20:08:05,059 - mysql_store - INFO - 成功保存电影: 营救汪星人, ID: 1758
+2026-01-30 20:08:05,060 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,061 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,062 - mysql_store - INFO - 成功保存电影详情: 营救汪星人
+2026-01-30 20:08:05,123 - neo4j_store - INFO - 成功保存电影到Neo4j: 营救汪星人
+2026-01-30 20:08:05,143 - mysql_store - INFO - 成功保存电影: 藏地情书, ID: 1759
+2026-01-30 20:08:05,144 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,144 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,144 - mysql_store - INFO - 成功保存电影详情: 藏地情书
+2026-01-30 20:08:05,196 - neo4j_store - INFO - 成功保存电影到Neo4j: 藏地情书
+2026-01-30 20:08:05,207 - mysql_store - INFO - 成功保存电影: 喜欢上“欠欠”的你, ID: 1760
+2026-01-30 20:08:05,208 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,210 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,211 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,211 - mysql_store - INFO - 成功保存电影详情: 喜欢上“欠欠”的你
+2026-01-30 20:08:05,246 - neo4j_store - INFO - 成功保存电影到Neo4j: 喜欢上“欠欠”的你
+2026-01-30 20:08:05,253 - mysql_store - INFO - 成功保存电影: 只爱你, ID: 1761
+2026-01-30 20:08:05,254 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,255 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,256 - mysql_store - INFO - 成功保存电影详情: 只爱你
+2026-01-30 20:08:05,288 - neo4j_store - INFO - 成功保存电影到Neo4j: 只爱你
+2026-01-30 20:08:05,312 - mysql_store - INFO - 成功保存电影: 遇见不同的遇见, ID: 1762
+2026-01-30 20:08:05,313 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,314 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,315 - mysql_store - INFO - 成功保存电影详情: 遇见不同的遇见
+2026-01-30 20:08:05,340 - neo4j_store - INFO - 成功保存电影到Neo4j: 遇见不同的遇见
+2026-01-30 20:08:05,347 - mysql_store - INFO - 成功保存电影: 镖人：风起大漠, ID: 1763
+2026-01-30 20:08:05,348 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,349 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,350 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,350 - mysql_store - INFO - 成功保存电影详情: 镖人：风起大漠
+2026-01-30 20:08:05,423 - neo4j_store - INFO - 成功保存电影到Neo4j: 镖人：风起大漠
+2026-01-30 20:08:05,436 - mysql_store - INFO - 成功保存电影: 惊蛰无声, ID: 1764
+2026-01-30 20:08:05,437 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,437 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,439 - mysql_store - INFO - 成功保存电影详情: 惊蛰无声
+2026-01-30 20:08:05,465 - neo4j_store - INFO - 成功保存电影到Neo4j: 惊蛰无声
+2026-01-30 20:08:05,479 - mysql_store - INFO - 成功保存电影: 飞驰人生3, ID: 1765
+2026-01-30 20:08:05,479 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,481 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,482 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,482 - mysql_store - INFO - 成功保存电影详情: 飞驰人生3
+2026-01-30 20:08:05,514 - neo4j_store - INFO - 成功保存电影到Neo4j: 飞驰人生3
+2026-01-30 20:08:05,527 - mysql_store - INFO - 成功保存电影: 星河入梦, ID: 1766
+2026-01-30 20:08:05,529 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,530 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,531 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,531 - mysql_store - INFO - 成功保存电影详情: 星河入梦
+2026-01-30 20:08:05,571 - neo4j_store - INFO - 成功保存电影到Neo4j: 星河入梦
+2026-01-30 20:08:05,579 - mysql_store - INFO - 成功保存电影: 熊猫计划之部落奇遇记, ID: 1767
+2026-01-30 20:08:05,581 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,582 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,582 - mysql_store - INFO - 成功保存电影详情: 熊猫计划之部落奇遇记
+2026-01-30 20:08:05,622 - neo4j_store - INFO - 成功保存电影到Neo4j: 熊猫计划之部落奇遇记
+2026-01-30 20:08:05,630 - mysql_store - INFO - 成功保存电影: 熊出没·年年有熊, ID: 1768
+2026-01-30 20:08:05,631 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,632 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,633 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,633 - mysql_store - INFO - 成功保存电影详情: 熊出没·年年有熊
+2026-01-30 20:08:05,682 - neo4j_store - INFO - 成功保存电影到Neo4j: 熊出没·年年有熊
+2026-01-30 20:08:05,692 - mysql_store - INFO - 成功保存电影: 年夜“犯”, ID: 1769
+2026-01-30 20:08:05,693 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,696 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,697 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,698 - mysql_store - INFO - 成功保存电影详情: 年夜“犯”
+2026-01-30 20:08:05,813 - neo4j_store - INFO - 成功保存电影到Neo4j: 年夜“犯”
+2026-01-30 20:08:05,820 - mysql_store - INFO - 成功保存电影: 暗黑新娘！, ID: 1770
+2026-01-30 20:08:05,821 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,822 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,823 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,823 - mysql_store - INFO - 成功保存电影详情: 暗黑新娘！
+2026-01-30 20:08:05,872 - neo4j_store - INFO - 成功保存电影到Neo4j: 暗黑新娘！
+2026-01-30 20:08:05,880 - mysql_store - INFO - 成功保存电影: 呼啸山庄, ID: 1771
+2026-01-30 20:08:05,881 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,882 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,882 - mysql_store - INFO - 成功保存电影详情: 呼啸山庄
+2026-01-30 20:08:05,910 - neo4j_store - INFO - 成功保存电影到Neo4j: 呼啸山庄
+2026-01-30 20:08:05,919 - mysql_store - INFO - 成功保存电影: 奇迹梦之队, ID: 1772
+2026-01-30 20:08:05,920 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,921 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,922 - mysql_store - ERROR - 获取或创建类型失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-01-30 20:08:05,922 - mysql_store - INFO - 成功保存电影详情: 奇迹梦之队
+2026-01-30 20:08:05,957 - neo4j_store - INFO - 成功保存电影到Neo4j: 奇迹梦之队
+2026-01-30 20:08:05,964 - mysql_store - INFO - 成功保存电影: 上学路上之山海无阻, ID: 1773
+2026-01-30 20:08:05,964 - mysql_store - INFO - 成功保存电影详情: 上学路上之山海无阻
+2026-01-30 20:08:05,977 - neo4j_store - INFO - 成功保存电影到Neo4j: 上学路上之山海无阻
+2026-01-30 20:08:06,019 - main - INFO - 爬虫执行完成
+2026-01-30 20:08:06,020 - main - INFO - 清理资源...
+2026-01-30 20:08:06,021 - requester - INFO - HTTP会话已关闭
+2026-01-30 20:08:06,021 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-01-30 20:08:06,021 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-01-30 20:08:06,022 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-01-30 20:08:06,022 - main - INFO - 爬虫退出
+2026-01-30 20:08:34,742 - main - INFO - ============================================================
+2026-01-30 20:08:34,742 - main - INFO - 豆瓣电影爬虫启动
+2026-01-30 20:08:34,742 - main - INFO - ============================================================
+2026-01-30 20:08:34,742 - main - INFO - 初始化爬虫...
+2026-01-30 20:08:34,743 - main - INFO - 连接MySQL数据库...
+2026-01-30 20:08:34,752 - mysql_store - INFO - MySQL数据库连接成功
+2026-01-30 20:08:34,752 - main - INFO - 连接Neo4j数据库...
+2026-01-30 20:08:34,784 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-01-30 20:08:34,785 - main - INFO - Neo4j数据库连接成功
+2026-01-30 20:08:34,785 - main - INFO - 开始爬取即将上映的电影...
+2026-01-30 20:08:34,785 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-01-30 20:08:34,785 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-01-30 20:08:39,146 - parser - INFO - 成功解析 21 部电影
+2026-01-30 20:08:39,146 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-01-30 20:08:39,146 - douban_crawler - INFO - 成功爬取 21 部电影（仅列表页数据）
+2026-01-30 20:08:39,146 - main - INFO - 共爬取 21 部电影
+2026-01-30 20:08:39,146 - main - INFO - 开始保存到数据库...
+2026-01-30 20:08:39,147 - mysql_store - INFO - 电影已存在，跳过: 非传统浪漫关系
+2026-01-30 20:08:39,147 - mysql_store - INFO - 电影已存在，跳过: 末日逃生2：迁移
+2026-01-30 20:08:39,149 - mysql_store - INFO - 电影已存在，跳过: 没问题
+2026-01-30 20:08:39,149 - mysql_store - INFO - 电影已存在，跳过: 鹿鼎记2
+2026-01-30 20:08:39,149 - mysql_store - INFO - 电影已存在，跳过: 爱乐之城
+2026-01-30 20:08:39,151 - mysql_store - INFO - 电影已存在，跳过: 营救汪星人
+2026-01-30 20:08:39,152 - mysql_store - INFO - 电影已存在，跳过: 藏地情书
+2026-01-30 20:08:39,153 - mysql_store - INFO - 电影已存在，跳过: 喜欢上“欠欠”的你
+2026-01-30 20:08:39,153 - mysql_store - INFO - 电影已存在，跳过: 只爱你
+2026-01-30 20:08:39,154 - mysql_store - INFO - 电影已存在，跳过: 遇见不同的遇见
+2026-01-30 20:08:39,155 - mysql_store - INFO - 电影已存在，跳过: 镖人：风起大漠
+2026-01-30 20:08:39,155 - mysql_store - INFO - 电影已存在，跳过: 惊蛰无声
+2026-01-30 20:08:39,156 - mysql_store - INFO - 电影已存在，跳过: 飞驰人生3
+2026-01-30 20:08:39,157 - mysql_store - INFO - 电影已存在，跳过: 星河入梦
+2026-01-30 20:08:39,157 - mysql_store - INFO - 电影已存在，跳过: 熊猫计划之部落奇遇记
+2026-01-30 20:08:39,158 - mysql_store - INFO - 电影已存在，跳过: 熊出没·年年有熊
+2026-01-30 20:08:39,159 - mysql_store - INFO - 电影已存在，跳过: 年夜“犯”
+2026-01-30 20:08:39,159 - mysql_store - INFO - 电影已存在，跳过: 暗黑新娘！
+2026-01-30 20:08:39,160 - mysql_store - INFO - 电影已存在，跳过: 呼啸山庄
+2026-01-30 20:08:39,161 - mysql_store - INFO - 电影已存在，跳过: 奇迹梦之队
+2026-01-30 20:08:39,161 - mysql_store - INFO - 电影已存在，跳过: 上学路上之山海无阻
+2026-01-30 20:08:39,217 - main - INFO - 爬虫执行完成
+2026-01-30 20:08:39,218 - main - INFO - 清理资源...
+2026-01-30 20:08:39,219 - requester - INFO - HTTP会话已关闭
+2026-01-30 20:08:39,219 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-01-30 20:08:39,219 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-01-30 20:08:39,221 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-01-30 20:08:39,221 - main - INFO - 爬虫退出
+2026-01-30 20:36:36,000 - main - INFO - ============================================================
+2026-01-30 20:36:36,001 - main - INFO - 豆瓣电影爬虫启动
+2026-01-30 20:36:36,002 - main - INFO - ============================================================
+2026-01-30 20:36:36,002 - main - INFO - 初始化爬虫...
+2026-01-30 20:36:36,005 - main - INFO - 连接MySQL数据库...
+2026-01-30 20:36:36,048 - mysql_store - ERROR - MySQL数据库连接失败: 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2026-01-30 20:36:36,049 - main - ERROR - 爬虫执行失败: 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+Traceback (most recent call last):
+  File "main.py", line 84, in main
+    mysql_store = MySQLStore()
+  File "F:\JavaWEB\RC\crawler\storage\mysql_store.py", line 23, in __init__
+    self.connect()
+  File "F:\JavaWEB\RC\crawler\storage\mysql_store.py", line 35, in connect
+    cursorclass=pymysql.cursors.DictCursor
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\connections.py", line 353, in __init__
+    self.connect()
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\connections.py", line 633, in connect
+    self._request_authentication()
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\connections.py", line 932, in _request_authentication
+    auth_packet = _auth.caching_sha2_password_auth(self, auth_packet)
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\_auth.py", line 265, in caching_sha2_password_auth
+    data = sha2_rsa_encrypt(conn.password, conn.salt, conn.server_public_key)
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\_auth.py", line 144, in sha2_rsa_encrypt
+    "'cryptography' package is required for sha256_password or caching_sha2_password auth methods"
+RuntimeError: 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2026-01-30 20:36:36,058 - main - INFO - 清理资源...
+2026-01-30 20:36:36,058 - requester - INFO - HTTP会话已关闭
+2026-01-30 20:36:36,058 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-01-30 20:36:36,059 - main - INFO - 爬虫退出
+2026-01-30 20:37:55,372 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-01-30 20:37:59,381 - test - INFO - 状态码: 200
+2026-01-30 20:37:59,382 - test - INFO - 响应长度: 101008
+2026-01-30 20:37:59,382 - test - INFO - 响应编码: utf-8
+2026-01-30 20:37:59,383 - test - INFO - Content-Type: text/html; charset=utf-8
+2026-01-30 20:37:59,383 - test - INFO - Content-Encoding: br
+2026-01-30 20:37:59,384 - test - INFO - 响应内容包含HTML标签
+2026-01-30 20:37:59,385 - test - INFO - 响应内容正常
+2026-01-30 20:37:59,385 - requester - INFO - HTTP会话已关闭
+2026-01-30 20:38:41,998 - test - INFO - 尝试连接Neo4j: bolt://localhost:7687
+2026-01-30 20:38:41,999 - test - INFO - 用户名: neo4j
+2026-01-30 20:38:42,177 - test - INFO - Neo4j连接成功！测试查询结果: 1
+2026-01-30 20:38:42,257 - test - INFO - Neo4j数据库信息:
+2026-01-30 20:38:42,276 - test - INFO -   - Neo4j Kernel: ['2025.10.1'] enterprise
+2026-01-30 20:38:42,277 - test - INFO -   - Cypher: ['5', '25'] 
+2026-01-30 20:38:42,278 - test - INFO - Neo4j连接测试完成
+2026-01-30 20:39:17,175 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-01-30 20:39:21,679 - parser - INFO - 成功解析 21 部电影
+2026-01-30 20:39:21,681 - test - INFO - 解析结果: 21 部电影
+2026-01-30 20:39:21,681 - test - INFO - 电影 1: {'title': '非传统浪漫关系', 'douban_id': '37296908', 'rating': None, 'release_date': '2026-01-31', 'genres': ['剧情', '喜剧', '爱情'], 'poster_url': 'https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2928951663.webp'}
+2026-01-30 20:39:21,681 - test - INFO - 电影 2: {'title': '末日逃生2：迁移', 'douban_id': '35496209', 'rating': None, 'release_date': '2026-01-31', 'genres': ['动作', '科幻', '惊悚'], 'poster_url': 'https://img1.doubanio.com/view/photo/s_ratio_poster/public/p2929176289.webp'}
+2026-01-30 20:39:21,687 - test - INFO - 电影 3: {'title': '没问题', 'douban_id': '34921171', 'rating': None, 'release_date': '2026-01-31', 'genres': ['剧情', '喜剧', '家庭'], 'poster_url': 'https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2929224501.webp'}
+2026-01-30 20:39:21,687 - test - INFO - 电影 4: {'title': '鹿鼎记2', 'douban_id': '1306951', 'rating': None, 'release_date': '2026-02-07', 'genres': ['喜剧', '动作', '武侠'], 'poster_url': 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2929349766.webp'}
+2026-01-30 20:39:21,689 - test - INFO - 电影 5: {'title': '爱乐之城', 'douban_id': '25934014', 'rating': None, 'release_date': '2026-02-14', 'genres': ['剧情', '爱情', '歌舞'], 'poster_url': 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2929224846.webp'}
+2026-01-30 20:39:21,691 - requester - INFO - HTTP会话已关闭
+2026-01-30 20:39:54,184 - main - INFO - ============================================================
+2026-01-30 20:39:54,185 - main - INFO - 豆瓣电影爬虫启动
+2026-01-30 20:39:54,185 - main - INFO - ============================================================
+2026-01-30 20:39:54,186 - main - INFO - 初始化爬虫...
+2026-01-30 20:39:54,188 - main - INFO - 连接MySQL数据库...
+2026-01-30 20:39:54,209 - mysql_store - ERROR - MySQL数据库连接失败: 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2026-01-30 20:39:54,220 - main - ERROR - 爬虫执行失败: 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+Traceback (most recent call last):
+  File "main.py", line 84, in main
+    mysql_store = MySQLStore()
+  File "F:\JavaWEB\RC\crawler\storage\mysql_store.py", line 23, in __init__
+    self.connect()
+  File "F:\JavaWEB\RC\crawler\storage\mysql_store.py", line 35, in connect
+    cursorclass=pymysql.cursors.DictCursor
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\connections.py", line 353, in __init__
+    self.connect()
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\connections.py", line 633, in connect
+    self._request_authentication()
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\connections.py", line 932, in _request_authentication
+    auth_packet = _auth.caching_sha2_password_auth(self, auth_packet)
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\_auth.py", line 265, in caching_sha2_password_auth
+    data = sha2_rsa_encrypt(conn.password, conn.salt, conn.server_public_key)
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\_auth.py", line 144, in sha2_rsa_encrypt
+    "'cryptography' package is required for sha256_password or caching_sha2_password auth methods"
+RuntimeError: 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2026-01-30 20:39:54,227 - main - INFO - 清理资源...
+2026-01-30 20:39:54,227 - requester - INFO - HTTP会话已关闭
+2026-01-30 20:39:54,228 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-01-30 20:39:54,228 - main - INFO - 爬虫退出
+2026-01-30 20:41:40,908 - main - INFO - ============================================================
+2026-01-30 20:41:40,909 - main - INFO - 豆瓣电影爬虫启动
+2026-01-30 20:41:40,909 - main - INFO - ============================================================
+2026-01-30 20:41:40,909 - main - INFO - 初始化爬虫...
+2026-01-30 20:41:40,911 - main - INFO - 连接MySQL数据库...
+2026-01-30 20:41:40,967 - mysql_store - ERROR - MySQL数据库连接失败: module 'typing' has no attribute 'NoReturn'
+2026-01-30 20:41:40,968 - main - ERROR - 爬虫执行失败: module 'typing' has no attribute 'NoReturn'
+Traceback (most recent call last):
+  File "main.py", line 84, in main
+    mysql_store = MySQLStore()
+  File "F:\JavaWEB\RC\crawler\storage\mysql_store.py", line 23, in __init__
+    self.connect()
+  File "F:\JavaWEB\RC\crawler\storage\mysql_store.py", line 35, in connect
+    cursorclass=pymysql.cursors.DictCursor
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\connections.py", line 353, in __init__
+    self.connect()
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\connections.py", line 633, in connect
+    self._request_authentication()
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\connections.py", line 932, in _request_authentication
+    auth_packet = _auth.caching_sha2_password_auth(self, auth_packet)
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\_auth.py", line 265, in caching_sha2_password_auth
+    data = sha2_rsa_encrypt(conn.password, conn.salt, conn.server_public_key)
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\pymysql\_auth.py", line 147, in sha2_rsa_encrypt
+    rsa_key = serialization.load_pem_public_key(public_key, default_backend())
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\cryptography\hazmat\backends\__init__.py", line 8, in default_backend
+    from cryptography.hazmat.backends.openssl.backend import backend
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\cryptography\hazmat\backends\openssl\__init__.py", line 6, in <module>
+    from cryptography.hazmat.backends.openssl.backend import backend
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\cryptography\hazmat\backends\openssl\backend.py", line 127, in <module>
+    class Backend:
+  File "F:\JavaWEB\RC\crawler\venv\lib\site-packages\cryptography\hazmat\backends\openssl\backend.py", line 1169, in Backend
+    def _handle_key_loading_error(self) -> typing.NoReturn:
+AttributeError: module 'typing' has no attribute 'NoReturn'
+2026-01-30 20:41:40,971 - main - INFO - 清理资源...
+2026-01-30 20:41:40,971 - requester - INFO - HTTP会话已关闭
+2026-01-30 20:41:40,971 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-01-30 20:41:40,971 - main - INFO - 爬虫退出
+2026-01-30 20:41:58,694 - main - INFO - ============================================================
+2026-01-30 20:41:58,695 - main - INFO - 豆瓣电影爬虫启动
+2026-01-30 20:41:58,695 - main - INFO - ============================================================
+2026-01-30 20:41:58,695 - main - INFO - 初始化爬虫...
+2026-01-30 20:41:58,697 - main - INFO - 连接MySQL数据库...
+2026-01-30 20:41:58,829 - mysql_store - INFO - MySQL数据库连接成功
+2026-01-30 20:41:58,829 - main - INFO - 连接Neo4j数据库...
+2026-01-30 20:41:58,879 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-01-30 20:41:58,880 - main - INFO - Neo4j数据库连接成功
+2026-01-30 20:41:58,880 - main - INFO - 开始爬取即将上映的电影...
+2026-01-30 20:41:58,880 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-01-30 20:41:58,880 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-01-30 20:42:03,539 - parser - INFO - 成功解析 21 部电影
+2026-01-30 20:42:03,540 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-01-30 20:42:03,540 - douban_crawler - INFO - 成功爬取 21 部电影（仅列表页数据）
+2026-01-30 20:42:03,540 - main - INFO - 共爬取 21 部电影
+2026-01-30 20:42:03,540 - main - INFO - 开始保存到数据库...
+2026-01-30 20:42:03,596 - mysql_store - INFO - 电影已存在，跳过: 非传统浪漫关系
+2026-01-30 20:42:03,598 - mysql_store - INFO - 电影已存在，跳过: 末日逃生2：迁移
+2026-01-30 20:42:03,598 - mysql_store - INFO - 电影已存在，跳过: 没问题
+2026-01-30 20:42:03,599 - mysql_store - INFO - 电影已存在，跳过: 鹿鼎记2
+2026-01-30 20:42:03,600 - mysql_store - INFO - 电影已存在，跳过: 爱乐之城
+2026-01-30 20:42:03,600 - mysql_store - INFO - 电影已存在，跳过: 营救汪星人
+2026-01-30 20:42:03,601 - mysql_store - INFO - 电影已存在，跳过: 藏地情书
+2026-01-30 20:42:03,602 - mysql_store - INFO - 电影已存在，跳过: 喜欢上“欠欠”的你
+2026-01-30 20:42:03,602 - mysql_store - INFO - 电影已存在，跳过: 只爱你
+2026-01-30 20:42:03,603 - mysql_store - INFO - 电影已存在，跳过: 遇见不同的遇见
+2026-01-30 20:42:03,604 - mysql_store - INFO - 电影已存在，跳过: 镖人：风起大漠
+2026-01-30 20:42:03,604 - mysql_store - INFO - 电影已存在，跳过: 惊蛰无声
+2026-01-30 20:42:03,605 - mysql_store - INFO - 电影已存在，跳过: 飞驰人生3
+2026-01-30 20:42:03,605 - mysql_store - INFO - 电影已存在，跳过: 星河入梦
+2026-01-30 20:42:03,606 - mysql_store - INFO - 电影已存在，跳过: 熊猫计划之部落奇遇记
+2026-01-30 20:42:03,606 - mysql_store - INFO - 电影已存在，跳过: 熊出没·年年有熊
+2026-01-30 20:42:03,607 - mysql_store - INFO - 电影已存在，跳过: 年夜“犯”
+2026-01-30 20:42:03,607 - mysql_store - INFO - 电影已存在，跳过: 暗黑新娘！
+2026-01-30 20:42:03,608 - mysql_store - INFO - 电影已存在，跳过: 呼啸山庄
+2026-01-30 20:42:03,608 - mysql_store - INFO - 电影已存在，跳过: 奇迹梦之队
+2026-01-30 20:42:03,609 - mysql_store - INFO - 电影已存在，跳过: 上学路上之山海无阻
+2026-01-30 20:42:04,154 - main - INFO - 爬虫执行完成
+2026-01-30 20:42:04,156 - main - INFO - 清理资源...
+2026-01-30 20:42:04,156 - requester - INFO - HTTP会话已关闭
+2026-01-30 20:42:04,157 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-01-30 20:42:04,157 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-01-30 20:42:04,157 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-01-30 20:42:04,157 - main - INFO - 爬虫退出

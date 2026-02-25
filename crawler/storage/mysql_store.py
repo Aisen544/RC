@@ -1,0 +1,331 @@
+"""
+MySQL存储模块
+将爬取的电影数据存储到MySQL数据库
+"""
+
+import pymysql
+from typing import List, Optional
+from datetime import datetime
+
+from models.movie import Movie, MovieDetail
+from models.actor import Actor
+from models.director import Director
+from config import DB_CONFIG
+from utils.logger import Logger
+
+
+class MySQLStore:
+    """MySQL存储类"""
+
+    def __init__(self):
+        self.logger = Logger.get_logger("mysql_store")
+        self.connection = None
+        self.connect()
+
+    def connect(self):
+        """连接MySQL数据库"""
+        try:
+            self.connection = pymysql.connect(
+                host=DB_CONFIG["mysql"]["host"],
+                port=DB_CONFIG["mysql"]["port"],
+                user=DB_CONFIG["mysql"]["user"],
+                password=DB_CONFIG["mysql"]["password"],
+                database=DB_CONFIG["mysql"]["database"],
+                charset=DB_CONFIG["mysql"]["charset"],
+                cursorclass=pymysql.cursors.DictCursor
+            )
+            self.logger.info("MySQL数据库连接成功")
+        except Exception as e:
+            self.logger.error(f"MySQL数据库连接失败: {str(e)}")
+            raise
+
+    def close(self):
+        """关闭数据库连接"""
+        if self.connection:
+            self.connection.close()
+            self.logger.info("MySQL数据库连接已关闭")
+
+    def check_duplicate_by_source_id(self, source: str, source_id: str) -> bool:
+        """
+        通过来源ID检查电影是否已存在
+
+        Args:
+            source: 数据来源
+            source_id: 来源ID
+
+        Returns:
+            bool: True表示已存在，False表示不存在
+        """
+        try:
+            with self.connection.cursor() as cursor:
+                sql = "SELECT id FROM movie WHERE source = %s AND source_id = %s"
+                cursor.execute(sql, (source, source_id))
+                result = cursor.fetchone()
+                return result is not None
+        except Exception as e:
+            self.logger.error(f"检查重复失败: {str(e)}")
+            return False
+
+    def save_movie(self, movie: Movie) -> Optional[int]:
+        """
+        保存电影
+
+        Args:
+            movie: 电影对象
+
+        Returns:
+            int: 电影ID，失败返回None
+        """
+        try:
+            with self.connection.cursor() as cursor:
+                sql = """
+                INSERT INTO movie (title, original_title, release_date, runtime, rating, rating_count,
+                                   overview, source, source_id, crawled_at, created_at, updated_at)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, NOW(), NOW())
+                """
+                cursor.execute(sql, (
+                    movie.title,
+                    movie.original_title,
+                    movie.release_date,
+                    movie.runtime,
+                    movie.rating,
+                    movie.rating_count,
+                    movie.overview,
+                    movie.source,
+                    movie.source_id,
+                    movie.crawled_at
+                ))
+                self.connection.commit()
+                movie_id = cursor.lastrowid
+                self.logger.info(f"成功保存电影: {movie.title}, ID: {movie_id}")
+                return movie_id
+        except Exception as e:
+            self.logger.error(f"保存电影失败: {str(e)}")
+            self.connection.rollback()
+            return None
+
+    def save_director(self, director: Director) -> Optional[int]:
+        """
+        保存导演
+
+        Args:
+            director: 导演对象
+
+        Returns:
+            int: 导演ID，失败返回None
+        """
+        try:
+            # 先检查是否已存在
+            with self.connection.cursor() as cursor:
+                check_sql = "SELECT id FROM director WHERE name = %s"
+                cursor.execute(check_sql, (director.name,))
+                result = cursor.fetchone()
+                if result:
+                    return result["id"]
+
+            # 不存在则插入
+            with self.connection.cursor() as cursor:
+                sql = """
+                INSERT INTO director (name, source, source_id, created_at, updated_at)
+                VALUES (%s, %s, %s, NOW(), NOW())
+                """
+                cursor.execute(sql, (director.name, director.source, director.source_id))
+                self.connection.commit()
+                director_id = cursor.lastrowid
+                self.logger.debug(f"成功保存导演: {director.name}, ID: {director_id}")
+                return director_id
+        except Exception as e:
+            self.logger.error(f"保存导演失败: {str(e)}")
+            self.connection.rollback()
+            return None
+
+    def save_actor(self, actor: Actor) -> Optional[int]:
+        """
+        保存演员
+
+        Args:
+            actor: 演员对象
+
+        Returns:
+            int: 演员ID，失败返回None
+        """
+        try:
+            # 先检查是否已存在
+            with self.connection.cursor() as cursor:
+                check_sql = "SELECT id FROM actor WHERE name = %s"
+                cursor.execute(check_sql, (actor.name,))
+                result = cursor.fetchone()
+                if result:
+                    return result["id"]
+
+            # 不存在则插入
+            with self.connection.cursor() as cursor:
+                sql = """
+                INSERT INTO actor (name, source, source_id, created_at, updated_at)
+                VALUES (%s, %s, %s, NOW(), NOW())
+                """
+                cursor.execute(sql, (actor.name, actor.source, actor.source_id))
+                self.connection.commit()
+                actor_id = cursor.lastrowid
+                self.logger.debug(f"成功保存演员: {actor.name}, ID: {actor_id}")
+                return actor_id
+        except Exception as e:
+            self.logger.error(f"保存演员失败: {str(e)}")
+            self.connection.rollback()
+            return None
+
+    def save_movie_director(self, movie_id: int, director_id: int, order: int = 0) -> bool:
+        """
+        保存电影-导演关联
+
+        Args:
+            movie_id: 电影ID
+            director_id: 导演ID
+            order: 排序
+
+        Returns:
+            bool: 成功返回True，失败返回False
+        """
+        try:
+            with self.connection.cursor() as cursor:
+                sql = """
+                INSERT INTO movie_director (movie_id, director_id, `order`, created_at)
+                VALUES (%s, %s, %s, NOW())
+                """
+                cursor.execute(sql, (movie_id, director_id, order))
+                self.connection.commit()
+                return True
+        except Exception as e:
+            self.logger.error(f"保存电影-导演关联失败: {str(e)}")
+            self.connection.rollback()
+            return False
+
+    def save_movie_actor(self, movie_id: int, actor_id: int, character_name: str = None, order: int = 0) -> bool:
+        """
+        保存电影-演员关联
+
+        Args:
+            movie_id: 电影ID
+            actor_id: 演员ID
+            character_name: 角色名称
+            order: 排序
+
+        Returns:
+            bool: 成功返回True，失败返回False
+        """
+        try:
+            with self.connection.cursor() as cursor:
+                sql = """
+                INSERT INTO movie_actor (movie_id, actor_id, character_name, `order`, created_at)
+                VALUES (%s, %s, %s, %s, NOW())
+                """
+                cursor.execute(sql, (movie_id, actor_id, character_name, order))
+                self.connection.commit()
+                return True
+        except Exception as e:
+            self.logger.error(f"保存电影-演员关联失败: {str(e)}")
+            self.connection.rollback()
+            return False
+
+    def save_movie_genre(self, movie_id: int, genre_name: str) -> bool:
+        """
+        保存电影-类型关联
+
+        Args:
+            movie_id: 电影ID
+            genre_name: 类型名称
+
+        Returns:
+            bool: 成功返回True，失败返回False
+        """
+        try:
+            # 先获取或创建类型
+            genre_id = self._get_or_create_genre(genre_name)
+            if genre_id is None:
+                return False
+
+            # 保存关联
+            with self.connection.cursor() as cursor:
+                sql = """
+                INSERT INTO movie_genre (movie_id, genre_id, created_at)
+                VALUES (%s, %s, NOW())
+                """
+                cursor.execute(sql, (movie_id, genre_id))
+                self.connection.commit()
+                return True
+        except Exception as e:
+            self.logger.error(f"保存电影-类型关联失败: {str(e)}")
+            self.connection.rollback()
+            return False
+
+    def _get_or_create_genre(self, genre_name: str) -> Optional[int]:
+        """获取或创建类型"""
+        try:
+            with self.connection.cursor() as cursor:
+                # 先检查是否已存在
+                check_sql = "SELECT id FROM genre WHERE name = %s"
+                cursor.execute(check_sql, (genre_name,))
+                result = cursor.fetchone()
+                if result:
+                    return result["id"]
+
+                # 不存在则插入（genre表只有name和description字段）
+                sql = "INSERT INTO genre (name, description) VALUES (%s, %s)"
+                cursor.execute(sql, (genre_name, genre_name))
+                self.connection.commit()
+                return cursor.lastrowid
+        except Exception as e:
+            self.logger.error(f"获取或创建类型失败: {str(e)}")
+            return None
+
+    def save_movie_detail(self, movie_detail: MovieDetail) -> bool:
+        """
+        保存电影详情（包含所有关联信息）
+
+        Args:
+            movie_detail: 电影详情对象
+
+        Returns:
+            bool: 成功返回True，失败返回False
+        """
+        try:
+            # 检查是否已存在
+            if self.check_duplicate_by_source_id(movie_detail.source, movie_detail.source_id):
+                self.logger.info(f"电影已存在，跳过: {movie_detail.title}")
+                return False
+
+            # 保存电影
+            movie_id = self.save_movie(movie_detail)
+            if not movie_id:
+                return False
+
+            # 保存导演和关联
+            if movie_detail.directors:
+                for i, director_name in enumerate(movie_detail.directors):
+                    director = Director(name=director_name, source=movie_detail.source)
+                    director_id = self.save_director(director)
+                    if director_id:
+                        self.save_movie_director(movie_id, director_id, order=i)
+
+            # 保存演员和关联
+            if movie_detail.actors:
+                for i, actor_name in enumerate(movie_detail.actors):
+                    actor = Actor(name=actor_name, source=movie_detail.source)
+                    actor_id = self.save_actor(actor)
+                    if actor_id:
+                        character_name = None
+                        if movie_detail.actor_details and i < len(movie_detail.actor_details):
+                            character_name = movie_detail.actor_details[i].character_name
+                        self.save_movie_actor(movie_id, actor_id, character_name, order=i)
+
+            # 保存类型和关联
+            if movie_detail.genres:
+                for genre_name in movie_detail.genres:
+                    self.save_movie_genre(movie_id, genre_name)
+
+            self.logger.info(f"成功保存电影详情: {movie_detail.title}")
+            return True
+
+        except Exception as e:
+            self.logger.error(f"保存电影详情失败: {str(e)}")
+            return False

@@ -41,4 +41,12 @@ public interface RecommendationService {
      * @return 相似的电影列表
      */
     List<Movie> getSimilarMovies(Integer movieId, int topN);
+
+    /**
+     * 基于用户偏好的新片推荐
+     * @param userId 用户ID
+     * @param topN 返回前N个推荐
+     * @return 推荐的新片列表
+     */
+    List<Movie> recommendByNewMovie(Integer userId, int topN);
 }

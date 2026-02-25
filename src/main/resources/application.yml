@@ -97,6 +97,7 @@ rc:
       enabled: true
       similarity-threshold: 0.5
       max-recommendations: 20
+      weight: 0.35  # Item-based CF 权重 35%
     user-cf:
       enabled: true
       similarity-threshold: 0.5
@@ -104,10 +105,14 @@ rc:
     knowledge-graph:
       enabled: true
       max-recommendations: 15
+      weight: 0.35  # 知识图谱权重 35%
     new-movie:
       enabled: true
       max-recommendations: 10
       crawl-interval: 86400  # 24小时（秒）
+      cron: "0 0 2 * * ?"  # Cron 表达式，每天凌晨2点执行
+      timeout: 300  # 爬虫执行超时时间（秒）
+      weight: 0.3  # 新片推荐权重 30%
 
   # 爬虫配置
   crawler:
@@ -117,6 +122,8 @@ rc:
       request-timeout: 10000
       request-delay: 2000
       user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+      script-path: "F:/JavaWEB/RC/crawler/main.py"  # Python 脚本路径
+      python-executable: "python"  # Python 可执行文件名
     imdb:
       enabled: false
       base-url: https://www.imdb.com
