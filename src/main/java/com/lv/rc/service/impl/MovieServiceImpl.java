@@ -184,6 +184,16 @@ public class MovieServiceImpl implements MovieService {
         return movieMapper.findPopularMovies(limit);
     }
 
+    @Override
+    public List<Movie> findPopularMoviesPage(int offset, int limit) {
+        return movieMapper.findPopularMoviesPage(offset, limit);
+    }
+
+    @Override
+    public int countPopularMovies() {
+        return movieMapper.countPopularMovies();
+    }
+
     /**
      * 优化后的最新电影查询 - 使用 SQL 直接排序
      */
@@ -191,6 +201,16 @@ public class MovieServiceImpl implements MovieService {
     @Cacheable(value = "latestMovies", key = "#limit", unless = "#result == null || #result.isEmpty()")
     public List<Movie> findLatestMovies(int limit) {
         return movieMapper.findLatestMovies(limit);
+    }
+
+    @Override
+    public List<Movie> findLatestMoviesPage(int offset, int limit) {
+        return movieMapper.findLatestMoviesPage(offset, limit);
+    }
+
+    @Override
+    public int countLatestMovies() {
+        return movieMapper.countLatestMovies();
     }
 
     @Override

@@ -10,7 +10,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 推荐控制器
@@ -40,6 +42,50 @@ public class RecommendationController {
         } catch (Exception e) {
             log.error("推荐失败", e);
             return Result.error("推荐失败: " + e.getMessage());
+        }
+    }
+
+    /**
+     * 为用户推荐电影（分页）
+     */
+    @ApiOperation("为用户推荐电影（分页）")
+    @GetMapping("/user/{userId}/page")
+    public Result<Map<String, Object>> recommendForUserPaged(
+            @ApiParam("用户ID") @PathVariable Integer userId,
+            @ApiParam("页码") @RequestParam(defaultValue = "1") int page,
+            @ApiParam("每页数量") @RequestParam(defaultValue = "20") int pageSize) {
+        log.info("为用户 {} 推荐电影（分页），page: {}，pageSize: {}", userId, page, pageSize);
+
+        try {
+            int safePage = Math.max(page, 1);
+            int safeSize = Math.max(pageSize, 1);
+            int requestedSize = safePage * safeSize;
+            int maxSize = 200;
+            int topN = Math.min(requestedSize, maxSize);
+
+            List<Movie> all = recommendationService.recommendForUser(userId, topN);
+            int total = all.size();
+
+            int fromIndex = (safePage - 1) * safeSize;
+            int toIndex = Math.min(fromIndex + safeSize, total);
+
+            List<Movie> pageList;
+            if (fromIndex >= total) {
+                pageList = List.of();
+            } else {
+                pageList = all.subList(fromIndex, toIndex);
+            }
+
+            Map<String, Object> data = new HashMap<>();
+            data.put("list", pageList);
+            data.put("total", total);
+            data.put("page", safePage);
+            data.put("pageSize", safeSize);
+
+            return Result.success(data, "推荐分页数据获取成功");
+        } catch (Exception e) {
+            log.error("推荐分页获取失败", e);
+            return Result.error("推荐分页获取失败: " + e.getMessage());
         }
     }
 

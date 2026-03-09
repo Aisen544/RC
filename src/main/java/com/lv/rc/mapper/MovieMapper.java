@@ -84,9 +84,29 @@ public interface MovieMapper {
     List<Movie> findPopularMovies(@Param("limit") int limit);
 
     /**
+     * 分页查询热门电影（使用 SQL 直接排序）
+     */
+    List<Movie> findPopularMoviesPage(@Param("offset") int offset, @Param("limit") int limit);
+
+    /**
+     * 统计热门电影数量
+     */
+    int countPopularMovies();
+
+    /**
      * 查询最新电影（使用 SQL 直接排序）
      */
     List<Movie> findLatestMovies(@Param("limit") int limit);
+
+    /**
+     * 分页查询最新电影（使用 SQL 直接排序）
+     */
+    List<Movie> findLatestMoviesPage(@Param("offset") int offset, @Param("limit") int limit);
+
+    /**
+     * 统计最新电影数量
+     */
+    int countLatestMovies();
 
     /**
      * 更新电影评分

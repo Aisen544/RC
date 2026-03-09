@@ -94,13 +94,24 @@ public class MovieController {
 
     /**
      * 获取热门电影
-     * GET /api/movies/popular?limit=10
+     * GET /api/movies/popular?limit=10 或 /api/movies/popular?page=1&size=20
      */
     @GetMapping("/popular")
     public Result<List<Movie>> getPopularMovies(
-            @RequestParam(defaultValue = "10") Integer limit) {
+            @RequestParam(required = false) Integer page,
+            @RequestParam(required = false) Integer size,
+            @RequestParam(required = false) Integer limit) {
         try {
-            List<Movie> movies = movieService.findPopularMovies(limit);
+            List<Movie> movies;
+            if (page != null && size != null) {
+                int pageNum = Math.max(page, 1);
+                int pageSize = Math.max(size, 1);
+                int offset = (pageNum - 1) * pageSize;
+                movies = movieService.findPopularMoviesPage(offset, pageSize);
+            } else {
+                int actualLimit = (limit != null && limit > 0) ? limit : 10;
+                movies = movieService.findPopularMovies(actualLimit);
+            }
             return Result.success(movies);
         } catch (Exception e) {
             log.error("获取热门电影失败", e);
@@ -109,18 +120,59 @@ public class MovieController {
     }
 
     /**
+     * 获取热门电影总数
+     * GET /api/movies/popular/count
+     */
+    @GetMapping("/popular/count")
+    public Result<Integer> getPopularMoviesCount() {
+        try {
+            int total = movieService.countPopularMovies();
+            return Result.success(total);
+        } catch (Exception e) {
+            log.error("获取热门电影总数失败", e);
+            return Result.error("获取热门电影总数失败");
+        }
+    }
+
+    /**
      * 获取最新电影
-     * GET /api/movies/latest?limit=10
+     * GET /api/movies/latest?limit=10 或 /api/movies/latest?page=1&size=20
      */
     @GetMapping("/latest")
     public Result<List<Movie>> getLatestMovies(
-            @RequestParam(defaultValue = "10") Integer limit) {
+            @RequestParam(required = false) Integer page,
+            @RequestParam(required = false) Integer size,
+            @RequestParam(required = false) Integer limit) {
         try {
-            List<Movie> movies = movieService.findLatestMovies(limit);
+            List<Movie> movies;
+            if (page != null && size != null) {
+                int pageNum = Math.max(page, 1);
+                int pageSize = Math.max(size, 1);
+                int offset = (pageNum - 1) * pageSize;
+                movies = movieService.findLatestMoviesPage(offset, pageSize);
+            } else {
+                int actualLimit = (limit != null && limit > 0) ? limit : 10;
+                movies = movieService.findLatestMovies(actualLimit);
+            }
             return Result.success(movies);
         } catch (Exception e) {
             log.error("获取最新电影失败", e);
             return Result.error("获取最新电影失败");
+        }
+    }
+
+    /**
+     * 获取最新电影总数
+     * GET /api/movies/latest/count
+     */
+    @GetMapping("/latest/count")
+    public Result<Integer> getLatestMoviesCount() {
+        try {
+            int total = movieService.countLatestMovies();
+            return Result.success(total);
+        } catch (Exception e) {
+            log.error("获取最新电影总数失败", e);
+            return Result.error("获取最新电影总数失败");
         }
     }
 

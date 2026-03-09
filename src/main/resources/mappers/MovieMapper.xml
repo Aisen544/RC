@@ -158,6 +158,23 @@
         LIMIT #{limit}
     </select>
 
+    <!-- 分页查询热门电影（使用 SQL 直接排序） -->
+    <select id="findPopularMoviesPage" resultMap="MovieResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `movie`
+        WHERE rating_count > 0
+        ORDER BY rating DESC, rating_count DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 统计热门电影数量 -->
+    <select id="countPopularMovies" resultType="int">
+        SELECT COUNT(*)
+        FROM `movie`
+        WHERE rating_count > 0
+    </select>
+
     <!-- 查询最新电影（使用 SQL 直接排序） -->
     <select id="findLatestMovies" resultMap="MovieResultMap">
         SELECT
@@ -166,6 +183,23 @@
         WHERE release_date IS NOT NULL
         ORDER BY release_date DESC
         LIMIT #{limit}
+    </select>
+
+    <!-- 分页查询最新电影（使用 SQL 直接排序） -->
+    <select id="findLatestMoviesPage" resultMap="MovieResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `movie`
+        WHERE release_date IS NOT NULL
+        ORDER BY release_date DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 统计最新电影数量 -->
+    <select id="countLatestMovies" resultType="int">
+        SELECT COUNT(*)
+        FROM `movie`
+        WHERE release_date IS NOT NULL
     </select>
 
     <!-- 更新电影评分 -->

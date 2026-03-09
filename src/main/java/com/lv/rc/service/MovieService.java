@@ -82,9 +82,29 @@ public interface MovieService {
     List<Movie> findPopularMovies(int limit);
 
     /**
+     * 分页查询热门电影（按评分排序）
+     */
+    List<Movie> findPopularMoviesPage(int offset, int limit);
+
+    /**
+     * 统计热门电影数量
+     */
+    int countPopularMovies();
+
+    /**
      * 查询最新电影（按上映日期排序）
      */
     List<Movie> findLatestMovies(int limit);
+
+    /**
+     * 分页查询最新电影（按上映日期排序）
+     */
+    List<Movie> findLatestMoviesPage(int offset, int limit);
+
+    /**
+     * 统计最新电影数量
+     */
+    int countLatestMovies();
 
     /**
      * 查询电影的类型

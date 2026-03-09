@@ -45,6 +45,12 @@ const routes = [
     meta: { title: '搜索' }
   },
   {
+    path: '/movies',
+    name: 'MovieList',
+    component: () => import('@/views/MovieList.vue'),
+    meta: { title: '电影列表' }
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
     component: () => import('@/views/NotFound.vue'),

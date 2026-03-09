@@ -9,6 +9,14 @@ export const recommendationApi = {
       params: { topN }
     })
   },
+  // 混合推荐（分页）
+  getRecommendationsPaged(userId, page = 1, pageSize = 20) {
+    return request({
+      url: `/api/recommendations/user/${userId}/page`,
+      method: 'get',
+      params: { page, pageSize }
+    })
+  },
   // Item-based CF推荐
   getItemCFRecommendations(userId, topN = 10) {
     return request({

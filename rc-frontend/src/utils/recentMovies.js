@@ -17,7 +17,7 @@ export function getRecentMovies() {
 
 /**
  * 添加一条最近浏览记录（去重并保留最新顺序，最多 MAX_ITEMS 条）
- * @param {{ id: number, title: string, posterUrl?: string, releaseDate?: string }} movie
+ * @param {{ id: number, title: string, posterUrl?: string, releaseDate?: string, rating?: number, ratingCount?: number }} movie
  */
 export function addRecentMovie(movie) {
   if (!movie || !movie.id) return
@@ -26,7 +26,9 @@ export function addRecentMovie(movie) {
     id: movie.id,
     title: movie.title,
     posterUrl: movie.posterUrl || '',
-    releaseDate: movie.releaseDate
+    releaseDate: movie.releaseDate,
+    rating: movie.rating,
+    ratingCount: movie.ratingCount
   })
   const trimmed = list.slice(0, MAX_ITEMS)
   try {
