@@ -11,6 +11,7 @@ import com.lv.rc.mapper.MovieMapper;
 import com.lv.rc.service.MovieService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,6 +45,27 @@ public class MovieServiceImpl implements MovieService {
             fillRelatedData(movie);
         }
         return movie;
+    }
+
+    @Override
+    public List<Movie> findByIds(List<Integer> movieIds) {
+        if (movieIds == null || movieIds.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        List<Movie> movies = movieMapper.findByIds(movieIds);
+        if (movies.isEmpty()) {
+            return movies;
+        }
+
+        List<Integer> actualMovieIds = movies.stream()
+                .map(Movie::getId)
+                .collect(Collectors.toList());
+
+        // 批量查询并填充关联数据
+        fillRelatedDataForMovies(movies, actualMovieIds);
+
+        return movies;
     }
 
     @Override
@@ -157,6 +179,7 @@ public class MovieServiceImpl implements MovieService {
      * 优化后的热门电影查询 - 使用 SQL 直接排序
      */
     @Override
+    @Cacheable(value = "popularMovies", key = "#limit", unless = "#result == null || #result.isEmpty()")
     public List<Movie> findPopularMovies(int limit) {
         return movieMapper.findPopularMovies(limit);
     }
@@ -165,6 +188,7 @@ public class MovieServiceImpl implements MovieService {
      * 优化后的最新电影查询 - 使用 SQL 直接排序
      */
     @Override
+    @Cacheable(value = "latestMovies", key = "#limit", unless = "#result == null || #result.isEmpty()")
     public List<Movie> findLatestMovies(int limit) {
         return movieMapper.findLatestMovies(limit);
     }
@@ -222,6 +246,47 @@ public class MovieServiceImpl implements MovieService {
             movie.setGenres(genres.stream()
                     .map(Genre::getName)
                     .collect(Collectors.toList()));
+        }
+    }
+
+    /**
+     * 批量填充关联数据
+     * 用于 findByIds 方法
+     */
+    private void fillRelatedDataForMovies(List<Movie> movies, List<Integer> movieIds) {
+        if (movies == null || movies.isEmpty() || movieIds == null || movieIds.isEmpty()) {
+            return;
+        }
+
+        // 批量查询所有电影的导演
+        Map<Integer, List<String>> directorMap = directorMapper.findByMovieIds(movieIds)
+                .stream()
+                .collect(Collectors.groupingBy(
+                        Director::getMovieId,
+                        Collectors.mapping(Director::getName, Collectors.toList())
+                ));
+
+        // 批量查询所有电影的演员
+        Map<Integer, List<String>> actorMap = actorMapper.findByMovieIds(movieIds)
+                .stream()
+                .collect(Collectors.groupingBy(
+                        Actor::getMovieId,
+                        Collectors.mapping(Actor::getName, Collectors.toList())
+                ));
+
+        // 批量查询所有电影的类型
+        Map<Integer, List<String>> genreMap = genreMapper.findByMovieIds(movieIds)
+                .stream()
+                .collect(Collectors.groupingBy(
+                        Genre::getMovieId,
+                        Collectors.mapping(Genre::getName, Collectors.toList())
+                ));
+
+        // 填充关联数据
+        for (Movie movie : movies) {
+            movie.setDirectors(directorMap.getOrDefault(movie.getId(), Collections.emptyList()));
+            movie.setActors(actorMap.getOrDefault(movie.getId(), Collections.emptyList()));
+            movie.setGenres(genreMap.getOrDefault(movie.getId(), Collections.emptyList()));
         }
     }
 }

@@ -34,6 +34,18 @@
         WHERE id = #{id}
     </select>
 
+    <!-- 根据ID列表批量查询电影 -->
+    <select id="findByIds" resultMap="MovieResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `movie`
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ORDER BY rating DESC
+    </select>
+
     <!-- 根据标题模糊查询电影 -->
     <select id="findByTitleLike" resultMap="MovieResultMap">
         SELECT

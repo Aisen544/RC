@@ -19,6 +19,11 @@ public interface MovieMapper {
     Movie findById(@Param("id") Integer id);
 
     /**
+     * 根据ID列表批量查询电影
+     */
+    List<Movie> findByIds(@Param("ids") List<Integer> ids);
+
+    /**
      * 根据标题模糊查询电影
      */
     List<Movie> findByTitleLike(@Param("title") String title);

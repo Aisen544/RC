@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lv.rc.mapper.FavoriteMapper">
+
+    <resultMap id="FavoriteResultMap" type="com.lv.rc.entity.Favorite">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="movieId" column="movie_id"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">id, user_id, movie_id, created_at</sql>
+
+    <insert id="insert" parameterType="com.lv.rc.entity.Favorite" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `user_favorite` (user_id, movie_id, created_at)
+        VALUES (#{userId}, #{movieId}, NOW())
+    </insert>
+
+    <delete id="deleteByUserAndMovie">
+        DELETE FROM `user_favorite`
+        WHERE user_id = #{userId} AND movie_id = #{movieId}
+    </delete>
+
+    <select id="findByUserAndMovie" resultMap="FavoriteResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `user_favorite`
+        WHERE user_id = #{userId} AND movie_id = #{movieId}
+    </select>
+
+    <select id="findByUserId" resultMap="FavoriteResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `user_favorite`
+        WHERE user_id = #{userId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="findMovieIdsByUserId" resultType="java.lang.Integer">
+        SELECT movie_id FROM `user_favorite`
+        WHERE user_id = #{userId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="countByMovieId" resultType="int">
+        SELECT COUNT(*) FROM `user_favorite` WHERE movie_id = #{movieId}
+    </select>
+</mapper>

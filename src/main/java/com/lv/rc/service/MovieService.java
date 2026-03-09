@@ -17,6 +17,11 @@ public interface MovieService {
     Movie findById(Integer id);
 
     /**
+     * 根据ID列表批量查询电影
+     */
+    List<Movie> findByIds(List<Integer> movieIds);
+
+    /**
      * 根据标题模糊查询电影
      */
     List<Movie> findByTitle(String title);

@@ -14,7 +14,7 @@
 ## 技术栈
 
 ### 后端
-- **框架**：Spring Boot 2.7.13
+- **框架**：Spring Boot 2.7.18
 - **语言**：Java 17
 - **数据库**：MySQL 8.0, Neo4j 4.4, Redis 6.x
 - **ORM**：MyBatis, Spring Data Neo4j

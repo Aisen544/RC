@@ -4,14 +4,14 @@
 
 这是一个基于 Spring Boot 的智能电影推荐系统，结合协同过滤算法、知识图谱和实时新片爬取功能。该系统旨在解决传统推荐系统只能推荐历史电影的问题，通过实时爬取最新上映电影并提供个性化推荐，显著提升用户体验和系统实用价值。
 
-**项目类型**: Java 后端项目（Spring Boot 应用）  
-**开发阶段**: 核心算法实现与测试完成 ✅  
+**项目类型**: Java 后端 + Vue 3 前端（全栈应用）  
+**开发阶段**: 前端核心功能开发完成，系统基本可用 ✅  
 **主要目标**: 构建一个融合多种推荐算法的智能电影推荐系统
 
 ## 技术栈
 
 ### 后端技术
-- **框架**: Spring Boot 2.7.13
+- **框架**: Spring Boot 2.7.18
 - **语言**: Java 17
 - **构建工具**: Maven
 - **数据库**:
@@ -30,10 +30,14 @@
   - Gson 2.10.1（JSON 处理）
   - Lombok（代码简化）
 
-### 前端技术（计划中）
-- **框架**: Vue 3
-- **UI 组件**: Element Plus
-- **HTTP 客户端**: Axios
+### 前端技术
+- **框架**: Vue 3.4.0
+- **构建工具**: Vite 5.0.0
+- **UI 组件**: Element Plus 2.5.0
+- **状态管理**: Pinia 2.1.0
+- **路由管理**: Vue Router 4.2.0
+- **HTTP 客户端**: Axios 1.6.0
+- **样式预处理**: Sass 1.69.0
 
 ### 爬虫技术（计划中）
 - **语言**: Python 3.8+
@@ -54,15 +58,28 @@ F:\JavaWEB\RC\
 │   │   │               ├───algorithm\                  # 推荐算法
 │   │   │               │   ├───ItemBasedCF.java        # 基于物品的协同过滤
 │   │   │               │   ├───UserBasedCF.java        # 基于用户的协同过滤
-│   │   │               │   └───KnowledgeGraphRecommendation.java  # 知识图谱推荐
+│   │   │               │   ├───KnowledgeGraphRecommendation.java  # 知识图谱推荐
+│   │   │               │   └───NewMovieRecommendation.java       # 新片推荐
 │   │   │               ├───config\                     # 配置类
-│   │   │               ├───controller\                 # 控制器层
+│   │   │               │   ├───RedisConfig.java        # Redis 缓存配置
+│   │   │               │   ├───SecurityConfig.java     # Spring Security 配置
+│   │   │               │   └───SwaggerConfig.java      # Swagger API 文档
+│   │   │               ├───controller\                 # 控制器层（7个）
+│   │   │               │   ├───AdminController.java    # 管理接口
+│   │   │               │   ├───GraphController.java    # 知识图谱接口
+│   │   │               │   ├───HealthController.java   # 健康检查
+│   │   │               │   ├───MovieController.java    # 电影接口
+│   │   │               │   ├───RatingController.java   # 评分接口
+│   │   │               │   ├───RecommendationController.java  # 推荐接口
+│   │   │               │   └───UserController.java    # 用户接口
 │   │   │               ├───dto\                        # 数据传输对象
 │   │   │               ├───entity\                     # 实体类
 │   │   │               ├───exception\                  # 异常处理
 │   │   │               ├───mapper\                     # MyBatis Mapper
 │   │   │               ├───neo4j\                      # Neo4j 节点类
 │   │   │               ├───repository\                 # Neo4j Repository
+│   │   │               ├───schedule\                    # 定时任务
+│   │   │               │   └───CrawlerScheduler.java    # 新片爬虫调度（每日 2 点）
 │   │   │               ├───service\                    # 服务层
 │   │   │               └───util\                       # 工具类
 │   │   └───resources\
@@ -70,7 +87,9 @@ F:\JavaWEB\RC\
 │   │       ├───db\                        # 数据库脚本
 │   │       │   ├───schema.sql            # 建表脚本
 │   │       │   ├───test_data.sql         # 测试数据
-│   │       │   └───add_directors_actors.sql  # 导演演员数据
+│   │       │   ├───add_directors_actors.sql  # 导演演员数据
+│   │       │   ├───create_indexes.sql   # 索引脚本
+│   │       │   └───clean_poster_urls.sql    # 海报 URL 清理
 │   │       └───mappers\                   # MyBatis XML 映射
 │   └───test\
 ├───pom.xml                                    # Maven 项目配置文件
@@ -213,7 +232,7 @@ com.lv.rc
 - [x] Neo4j 节点类实现（5个Node）
 - [x] Neo4j Repository 接口实现（MovieRepository）
 - [x] Service 业务层实现（6个Service）
-- [x] Controller 接口实现（6个Controller）
+- [x] Controller 接口实现（7个Controller）
 - [x] 统一响应格式（Result）
 - [x] 全局异常处理（GlobalExceptionHandler）
 - [x] Spring Security 配置（允许所有请求）
@@ -225,11 +244,30 @@ com.lv.rc
 - [x] Neo4j 数据导入工具实现
 - [x] Neo4j 知识图谱数据导入
 - [x] 知识图谱测试通过
+- [x] 前端项目初始化（Vue 3 + Vite + Element Plus）
+- [x] 前端项目结构搭建
+- [x] 首页推荐展示（热门、新片、个性化）
+- [x] 电影卡片组件
+- [x] API 接口封装（7个模块）
+- [x] 用户状态管理（Pinia）
+- [x] 路由配置与导航守卫
+- [x] 用户登录/注册功能（带完整表单验证）
+- [x] 个人中心页面（用户信息、评分统计、评分历史）
+- [x] 编辑资料功能
+- [x] 电影详情页（完整信息展示）
+- [x] 评分功能（半星评分、评分描述）
+- [x] 评分统计（用户评分列表、评分分布图）
+- [x] 修改评分功能
+- [x] 前后端联调测试
+- [x] 新片定时任务调度（CrawlerScheduler，每日 2 点）
+- [x] Redis 缓存（热门/最新/个性化推荐）
+- [x] 搜索功能（后端 GET /api/movies/search + 前端 Search 页）
 
 ### 待开发 📋
-- [ ] 新片爬虫开发
-- [ ] 新片推荐算法
-- [ ] 前端界面开发
+- [ ] 新片推荐算法与融合
+- [ ] 收藏功能
+- [ ] 评论功能
+- [ ] 暗色模式
 - [ ] 系统测试与优化
 
 ## 核心算法设计
@@ -320,6 +358,6 @@ A: 爬虫使用 Python 开发，需单独安装 Python 环境和依赖，然后�
 
 ---
 
-**最后更新时间**: 2026-01-18
-**文档版本**: v3.0
-**项目状态**: 知识图谱集成完成
+**最后更新时间**: 2026-03-08
+**文档版本**: v3.3
+**项目状态**: 前端核心功能开发完成；文档已与代码核对并更新

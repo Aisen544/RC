@@ -1,0 +1,6 @@
+[ERROR] Error executing Maven.
+[ERROR] 3 problems were encountered while building the effective settings
+[WARNING] Unknown attribute 'xmlns' for tag 'mirror' (position: START_TAG seen ...maven.aliyun.com/repository/public" mirrorOf="central" xmlns="" />... @157:126)  @ H:\Aisen\IDEA_E\Maven\apache-maven-3.8.8-bin\apache-maven-3.8.8\conf\settings.xml, line 157, column 126
+[ERROR] 'mirrors.mirror.url' for default is missing @ H:\Aisen\IDEA_E\Maven\apache-maven-3.8.8-bin\apache-maven-3.8.8\conf\settings.xml
+[ERROR] 'mirrors.mirror.mirrorOf' for default is missing @ H:\Aisen\IDEA_E\Maven\apache-maven-3.8.8-bin\apache-maven-3.8.8\conf\settings.xml
+

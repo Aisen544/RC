@@ -28,15 +28,34 @@ public class RatingController {
     private MovieService movieService;
 
     /**
+     * 安全类型转换方法 - Object转Integer
+     */
+    private Integer convertToInteger(Object value) {
+        if (value == null) return null;
+        if (value instanceof Number) return ((Number) value).intValue();
+        return Integer.parseInt(value.toString());
+    }
+
+    /**
+     * 安全类型转换方法 - Object转Double
+     */
+    private Double convertToDouble(Object value) {
+        if (value == null) return null;
+        if (value instanceof Number) return ((Number) value).doubleValue();
+        return Double.parseDouble(value.toString());
+    }
+
+    /**
      * 提交评分
      * POST /api/ratings
      */
     @PostMapping
     public Result<Map<String, Object>> submitRating(@RequestBody Map<String, Object> request) {
         try {
-            Integer userId = ((Number) request.get("userId")).intValue();
-            Integer movieId = ((Number) request.get("movieId")).intValue();
-            Double rating = ((Number) request.get("rating")).doubleValue();
+            // 安全类型转换
+            Integer userId = convertToInteger(request.get("userId"));
+            Integer movieId = convertToInteger(request.get("movieId"));
+            Double rating = convertToDouble(request.get("rating"));
 
             Rating created = ratingService.rateMovie(userId, movieId, rating);
 
