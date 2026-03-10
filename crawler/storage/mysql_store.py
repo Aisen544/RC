@@ -66,6 +66,29 @@ class MySQLStore:
             self.logger.error(f"检查重复失败: {str(e)}")
             return False
 
+    def get_movie_id_by_source_id(self, source: str, source_id: str) -> Optional[int]:
+        """
+        通过来源ID获取电影ID（若存在）
+
+        Args:
+            source: 数据来源
+            source_id: 来源ID
+
+        Returns:
+            Optional[int]: 电影ID，未找到时返回None
+        """
+        try:
+            with self.connection.cursor() as cursor:
+                sql = "SELECT id FROM movie WHERE source = %s AND source_id = %s"
+                cursor.execute(sql, (source, source_id))
+                result = cursor.fetchone()
+                if result:
+                    return result["id"]
+                return None
+        except Exception as e:
+            self.logger.error(f"获取电影ID失败: {str(e)}")
+            return None
+
     def save_movie(self, movie: Movie) -> Optional[int]:
         """
         保存电影
@@ -78,23 +101,26 @@ class MySQLStore:
         """
         try:
             with self.connection.cursor() as cursor:
+                # 只使用后端当前实际用到的字段，避免依赖 first_imported_at 等可能缺失的列
                 sql = """
-                INSERT INTO movie (title, original_title, release_date, runtime, rating, rating_count,
-                                   overview, source, source_id, crawled_at, created_at, updated_at)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, NOW(), NOW())
+                INSERT INTO movie (title, release_date, runtime, rating, rating_count,
+                                   poster_url, overview, source, imported_at, created_at, updated_at)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, NOW(), NOW(), NOW())
                 """
-                cursor.execute(sql, (
-                    movie.title,
-                    movie.original_title,
-                    movie.release_date,
-                    movie.runtime,
-                    movie.rating,
-                    movie.rating_count,
-                    movie.overview,
-                    movie.source,
-                    movie.source_id,
-                    movie.crawled_at
-                ))
+                poster_url = getattr(movie, "poster_url", None)
+                cursor.execute(
+                    sql,
+                    (
+                        movie.title,
+                        movie.release_date,
+                        movie.runtime,
+                        movie.rating,
+                        movie.rating_count,
+                        poster_url,
+                        movie.overview,
+                        movie.source,
+                    ),
+                )
                 self.connection.commit()
                 movie_id = cursor.lastrowid
                 self.logger.info(f"成功保存电影: {movie.title}, ID: {movie_id}")
@@ -289,15 +315,45 @@ class MySQLStore:
             bool: 成功返回True，失败返回False
         """
         try:
-            # 检查是否已存在
-            if self.check_duplicate_by_source_id(movie_detail.source, movie_detail.source_id):
-                self.logger.info(f"电影已存在，跳过: {movie_detail.title}")
-                return False
+            # 统一将来源标记为 crawler，方便后端根据 source 区分新片数据
+            movie_detail.source = "crawler"
 
-            # 保存电影
-            movie_id = self.save_movie(movie_detail)
-            if not movie_id:
-                return False
+            # UPSERT：先根据 source/source_id 查找是否已存在
+            existing_movie_id = self.get_movie_id_by_source_id(movie_detail.source, movie_detail.source_id)
+
+            if existing_movie_id:
+                self.logger.info(f"电影已存在，执行更新: {movie_detail.title}")
+                # 已存在时，仅更新评分、简介等信息，以及 imported_at/updated_at
+                with self.connection.cursor() as cursor:
+                    sql = """
+                    UPDATE movie
+                    SET rating = %s,
+                        rating_count = %s,
+                        overview = %s,
+                        release_date = %s,
+                        runtime = %s,
+                        imported_at = NOW(),
+                        updated_at = NOW()
+                    WHERE id = %s
+                    """
+                    cursor.execute(
+                        sql,
+                        (
+                            movie_detail.rating,
+                            movie_detail.rating_count,
+                            movie_detail.overview,
+                            movie_detail.release_date,
+                            movie_detail.runtime,
+                            existing_movie_id,
+                        ),
+                    )
+                    self.connection.commit()
+                    movie_id = existing_movie_id
+            else:
+                # 不存在则插入新电影，首次导入时间和导入时间一致
+                movie_id = self.save_movie(movie_detail)
+                if not movie_id:
+                    return False
 
             # 保存导演和关联
             if movie_detail.directors:

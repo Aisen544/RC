@@ -36,6 +36,21 @@ DOUBAN_CONFIG = {
     "timeout": 10        # 请求超时（秒）
 }
 
+# TMDB API 配置（备用数据源）
+TMDB_CONFIG = {
+    "api_key": "805ca98fb8a5d2c9ac85269069f80371",  # TMDB API Key
+    "base_url": "https://api.themoviedb.org/3",
+    "image_base_url": "https://image.tmdb.org/t/p/w500",
+    "language": "zh-CN",  # 中文数据
+    "timeout": 10,
+    "max_retry": 3,
+    # 代理配置（Clash for Windows 默认端口）
+    "proxies": {
+        "http": "http://127.0.0.1:7890",
+        "https": "http://127.0.0.1:7890"
+    }
+}
+
 # User-Agent池
 USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
@@ -53,11 +68,12 @@ SCHEDULE_CONFIG = {
 
 # 日志配置
 LOG_CONFIG = {
-    "level": "INFO",
+    "level": "DEBUG",  # 改为 DEBUG 级别
     "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     "file": os.path.join(BASE_DIR, "../logs/crawler.log"),
     "max_bytes": 10 * 1024 * 1024,  # 10MB
-    "backup_count": 5
+    "backup_count": 5,
+    "console_level": "DEBUG"  # 控制台也输出 DEBUG
 }
 
 # 爬取限制

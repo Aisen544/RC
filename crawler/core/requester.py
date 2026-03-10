@@ -85,11 +85,14 @@ class Requester:
         # 请求延迟
         self._delay_request()
 
+        self.logger.info(f"开始请求: {method} {url}")
+
         # 重试逻辑
         for attempt in range(retry + 1):
             try:
-                self.logger.debug(f"请求 {method} {url} (尝试 {attempt + 1}/{retry + 1})")
-
+                self.logger.debug(f"请求尝试 {attempt + 1}/{retry + 1}")
+                
+                start_time = time.time()
                 response = self.session.request(
                     method=method,
                     url=url,
@@ -98,28 +101,40 @@ class Requester:
                     headers=request_headers,
                     timeout=timeout
                 )
+                elapsed = time.time() - start_time
+                
+                self.logger.info(f"响应状态码: {response.status_code}, 耗时: {elapsed:.2f}秒")
 
                 # 检查响应状态码
                 if response.status_code == 200:
-                    self.logger.debug(f"请求成功: {url}")
+                    self.logger.info(f"请求成功: {url}")
                     # 确保响应内容被正确解压
                     response.encoding = response.apparent_encoding
                     return response
                 elif response.status_code == 403:
-                    self.logger.warning(f"请求被拒绝 (403): {url}")
+                    self.logger.warning(f"请求被拒绝 (403 Forbidden): {url}")
+                    self.logger.warning("可能原因: 1.IP被封 2.需要登录 3.反爬机制")
                     time.sleep(5)  # 被拒绝时等待更长时间
                 elif response.status_code == 404:
-                    self.logger.warning(f"页面不存在 (404): {url}")
+                    self.logger.warning(f"页面不存在 (404 Not Found): {url}")
+                    self.logger.warning("可能原因: 1.URL已变更 2.页面已删除")
                     return None
+                elif response.status_code == 429:
+                    self.logger.warning(f"请求过于频繁 (429 Too Many Requests): {url}")
+                    time.sleep(10)
                 else:
-                    self.logger.warning(f"请求失败，状态码: {response.status_code}, URL: {url}")
+                    self.logger.warning(f"请求失败，状态码: {response.status_code}")
+                    self.logger.debug(f"响应内容: {response.text[:500]}")
 
             except Timeout:
-                self.logger.warning(f"请求超时: {url}")
-            except ConnectionError:
+                self.logger.warning(f"请求超时 ({timeout}秒): {url}")
+            except ConnectionError as e:
                 self.logger.warning(f"连接错误: {url}")
+                self.logger.debug(f"详细错误: {str(e)}")
             except RequestException as e:
-                self.logger.error(f"请求异常: {url}, 错误: {str(e)}")
+                self.logger.error(f"请求异常: {url}")
+                self.logger.error(f"错误类型: {type(e).__name__}")
+                self.logger.error(f"详细错误: {str(e)}")
 
             # 重试前等待
             if attempt < retry:
@@ -127,7 +142,7 @@ class Requester:
                 self.logger.info(f"等待 {wait_time} 秒后重试...")
                 time.sleep(wait_time)
 
-        self.logger.error(f"请求失败，已重试 {retry} 次: {url}")
+        self.logger.error(f"请求最终失败，已重试 {retry} 次: {url}")
         return None
 
     def get(self, url: str, params: Optional[Dict[str, Any]] = None, **kwargs) -> Optional[requests.Response]:

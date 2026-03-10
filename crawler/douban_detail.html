@@ -6,6 +6,16 @@
     <title>豆瓣</title>
     <style type="text/css">
         body{font-family:Arial,Helvetica,sans-serif;font-size:14px;}
+       .loading {
+         text-align: center;
+         margin-top: 20em;
+         animation: blink 1.5s infinite;
+       }
+
+       @keyframes blink {
+         0%, 100% { opacity: 1; }
+         50% { opacity: 0.3; }
+       }
     </style>
 </head>
 <body>
@@ -14,10 +24,10 @@
             <div style="font-size:25px;color:#1b9336;border-bottom:5px solid #eef9eb">
                 <span style="font-size:20px;font-weight:bold">豆瓣</span> d<span style="color:#0092c8">o</span><span style="color:#ffad68">u</span><span>b</span><span style="color:#0092c8">a</span><span style="color:#ffad68">n</span>
             </div>
-            <p>载入中 ...</p>
+            <p class="loading">载入中 ...</p>
             <form name="sec" id="sec" method="POST" action="/c">
-              <input type="hidden" id="tok" name="tok" value="1769774509@8603d426b14170e04153ea59a64ed996488318098856b001d04d85b1910f3b3ce96c2629262467006274dbfbf893afa20ba6f63301eb7a0cf597c021421f3e79@aHR0cHM6Ly9tb3ZpZS5kb3ViYW4uY29tL3N1YmplY3QvMzcyOTY5MDgv@33f7afd39f7bcc3e5eb28c1bec65efde8b0dc7f4a62a20342f24e50a5bfb9bc4" />
-              <input type="hidden" id="cha" name="cha" value="74141dfdaf3600721765ad2003a1e521579e8f87e532baa643a4059687d66977c362a4aeeaa1e60336bc94f6b199176c25545cf5c509e577d976ebd2f4347980" />
+              <input type="hidden" id="tok" name="tok" value="1773145203@d37eb3e1d268737de845167cb5831060e0d1184ca8e3f845e58f131a12d06d9d811a9c32c9331ba6f08fd6aa2ba72b3f3ee0778bbb1acf0412431cbd94319f6c@aHR0cHM6Ly9tb3ZpZS5kb3ViYW4uY29tL3N1YmplY3QvMzcyOTY5MDgv@8204205b217389842deb4c945567dad1f674a2cc921be61dedd499f62acc588b" />
+              <input type="hidden" id="cha" name="cha" value="a2ac05b1993422c78e287273a68ac0046f28a249527d24f9d1c3f88489b52af3157dbaa4367f98d35061160069c70d3fdd43f1f76ce825c026a47f324c8283a6" />
               <input type="hidden" id="sol" name="sol" value="" />
               <input type="hidden" id="red" name="red" value="https://movie.douban.com/subject/37296908/">
             </form>

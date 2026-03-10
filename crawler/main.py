@@ -1,5 +1,6 @@
 """
-豆瓣电影爬虫主程序
+电影爬虫主程序
+支持豆瓣优先、TMDB备用的多源爬取策略
 """
 
 import sys
@@ -7,10 +8,11 @@ from datetime import datetime
 from typing import List
 
 from sources.douban import DoubanCrawler
+from sources.tmdb import TmdbCrawler
 from storage.mysql_store import MySQLStore
 from storage.neo4j_store import Neo4jStore
 from utils.logger import Logger
-from config import CRAWL_LIMITS
+from config import CRAWL_LIMITS, TMDB_CONFIG
 
 
 class CrawlerStats:
@@ -98,10 +100,27 @@ def main():
         category = "upcoming"
         limit = CRAWL_LIMITS["max_movies_per_run"]
 
+        # 优先尝试豆瓣
+        logger.info("尝试豆瓣数据源...")
         movie_details = crawler.crawl_movies_with_details(category, limit)
-        stats.total_movies = len(movie_details)
+        source_used = "douban"
 
-        logger.info(f"共爬取 {stats.total_movies} 部电影")
+        # 如果豆瓣失败或返回空数据，切换到 TMDB 备用
+        if not movie_details or len(movie_details) == 0:
+            logger.warning("豆瓣爬取失败或无数据，切换到 TMDB 备用数据源...")
+            stats.add_error("豆瓣数据源失败，切换 TMDB 备用")
+            
+            tmdb_crawler = TmdbCrawler()
+            movie_details = tmdb_crawler.crawl_new_movies(limit)
+            source_used = "tmdb"
+            
+            if movie_details:
+                logger.info(f"TMDB 备用成功，获取到 {len(movie_details)} 部电影")
+            else:
+                logger.error("TMDB 备用也失败，请检查配置")
+
+        stats.total_movies = len(movie_details)
+        logger.info(f"使用数据源: {source_used}，共爬取 {stats.total_movies} 部电影")
 
         # 保存到数据库
         logger.info("开始保存到数据库...")

@@ -52,7 +52,8 @@ class Logger:
 
             # 控制台处理器
             console_handler = logging.StreamHandler()
-            console_handler.setLevel(logging.INFO)
+            console_level = LOG_CONFIG.get("console_level", "INFO")
+            console_handler.setLevel(getattr(logging, console_level))
             console_formatter = logging.Formatter(LOG_CONFIG["format"])
             console_handler.setFormatter(console_formatter)
             logger.addHandler(console_handler)

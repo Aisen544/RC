@@ -79,7 +79,7 @@ F:\JavaWEB\RC\
 │   │   │               ├───neo4j\                      # Neo4j 节点类
 │   │   │               ├───repository\                 # Neo4j Repository
 │   │   │               ├───schedule\                    # 定时任务
-│   │   │               │   └───CrawlerScheduler.java    # 新片爬虫调度（每日 2 点）
+│   │   │               │   └───CrawlerScheduler.java    # 新片爬虫调度（每日 6 点）
 │   │   │               ├───service\                    # 服务层
 │   │   │               └───util\                       # 工具类
 │   │   └───resources\
@@ -161,10 +161,14 @@ mysql -u root -p123456 rc_movie < src/main/resources/db/add_directors_actors.sql
 - 使用 MySQL 数据库查询
 
 ### 3. 新片推荐（创新点，计划中 📋）
-- 实时爬取豆瓣新上映电影
+- 实时爬取豆瓣新上映电影（每日凌晨 6 点定时任务）
 - 基于用户历史偏好匹配新片
 - 知识图谱关系推荐
 - 使用 Python 爬虫 + Spring Boot 集成
+- **新片判定规则**：
+  - 数据来源维度：`movie.source = 'crawler'` 视为由爬虫写入的新片数据；
+  - 时间维度（当前实现）：使用 `movie.imported_at` 作为首次导入时间，按窗口筛选，例如最近 30 天；
+  - 后续将通过新增 `first_imported_at` 字段，将“首导入时间”和“最后同步时间”区分开，用 `first_imported_at` 更精确地判定新片。
 
 ### 4. 混合推荐策略（已完成 ✅）
 - 融合协同过滤和知识图谱推荐

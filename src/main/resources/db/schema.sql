@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS `user` (
 CREATE TABLE IF NOT EXISTS `movie` (
   `id` INT PRIMARY KEY AUTO_INCREMENT COMMENT '电影ID',
   `title` VARCHAR(255) NOT NULL COMMENT '电影标题',
+  `douban_id` VARCHAR(50) DEFAULT NULL COMMENT '豆瓣电影ID',
   `release_date` DATE COMMENT '上映日期',
   `runtime` INT COMMENT '时长（分钟）',
   `rating` DECIMAL(3,1) COMMENT '平均评分',
@@ -38,13 +39,15 @@ CREATE TABLE IF NOT EXISTS `movie` (
   `poster_url` VARCHAR(255) COMMENT '海报URL',
   `overview` TEXT COMMENT '电影简介',
   `source` VARCHAR(20) DEFAULT 'movielens' COMMENT '数据来源（movielens/crawler）',
-  `imported_at` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '导入时间',
+  `imported_at` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '导入时间（最后同步时间）',
+  `first_imported_at` DATETIME DEFAULT NULL COMMENT '首次导入时间',
   `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   INDEX `idx_title` (`title`),
   INDEX `idx_release_date` (`release_date`),
   INDEX `idx_rating` (`rating`),
-  INDEX `idx_source` (`source`)
+  INDEX `idx_source` (`source`),
+  UNIQUE KEY `uk_douban_id` (`douban_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='电影表';
 
 -- ================================================

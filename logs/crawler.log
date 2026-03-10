@@ -1168,3 +1168,537 @@ AttributeError: module 'typing' has no attribute 'NoReturn'
 2026-01-30 20:42:04,157 - mysql_store - INFO - MySQL数据库连接已关闭
 2026-01-30 20:42:04,157 - neo4j_store - INFO - Neo4j数据库连接已关闭
 2026-01-30 20:42:04,157 - main - INFO - 爬虫退出
+2026-03-10 18:53:32,175 - tmdb_crawler - INFO - 获取正在上映电影，页码: 1
+2026-03-10 18:53:42,205 - tmdb_crawler - ERROR - TMDB API 请求失败: /movie/now_playing, 错误: HTTPSConnectionPool(host='api.themoviedb.org', port=443): Max retries exceeded with url: /3/movie/now_playing?api_key=805ca98fb8a5d2c9ac85269069f80371&language=zh-CN&page=1 (Caused by ConnectTimeoutError(<requests.packages.urllib3.connection.VerifiedHTTPSConnection object at 0x000001D9F2EE8080>, 'Connection to api.themoviedb.org timed out. (connect timeout=10)'))
+2026-03-10 18:57:36,852 - tmdb_crawler - INFO - 获取正在上映电影，页码: 1
+2026-03-10 18:57:36,853 - tmdb_crawler - DEBUG - 请求URL: https://api.themoviedb.org/3/movie/now_playing
+2026-03-10 18:57:36,853 - tmdb_crawler - DEBUG - 请求参数: {'api_key': '805ca98fb8a5d2c9ac85269069f80371', 'language': 'zh-CN', 'page': 1}
+2026-03-10 18:57:36,853 - tmdb_crawler - INFO - 正在请求 TMDB API: /movie/now_playing
+2026-03-10 18:57:46,892 - tmdb_crawler - ERROR - TMDB API 请求超时: /movie/now_playing
+2026-03-10 18:57:46,892 - tmdb_crawler - ERROR - 超时时间: 10秒
+2026-03-10 18:57:46,893 - tmdb_crawler - ERROR - 可能原因: 1.网络问题 2.TMDB被墙 3.需要配置代理
+2026-03-10 19:00:24,892 - tmdb_crawler - INFO - 获取正在上映电影，页码: 1
+2026-03-10 19:00:24,893 - tmdb_crawler - DEBUG - 请求URL: https://api.themoviedb.org/3/movie/now_playing
+2026-03-10 19:00:24,893 - tmdb_crawler - DEBUG - 请求参数: {'api_key': '805ca98fb8a5d2c9ac85269069f80371', 'language': 'zh-CN', 'page': 1}
+2026-03-10 19:00:24,893 - tmdb_crawler - DEBUG - 使用代理: {'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890'}
+2026-03-10 19:00:24,893 - tmdb_crawler - INFO - 正在请求 TMDB API: /movie/now_playing
+2026-03-10 19:00:29,906 - tmdb_crawler - ERROR - TMDB API 连接失败: /movie/now_playing
+2026-03-10 19:00:29,906 - tmdb_crawler - ERROR - 详细错误: ("bad handshake: SysCallError(10054, 'WSAECONNRESET')",)
+2026-03-10 19:04:32,622 - tmdb_crawler - INFO - 获取正在上映电影，页码: 1
+2026-03-10 19:04:32,623 - tmdb_crawler - DEBUG - 请求URL: https://api.themoviedb.org/3/movie/now_playing
+2026-03-10 19:04:32,623 - tmdb_crawler - DEBUG - 请求参数: {'api_key': '805ca98fb8a5d2c9ac85269069f80371', 'language': 'zh-CN', 'page': 1}
+2026-03-10 19:04:32,623 - tmdb_crawler - DEBUG - 使用代理: {'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890'}
+2026-03-10 19:04:32,624 - tmdb_crawler - INFO - 正在请求 TMDB API: /movie/now_playing
+2026-03-10 19:04:34,035 - tmdb_crawler - DEBUG - 响应状态码: 200
+2026-03-10 19:04:34,035 - tmdb_crawler - INFO - TMDB API 请求成功: /movie/now_playing
+2026-03-10 19:04:34,035 - tmdb_crawler - INFO - 获取到 20 部正在上映电影
+2026-03-10 19:04:34,036 - tmdb_crawler - INFO - 获取即将上映电影，页码: 1
+2026-03-10 19:04:34,036 - tmdb_crawler - DEBUG - 请求URL: https://api.themoviedb.org/3/movie/upcoming
+2026-03-10 19:04:34,036 - tmdb_crawler - DEBUG - 请求参数: {'api_key': '805ca98fb8a5d2c9ac85269069f80371', 'language': 'zh-CN', 'page': 1}
+2026-03-10 19:04:34,036 - tmdb_crawler - DEBUG - 使用代理: {'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890', 'ftp': 'ftp://127.0.0.1:7890'}
+2026-03-10 19:04:34,036 - tmdb_crawler - INFO - 正在请求 TMDB API: /movie/upcoming
+2026-03-10 19:04:36,763 - tmdb_crawler - DEBUG - 响应状态码: 200
+2026-03-10 19:04:36,764 - tmdb_crawler - INFO - TMDB API 请求成功: /movie/upcoming
+2026-03-10 19:04:36,764 - tmdb_crawler - INFO - 获取到 20 部即将上映电影
+2026-03-10 19:06:33,707 - test - INFO - 请求URL: https://movie.douban.com/subject/37296908/
+2026-03-10 19:06:36,533 - requester - DEBUG - 请求延迟 2.82 秒
+2026-03-10 19:06:36,534 - requester - INFO - 开始请求: GET https://movie.douban.com/subject/37296908/
+2026-03-10 19:06:36,534 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 19:06:43,515 - requester - INFO - 响应状态码: 200, 耗时: 6.98秒
+2026-03-10 19:06:43,516 - requester - INFO - 请求成功: https://movie.douban.com/subject/37296908/
+2026-03-10 19:06:43,528 - test - INFO - 状态码: 200
+2026-03-10 19:06:43,528 - test - INFO - 响应长度: 2951
+2026-03-10 19:06:43,539 - test - INFO - 详情页面HTML已保存到 douban_detail.html
+2026-03-10 19:06:43,792 - test - INFO - 导演数量: 0
+2026-03-10 19:06:43,793 - test - INFO - 演员数量: 0
+2026-03-10 19:06:43,793 - test - INFO - 类型数量: 0
+2026-03-10 19:06:43,794 - test - INFO - 类型: []
+2026-03-10 19:06:43,795 - test - INFO - 总链接数: 0
+2026-03-10 19:06:43,796 - test - INFO - 包含'导演'的文本数量: 0
+2026-03-10 19:06:43,796 - requester - INFO - HTTP会话已关闭
+2026-03-10 19:06:43,805 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:06:47,192 - requester - DEBUG - 请求延迟 3.38 秒
+2026-03-10 19:06:47,193 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:06:47,193 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 19:06:50,230 - requester - INFO - 响应状态码: 200, 耗时: 3.04秒
+2026-03-10 19:06:50,231 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:06:50,615 - test - INFO - 状态码: 200
+2026-03-10 19:06:50,617 - test - INFO - 响应长度: 99563
+2026-03-10 19:06:50,618 - test - INFO - 响应编码: utf-8
+2026-03-10 19:06:50,619 - test - INFO - Content-Type: text/html; charset=utf-8
+2026-03-10 19:06:50,620 - test - INFO - Content-Encoding: br
+2026-03-10 19:06:50,622 - test - INFO - 响应内容包含HTML标签
+2026-03-10 19:06:50,624 - test - INFO - 响应内容正常
+2026-03-10 19:06:50,625 - requester - INFO - HTTP会话已关闭
+2026-03-10 19:06:50,640 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:06:53,527 - requester - DEBUG - 请求延迟 2.89 秒
+2026-03-10 19:06:53,528 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:06:53,529 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 19:06:57,502 - requester - INFO - 响应状态码: 200, 耗时: 3.97秒
+2026-03-10 19:06:57,503 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:06:57,975 - test - INFO - 第一个电影项的HTML:
+<div class="item mod">
+<a class="thumb" href="https://movie.douban.com/subject/36963690/">
+<img class="" src="https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2930238411.webp"/>
+</a>
+<div class="intro">
+<h3>
+<a class="" href="https://movie.douban.com/subject/36963690/">呼啸山庄</a>
+<span class="icon"></span>
+</h3>
+<ul>
+<li class="dt">03月13日</li>
+<li class="dt">剧情 / 爱情</li>
+<li class="dt">英国</li>
+<li class="dt last"><span class="">31043人想看</span></li>
+<a class="trailer_icon" href="https://movie.douban.com/trailer/323453/#content">预告片</a>
+</ul>
+</div>
+</div>
+2026-03-10 19:06:57,976 - test - INFO - 
+链接元素属性:
+2026-03-10 19:06:57,976 - test - INFO -   class: ['thumb']
+2026-03-10 19:06:57,977 - test - INFO -   href: https://movie.douban.com/subject/36963690/
+2026-03-10 19:06:57,977 - test - INFO - 
+图片元素属性:
+2026-03-10 19:06:57,978 - test - INFO -   src: https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2930238411.webp
+2026-03-10 19:06:57,978 - test - INFO -   class: []
+2026-03-10 19:06:57,978 - requester - INFO - HTTP会话已关闭
+2026-03-10 19:06:58,014 - test - ERROR - Neo4j连接失败: No module named 'neo4j'
+2026-03-10 19:06:58,014 - test - INFO - 尝试第二个密码...
+2026-03-10 19:06:58,014 - test - ERROR - Neo4j连接失败（密码2）: name 'GraphDatabase' is not defined
+2026-03-10 19:06:58,027 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:07:01,191 - requester - DEBUG - 请求延迟 3.16 秒
+2026-03-10 19:07:01,191 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:07:01,192 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 19:07:05,303 - requester - INFO - 响应状态码: 200, 耗时: 4.11秒
+2026-03-10 19:07:05,304 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:07:05,774 - test - INFO - === 查找电影列表容器 ===
+2026-03-10 19:07:05,884 - test - INFO - class="list-item": 找到 0 个元素
+2026-03-10 19:07:05,885 - test - INFO - class="item": 找到 20 个元素
+2026-03-10 19:07:05,888 - test - INFO - 第一个元素的HTML: <div class="item mod">
+<a class="thumb" href="https://movie.douban.com/subject/36963690/">
+<img class="" src="https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2930238411.webp"/>
+</a>
+<div c
+2026-03-10 19:07:05,889 - test - INFO - class="movie-item": 找到 0 个元素
+2026-03-10 19:07:05,889 - test - INFO - data-sid: 找到 0 个元素
+2026-03-10 19:07:05,915 - test - INFO - 
+=== 找到 465 个链接 ===
+2026-03-10 19:07:05,916 - test - INFO - 链接 1: https://accounts.douban.com/passport/login?source=main - 登录/注册
+2026-03-10 19:07:05,916 - test - INFO - 链接 2: https://www.douban.com/doubanapp/app?channel=top-nav - 下载豆瓣客户端
+2026-03-10 19:07:05,917 - test - INFO - 链接 3: https://www.douban.com/doubanapp/app?channel=qipao - 豆瓣 6.0 全新发布
+2026-03-10 19:07:05,917 - test - INFO - 链接 4: javascript: void 0; - ×
+2026-03-10 19:07:05,918 - test - INFO - 链接 5: https://www.douban.com/doubanapp/redirect?channel=top-nav&direct_dl=1&download=iOS - iPhone
+2026-03-10 19:07:05,918 - test - INFO - 
+=== 查找包含'电影'的元素 ===
+2026-03-10 19:07:05,936 - test - INFO - 找到 5 个包含'电影'的文本
+2026-03-10 19:07:05,936 - test - INFO - 文本 1: 电影
+2026-03-10 19:07:05,937 - test - INFO - 文本 2: 豆瓣电影
+2026-03-10 19:07:05,937 - test - INFO - 文本 3: 选电影
+2026-03-10 19:07:05,938 - test - INFO - 文本 4: 超级马力欧银河大电影
+2026-03-10 19:07:05,938 - test - INFO - 文本 5: 电影院小站
+2026-03-10 19:07:05,938 - requester - INFO - HTTP会话已关闭
+2026-03-10 19:07:05,982 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:07:09,269 - requester - DEBUG - 请求延迟 3.29 秒
+2026-03-10 19:07:09,271 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:07:09,272 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 19:07:12,317 - requester - INFO - 响应状态码: 200, 耗时: 3.04秒
+2026-03-10 19:07:12,318 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:07:12,776 - parser - INFO - 成功解析 20 部电影
+2026-03-10 19:07:12,777 - test - INFO - 解析结果: 20 部电影
+2026-03-10 19:07:12,777 - test - INFO - 电影 1: {'title': '呼啸山庄', 'douban_id': '36963690', 'rating': None, 'release_date': '2026-03-13', 'genres': ['剧情', '爱情'], 'poster_url': 'https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2930238411.webp'}
+2026-03-10 19:07:12,778 - test - INFO - 电影 2: {'title': '神头岭1938', 'douban_id': '37317101', 'rating': None, 'release_date': '2026-03-13', 'genres': ['剧情', '历史', '战争'], 'poster_url': 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2930563665.webp'}
+2026-03-10 19:07:12,778 - test - INFO - 电影 3: {'title': '哀牢山', 'douban_id': '37669363', 'rating': None, 'release_date': '2026-03-13', 'genres': ['悬疑', '惊悚', '恐怖'], 'poster_url': 'https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2930396332.webp'}
+2026-03-10 19:07:12,779 - test - INFO - 电影 4: {'title': '奇迹梦之队', 'douban_id': '36910970', 'rating': None, 'release_date': '2026-03-14', 'genres': ['喜剧', '动画', '冒险'], 'poster_url': 'https://img1.doubanio.com/view/photo/s_ratio_poster/public/p2930428058.webp'}
+2026-03-10 19:07:12,779 - test - INFO - 电影 5: {'title': '拼桌', 'douban_id': '36539452', 'rating': None, 'release_date': '2026-03-14', 'genres': ['喜剧', '爱情'], 'poster_url': 'https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2929789167.webp'}
+2026-03-10 19:07:12,780 - requester - INFO - HTTP会话已关闭
+2026-03-10 19:07:12,868 - tmdb_crawler - INFO - 获取正在上映电影，页码: 1
+2026-03-10 19:07:12,869 - tmdb_crawler - DEBUG - 请求URL: https://api.themoviedb.org/3/movie/now_playing
+2026-03-10 19:07:12,870 - tmdb_crawler - DEBUG - 请求参数: {'api_key': '805ca98fb8a5d2c9ac85269069f80371', 'language': 'zh-CN', 'page': 1}
+2026-03-10 19:07:12,871 - tmdb_crawler - DEBUG - 使用代理: {'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890'}
+2026-03-10 19:07:12,872 - tmdb_crawler - INFO - 正在请求 TMDB API: /movie/now_playing
+2026-03-10 19:07:13,693 - tmdb_crawler - DEBUG - 响应状态码: 200
+2026-03-10 19:07:13,695 - tmdb_crawler - INFO - TMDB API 请求成功: /movie/now_playing
+2026-03-10 19:07:13,697 - tmdb_crawler - INFO - 获取到 20 部正在上映电影
+2026-03-10 19:07:13,720 - tmdb_crawler - INFO - 获取即将上映电影，页码: 1
+2026-03-10 19:07:13,721 - tmdb_crawler - DEBUG - 请求URL: https://api.themoviedb.org/3/movie/upcoming
+2026-03-10 19:07:13,722 - tmdb_crawler - DEBUG - 请求参数: {'api_key': '805ca98fb8a5d2c9ac85269069f80371', 'language': 'zh-CN', 'page': 1}
+2026-03-10 19:07:13,722 - tmdb_crawler - DEBUG - 使用代理: {'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890', 'ftp': 'http://127.0.0.1:7890'}
+2026-03-10 19:07:13,723 - tmdb_crawler - INFO - 正在请求 TMDB API: /movie/upcoming
+2026-03-10 19:07:14,557 - tmdb_crawler - DEBUG - 响应状态码: 200
+2026-03-10 19:07:14,557 - tmdb_crawler - INFO - TMDB API 请求成功: /movie/upcoming
+2026-03-10 19:07:14,561 - tmdb_crawler - INFO - 获取到 20 部即将上映电影
+2026-03-10 19:11:14,100 - test - INFO - 请求URL: https://movie.douban.com/subject/37296908/
+2026-03-10 19:11:16,792 - requester - DEBUG - 请求延迟 2.69 秒
+2026-03-10 19:11:16,796 - requester - INFO - 开始请求: GET https://movie.douban.com/subject/37296908/
+2026-03-10 19:11:16,797 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 19:11:24,559 - requester - INFO - 响应状态码: 200, 耗时: 7.76秒
+2026-03-10 19:11:24,560 - requester - INFO - 请求成功: https://movie.douban.com/subject/37296908/
+2026-03-10 19:11:24,577 - test - INFO - 状态码: 200
+2026-03-10 19:11:24,578 - test - INFO - 响应长度: 2951
+2026-03-10 19:11:24,592 - test - INFO - 详情页面HTML已保存到 douban_detail.html
+2026-03-10 19:11:24,835 - test - INFO - 导演数量: 0
+2026-03-10 19:11:24,837 - test - INFO - 演员数量: 0
+2026-03-10 19:11:24,838 - test - INFO - 类型数量: 0
+2026-03-10 19:11:24,838 - test - INFO - 类型: []
+2026-03-10 19:11:24,839 - test - INFO - 总链接数: 0
+2026-03-10 19:11:24,840 - test - INFO - 包含'导演'的文本数量: 0
+2026-03-10 19:11:24,840 - requester - INFO - HTTP会话已关闭
+2026-03-10 19:11:24,845 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:11:27,516 - requester - DEBUG - 请求延迟 2.67 秒
+2026-03-10 19:11:27,519 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:11:27,520 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 19:11:33,679 - requester - INFO - 响应状态码: 200, 耗时: 6.16秒
+2026-03-10 19:11:33,680 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:11:34,012 - test - INFO - 状态码: 200
+2026-03-10 19:11:34,013 - test - INFO - 响应长度: 99563
+2026-03-10 19:11:34,014 - test - INFO - 响应编码: utf-8
+2026-03-10 19:11:34,014 - test - INFO - Content-Type: text/html; charset=utf-8
+2026-03-10 19:11:34,015 - test - INFO - Content-Encoding: br
+2026-03-10 19:11:34,016 - test - INFO - 响应内容包含HTML标签
+2026-03-10 19:11:34,017 - test - INFO - 响应内容正常
+2026-03-10 19:11:34,018 - requester - INFO - HTTP会话已关闭
+2026-03-10 19:11:34,023 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:11:36,525 - requester - DEBUG - 请求延迟 2.50 秒
+2026-03-10 19:11:36,528 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:11:36,529 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 19:11:39,798 - requester - INFO - 响应状态码: 200, 耗时: 3.27秒
+2026-03-10 19:11:39,798 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:11:40,303 - test - INFO - 第一个电影项的HTML:
+<div class="item mod">
+<a class="thumb" href="https://movie.douban.com/subject/36963690/">
+<img class="" src="https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2930238411.webp"/>
+</a>
+<div class="intro">
+<h3>
+<a class="" href="https://movie.douban.com/subject/36963690/">呼啸山庄</a>
+<span class="icon"></span>
+</h3>
+<ul>
+<li class="dt">03月13日</li>
+<li class="dt">剧情 / 爱情</li>
+<li class="dt">英国</li>
+<li class="dt last"><span class="">31044人想看</span></li>
+<a class="trailer_icon" href="https://movie.douban.com/trailer/323453/#content">预告片</a>
+</ul>
+</div>
+</div>
+2026-03-10 19:11:40,304 - test - INFO - 
+链接元素属性:
+2026-03-10 19:11:40,306 - test - INFO -   class: ['thumb']
+2026-03-10 19:11:40,306 - test - INFO -   href: https://movie.douban.com/subject/36963690/
+2026-03-10 19:11:40,306 - test - INFO - 
+图片元素属性:
+2026-03-10 19:11:40,307 - test - INFO -   src: https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2930238411.webp
+2026-03-10 19:11:40,308 - test - INFO -   class: []
+2026-03-10 19:11:40,308 - requester - INFO - HTTP会话已关闭
+2026-03-10 19:11:40,331 - test - ERROR - Neo4j连接失败: No module named 'neo4j'
+2026-03-10 19:11:40,332 - test - INFO - 尝试第二个密码...
+2026-03-10 19:11:40,333 - test - ERROR - Neo4j连接失败（密码2）: name 'GraphDatabase' is not defined
+2026-03-10 19:11:40,337 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:11:42,885 - requester - DEBUG - 请求延迟 2.55 秒
+2026-03-10 19:11:42,887 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:11:42,888 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 19:11:46,939 - requester - INFO - 响应状态码: 200, 耗时: 4.05秒
+2026-03-10 19:11:46,940 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:11:47,408 - test - INFO - === 查找电影列表容器 ===
+2026-03-10 19:11:47,524 - test - INFO - class="list-item": 找到 0 个元素
+2026-03-10 19:11:47,525 - test - INFO - class="item": 找到 20 个元素
+2026-03-10 19:11:47,527 - test - INFO - 第一个元素的HTML: <div class="item mod">
+<a class="thumb" href="https://movie.douban.com/subject/36963690/">
+<img class="" src="https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2930238411.webp"/>
+</a>
+<div c
+2026-03-10 19:11:47,528 - test - INFO - class="movie-item": 找到 0 个元素
+2026-03-10 19:11:47,529 - test - INFO - data-sid: 找到 0 个元素
+2026-03-10 19:11:47,555 - test - INFO - 
+=== 找到 465 个链接 ===
+2026-03-10 19:11:47,556 - test - INFO - 链接 1: https://accounts.douban.com/passport/login?source=main - 登录/注册
+2026-03-10 19:11:47,557 - test - INFO - 链接 2: https://www.douban.com/doubanapp/app?channel=top-nav - 下载豆瓣客户端
+2026-03-10 19:11:47,557 - test - INFO - 链接 3: https://www.douban.com/doubanapp/app?channel=qipao - 豆瓣 6.0 全新发布
+2026-03-10 19:11:47,557 - test - INFO - 链接 4: javascript: void 0; - ×
+2026-03-10 19:11:47,558 - test - INFO - 链接 5: https://www.douban.com/doubanapp/redirect?channel=top-nav&direct_dl=1&download=iOS - iPhone
+2026-03-10 19:11:47,558 - test - INFO - 
+=== 查找包含'电影'的元素 ===
+2026-03-10 19:11:47,579 - test - INFO - 找到 5 个包含'电影'的文本
+2026-03-10 19:11:47,579 - test - INFO - 文本 1: 电影
+2026-03-10 19:11:47,579 - test - INFO - 文本 2: 豆瓣电影
+2026-03-10 19:11:47,580 - test - INFO - 文本 3: 选电影
+2026-03-10 19:11:47,580 - test - INFO - 文本 4: 超级马力欧银河大电影
+2026-03-10 19:11:47,582 - test - INFO - 文本 5: 电影院小站
+2026-03-10 19:11:47,582 - requester - INFO - HTTP会话已关闭
+2026-03-10 19:11:47,604 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:11:50,334 - requester - DEBUG - 请求延迟 2.73 秒
+2026-03-10 19:11:50,336 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:11:50,337 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 19:11:53,373 - requester - INFO - 响应状态码: 200, 耗时: 3.04秒
+2026-03-10 19:11:53,375 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 19:11:53,874 - parser - INFO - 成功解析 20 部电影
+2026-03-10 19:11:53,875 - test - INFO - 解析结果: 20 部电影
+2026-03-10 19:11:53,875 - test - INFO - 电影 1: {'title': '呼啸山庄', 'douban_id': '36963690', 'rating': None, 'release_date': '2026-03-13', 'genres': ['剧情', '爱情'], 'poster_url': 'https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2930238411.webp'}
+2026-03-10 19:11:53,877 - test - INFO - 电影 2: {'title': '神头岭1938', 'douban_id': '37317101', 'rating': None, 'release_date': '2026-03-13', 'genres': ['剧情', '历史', '战争'], 'poster_url': 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2930563665.webp'}
+2026-03-10 19:11:53,877 - test - INFO - 电影 3: {'title': '哀牢山', 'douban_id': '37669363', 'rating': None, 'release_date': '2026-03-13', 'genres': ['悬疑', '惊悚', '恐怖'], 'poster_url': 'https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2930396332.webp'}
+2026-03-10 19:11:53,878 - test - INFO - 电影 4: {'title': '奇迹梦之队', 'douban_id': '36910970', 'rating': None, 'release_date': '2026-03-14', 'genres': ['喜剧', '动画', '冒险'], 'poster_url': 'https://img1.doubanio.com/view/photo/s_ratio_poster/public/p2930428058.webp'}
+2026-03-10 19:11:53,879 - test - INFO - 电影 5: {'title': '拼桌', 'douban_id': '36539452', 'rating': None, 'release_date': '2026-03-14', 'genres': ['喜剧', '爱情'], 'poster_url': 'https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2929789167.webp'}
+2026-03-10 19:11:53,879 - requester - INFO - HTTP会话已关闭
+2026-03-10 19:11:53,918 - tmdb_crawler - INFO - 获取正在上映电影，页码: 1
+2026-03-10 19:11:53,919 - tmdb_crawler - DEBUG - 请求URL: https://api.themoviedb.org/3/movie/now_playing
+2026-03-10 19:11:53,920 - tmdb_crawler - DEBUG - 请求参数: {'api_key': '805ca98fb8a5d2c9ac85269069f80371', 'language': 'zh-CN', 'page': 1}
+2026-03-10 19:11:53,920 - tmdb_crawler - DEBUG - 使用代理: {'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890'}
+2026-03-10 19:11:53,920 - tmdb_crawler - INFO - 正在请求 TMDB API: /movie/now_playing
+2026-03-10 19:11:54,827 - tmdb_crawler - DEBUG - 响应状态码: 200
+2026-03-10 19:11:54,830 - tmdb_crawler - INFO - TMDB API 请求成功: /movie/now_playing
+2026-03-10 19:11:54,833 - tmdb_crawler - INFO - 获取到 20 部正在上映电影
+2026-03-10 19:11:54,847 - tmdb_crawler - INFO - 获取即将上映电影，页码: 1
+2026-03-10 19:11:54,847 - tmdb_crawler - DEBUG - 请求URL: https://api.themoviedb.org/3/movie/upcoming
+2026-03-10 19:11:54,849 - tmdb_crawler - DEBUG - 请求参数: {'api_key': '805ca98fb8a5d2c9ac85269069f80371', 'language': 'zh-CN', 'page': 1}
+2026-03-10 19:11:54,850 - tmdb_crawler - DEBUG - 使用代理: {'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890', 'ftp': 'http://127.0.0.1:7890'}
+2026-03-10 19:11:54,851 - tmdb_crawler - INFO - 正在请求 TMDB API: /movie/upcoming
+2026-03-10 19:11:55,738 - tmdb_crawler - DEBUG - 响应状态码: 200
+2026-03-10 19:11:55,740 - tmdb_crawler - INFO - TMDB API 请求成功: /movie/upcoming
+2026-03-10 19:11:55,743 - tmdb_crawler - INFO - 获取到 20 部即将上映电影
+2026-03-10 20:15:54,000 - test - INFO - 请求URL: https://movie.douban.com/subject/37296908/
+2026-03-10 20:15:57,379 - requester - DEBUG - 请求延迟 3.38 秒
+2026-03-10 20:15:57,379 - requester - INFO - 开始请求: GET https://movie.douban.com/subject/37296908/
+2026-03-10 20:15:57,380 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 20:16:05,741 - requester - INFO - 响应状态码: 200, 耗时: 8.36秒
+2026-03-10 20:16:05,741 - requester - INFO - 请求成功: https://movie.douban.com/subject/37296908/
+2026-03-10 20:16:05,744 - test - INFO - 状态码: 200
+2026-03-10 20:16:05,744 - test - INFO - 响应长度: 2951
+2026-03-10 20:16:05,746 - test - INFO - 详情页面HTML已保存到 douban_detail.html
+2026-03-10 20:16:05,877 - test - INFO - 导演数量: 0
+2026-03-10 20:16:05,878 - test - INFO - 演员数量: 0
+2026-03-10 20:16:05,878 - test - INFO - 类型数量: 0
+2026-03-10 20:16:05,879 - test - INFO - 类型: []
+2026-03-10 20:16:05,879 - test - INFO - 总链接数: 0
+2026-03-10 20:16:05,880 - test - INFO - 包含'导演'的文本数量: 0
+2026-03-10 20:16:05,880 - requester - INFO - HTTP会话已关闭
+2026-03-10 20:16:05,886 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 20:16:08,924 - requester - DEBUG - 请求延迟 3.04 秒
+2026-03-10 20:16:08,925 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-10 20:16:08,928 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 20:16:14,990 - requester - INFO - 响应状态码: 200, 耗时: 6.06秒
+2026-03-10 20:16:14,990 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 20:16:15,044 - test - INFO - 状态码: 200
+2026-03-10 20:16:15,044 - test - INFO - 响应长度: 99563
+2026-03-10 20:16:15,045 - test - INFO - 响应编码: utf-8
+2026-03-10 20:16:15,045 - test - INFO - Content-Type: text/html; charset=utf-8
+2026-03-10 20:16:15,046 - test - INFO - Content-Encoding: br
+2026-03-10 20:16:15,047 - test - INFO - 响应内容包含HTML标签
+2026-03-10 20:16:15,048 - test - INFO - 响应内容正常
+2026-03-10 20:16:15,049 - requester - INFO - HTTP会话已关闭
+2026-03-10 20:16:15,081 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 20:16:18,263 - requester - DEBUG - 请求延迟 3.18 秒
+2026-03-10 20:16:18,263 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-10 20:16:18,264 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 20:16:23,644 - requester - INFO - 响应状态码: 200, 耗时: 5.38秒
+2026-03-10 20:16:23,645 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 20:16:23,757 - test - INFO - 第一个电影项的HTML:
+<div class="item mod">
+<a class="thumb" href="https://movie.douban.com/subject/36963690/">
+<img class="" src="https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2930238411.webp"/>
+</a>
+<div class="intro">
+<h3>
+<a class="" href="https://movie.douban.com/subject/36963690/">呼啸山庄</a>
+<span class="icon"></span>
+</h3>
+<ul>
+<li class="dt">03月13日</li>
+<li class="dt">剧情 / 爱情</li>
+<li class="dt">英国</li>
+<li class="dt last"><span class="">31071人想看</span></li>
+<a class="trailer_icon" href="https://movie.douban.com/trailer/323453/#content">预告片</a>
+</ul>
+</div>
+</div>
+2026-03-10 20:16:23,757 - test - INFO - 
+链接元素属性:
+2026-03-10 20:16:23,758 - test - INFO -   class: ['thumb']
+2026-03-10 20:16:23,758 - test - INFO -   href: https://movie.douban.com/subject/36963690/
+2026-03-10 20:16:23,759 - test - INFO - 
+图片元素属性:
+2026-03-10 20:16:23,759 - test - INFO -   src: https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2930238411.webp
+2026-03-10 20:16:23,759 - test - INFO -   class: []
+2026-03-10 20:16:23,760 - requester - INFO - HTTP会话已关闭
+2026-03-10 20:16:23,768 - test - ERROR - Neo4j连接失败: No module named 'neo4j'
+2026-03-10 20:16:23,769 - test - INFO - 尝试第二个密码...
+2026-03-10 20:16:23,769 - test - ERROR - Neo4j连接失败（密码2）: name 'GraphDatabase' is not defined
+2026-03-10 20:16:23,775 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 20:16:26,951 - requester - DEBUG - 请求延迟 3.18 秒
+2026-03-10 20:16:26,952 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-10 20:16:26,953 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 20:16:32,078 - requester - INFO - 响应状态码: 200, 耗时: 5.12秒
+2026-03-10 20:16:32,078 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 20:16:32,173 - test - INFO - === 查找电影列表容器 ===
+2026-03-10 20:16:32,193 - test - INFO - class="list-item": 找到 0 个元素
+2026-03-10 20:16:32,193 - test - INFO - class="item": 找到 20 个元素
+2026-03-10 20:16:32,194 - test - INFO - 第一个元素的HTML: <div class="item mod">
+<a class="thumb" href="https://movie.douban.com/subject/36963690/">
+<img class="" src="https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2930238411.webp"/>
+</a>
+<div c
+2026-03-10 20:16:32,194 - test - INFO - class="movie-item": 找到 0 个元素
+2026-03-10 20:16:32,195 - test - INFO - data-sid: 找到 0 个元素
+2026-03-10 20:16:32,198 - test - INFO - 
+=== 找到 465 个链接 ===
+2026-03-10 20:16:32,198 - test - INFO - 链接 1: https://accounts.douban.com/passport/login?source=main - 登录/注册
+2026-03-10 20:16:32,199 - test - INFO - 链接 2: https://www.douban.com/doubanapp/app?channel=top-nav - 下载豆瓣客户端
+2026-03-10 20:16:32,199 - test - INFO - 链接 3: https://www.douban.com/doubanapp/app?channel=qipao - 豆瓣 6.0 全新发布
+2026-03-10 20:16:32,200 - test - INFO - 链接 4: javascript: void 0; - ×
+2026-03-10 20:16:32,200 - test - INFO - 链接 5: https://www.douban.com/doubanapp/redirect?channel=top-nav&direct_dl=1&download=iOS - iPhone
+2026-03-10 20:16:32,201 - test - INFO - 
+=== 查找包含'电影'的元素 ===
+2026-03-10 20:16:32,203 - test - INFO - 找到 5 个包含'电影'的文本
+2026-03-10 20:16:32,204 - test - INFO - 文本 1: 电影
+2026-03-10 20:16:32,204 - test - INFO - 文本 2: 豆瓣电影
+2026-03-10 20:16:32,205 - test - INFO - 文本 3: 选电影
+2026-03-10 20:16:32,205 - test - INFO - 文本 4: 超级马力欧银河大电影
+2026-03-10 20:16:32,205 - test - INFO - 文本 5: 电影院小站
+2026-03-10 20:16:32,206 - requester - INFO - HTTP会话已关闭
+2026-03-10 20:16:32,243 - test - INFO - 请求URL: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 20:16:35,128 - requester - DEBUG - 请求延迟 2.88 秒
+2026-03-10 20:16:35,128 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-10 20:16:35,128 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 20:16:38,826 - requester - INFO - 响应状态码: 200, 耗时: 3.70秒
+2026-03-10 20:16:38,827 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 20:16:38,961 - parser - INFO - 成功解析 20 部电影
+2026-03-10 20:16:38,962 - test - INFO - 解析结果: 20 部电影
+2026-03-10 20:16:38,962 - test - INFO - 电影 1: {'title': '呼啸山庄', 'douban_id': '36963690', 'rating': None, 'release_date': '2026-03-13', 'genres': ['剧情', '爱情'], 'poster_url': 'https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2930238411.webp'}
+2026-03-10 20:16:38,963 - test - INFO - 电影 2: {'title': '神头岭1938', 'douban_id': '37317101', 'rating': None, 'release_date': '2026-03-13', 'genres': ['剧情', '历史', '战争'], 'poster_url': 'https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2930563665.webp'}
+2026-03-10 20:16:38,963 - test - INFO - 电影 3: {'title': '哀牢山', 'douban_id': '37669363', 'rating': None, 'release_date': '2026-03-13', 'genres': ['悬疑', '惊悚', '恐怖'], 'poster_url': 'https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2930396332.webp'}
+2026-03-10 20:16:38,964 - test - INFO - 电影 4: {'title': '奇迹梦之队', 'douban_id': '36910970', 'rating': None, 'release_date': '2026-03-14', 'genres': ['喜剧', '动画', '冒险'], 'poster_url': 'https://img1.doubanio.com/view/photo/s_ratio_poster/public/p2930428058.webp'}
+2026-03-10 20:16:38,964 - test - INFO - 电影 5: {'title': '拼桌', 'douban_id': '36539452', 'rating': None, 'release_date': '2026-03-14', 'genres': ['喜剧', '爱情'], 'poster_url': 'https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2929789167.webp'}
+2026-03-10 20:16:38,965 - requester - INFO - HTTP会话已关闭
+2026-03-10 20:16:39,011 - tmdb_crawler - INFO - 获取正在上映电影，页码: 1
+2026-03-10 20:16:39,012 - tmdb_crawler - DEBUG - 请求URL: https://api.themoviedb.org/3/movie/now_playing
+2026-03-10 20:16:39,012 - tmdb_crawler - DEBUG - 请求参数: {'api_key': '805ca98fb8a5d2c9ac85269069f80371', 'language': 'zh-CN', 'page': 1}
+2026-03-10 20:16:39,013 - tmdb_crawler - DEBUG - 使用代理: {'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890'}
+2026-03-10 20:16:39,013 - tmdb_crawler - INFO - 正在请求 TMDB API: /movie/now_playing
+2026-03-10 20:16:39,866 - tmdb_crawler - DEBUG - 响应状态码: 200
+2026-03-10 20:16:39,866 - tmdb_crawler - INFO - TMDB API 请求成功: /movie/now_playing
+2026-03-10 20:16:39,867 - tmdb_crawler - INFO - 获取到 20 部正在上映电影
+2026-03-10 20:16:39,874 - tmdb_crawler - INFO - 获取即将上映电影，页码: 1
+2026-03-10 20:16:39,876 - tmdb_crawler - DEBUG - 请求URL: https://api.themoviedb.org/3/movie/upcoming
+2026-03-10 20:16:39,876 - tmdb_crawler - DEBUG - 请求参数: {'api_key': '805ca98fb8a5d2c9ac85269069f80371', 'language': 'zh-CN', 'page': 1}
+2026-03-10 20:16:39,877 - tmdb_crawler - DEBUG - 使用代理: {'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890', 'ftp': 'http://127.0.0.1:7890'}
+2026-03-10 20:16:39,877 - tmdb_crawler - INFO - 正在请求 TMDB API: /movie/upcoming
+2026-03-10 20:16:43,594 - tmdb_crawler - DEBUG - 响应状态码: 200
+2026-03-10 20:16:43,594 - tmdb_crawler - INFO - TMDB API 请求成功: /movie/upcoming
+2026-03-10 20:16:43,596 - tmdb_crawler - INFO - 获取到 20 部即将上映电影
+2026-03-10 20:44:55,305 - main - INFO - ============================================================
+2026-03-10 20:44:55,305 - main - INFO - 豆瓣电影爬虫启动
+2026-03-10 20:44:55,305 - main - INFO - ============================================================
+2026-03-10 20:44:55,305 - main - INFO - 初始化爬虫...
+2026-03-10 20:44:55,315 - main - INFO - 连接MySQL数据库...
+2026-03-10 20:44:55,331 - mysql_store - INFO - MySQL数据库连接成功
+2026-03-10 20:44:55,331 - main - INFO - 连接Neo4j数据库...
+2026-03-10 20:44:55,809 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-03-10 20:44:55,809 - main - INFO - Neo4j数据库连接成功
+2026-03-10 20:44:55,809 - main - INFO - 开始爬取即将上映的电影...
+2026-03-10 20:44:55,809 - main - INFO - 尝试豆瓣数据源...
+2026-03-10 20:44:55,812 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-03-10 20:44:55,812 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-03-10 20:44:58,899 - requester - DEBUG - 请求延迟 3.09 秒
+2026-03-10 20:44:58,900 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-10 20:44:58,900 - requester - DEBUG - 请求尝试 1/4
+2026-03-10 20:45:05,256 - requester - INFO - 响应状态码: 200, 耗时: 6.36秒
+2026-03-10 20:45:05,256 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-10 20:45:05,367 - parser - INFO - 成功解析 20 部电影
+2026-03-10 20:45:05,367 - douban_crawler - INFO - 成功爬取 20 部即将上映的电影
+2026-03-10 20:45:05,367 - douban_crawler - INFO - 成功爬取 20 部电影（仅列表页数据）
+2026-03-10 20:45:05,367 - main - INFO - 使用数据源: douban，共爬取 20 部电影
+2026-03-10 20:45:05,367 - main - INFO - 开始保存到数据库...
+2026-03-10 20:45:05,399 - mysql_store - INFO - 成功保存电影: 呼啸山庄, ID: 1774
+2026-03-10 20:45:05,408 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,419 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,419 - mysql_store - INFO - 成功保存电影详情: 呼啸山庄
+2026-03-10 20:45:05,419 - mysql_store - INFO - 成功保存电影: 神头岭1938, ID: 1775
+2026-03-10 20:45:05,431 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,433 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,446 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,446 - mysql_store - INFO - 成功保存电影详情: 神头岭1938
+2026-03-10 20:45:05,446 - mysql_store - INFO - 成功保存电影: 哀牢山, ID: 1776
+2026-03-10 20:45:05,462 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,462 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,462 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,462 - mysql_store - INFO - 成功保存电影详情: 哀牢山
+2026-03-10 20:45:05,478 - mysql_store - INFO - 成功保存电影: 奇迹梦之队, ID: 1777
+2026-03-10 20:45:05,478 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,495 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,504 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,504 - mysql_store - INFO - 成功保存电影详情: 奇迹梦之队
+2026-03-10 20:45:05,511 - mysql_store - INFO - 成功保存电影: 拼桌, ID: 1778
+2026-03-10 20:45:05,511 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,511 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,511 - mysql_store - INFO - 成功保存电影详情: 拼桌
+2026-03-10 20:45:05,526 - mysql_store - INFO - 成功保存电影: 上学路上之山海无阻, ID: 1779
+2026-03-10 20:45:05,526 - mysql_store - INFO - 成功保存电影详情: 上学路上之山海无阻
+2026-03-10 20:45:05,526 - mysql_store - INFO - 成功保存电影: 天才枪手, ID: 1780
+2026-03-10 20:45:05,526 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,541 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,541 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,541 - mysql_store - INFO - 成功保存电影详情: 天才枪手
+2026-03-10 20:45:05,548 - mysql_store - INFO - 成功保存电影: 挽救计划, ID: 1781
+2026-03-10 20:45:05,558 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,558 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,558 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,558 - mysql_store - INFO - 成功保存电影详情: 挽救计划
+2026-03-10 20:45:05,573 - mysql_store - INFO - 成功保存电影: 至尊马蒂, ID: 1782
+2026-03-10 20:45:05,573 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,573 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,587 - mysql_store - INFO - 成功保存电影详情: 至尊马蒂
+2026-03-10 20:45:05,588 - mysql_store - INFO - 成功保存电影: 河狸变身计划, ID: 1783
+2026-03-10 20:45:05,588 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,588 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,588 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,588 - mysql_store - INFO - 成功保存电影详情: 河狸变身计划
+2026-03-10 20:45:05,605 - mysql_store - INFO - 成功保存电影: 你好，爱美丽, ID: 1784
+2026-03-10 20:45:05,605 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,605 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,615 - mysql_store - INFO - 成功保存电影详情: 你好，爱美丽
+2026-03-10 20:45:05,620 - mysql_store - INFO - 成功保存电影: 时间旅馆, ID: 1785
+2026-03-10 20:45:05,620 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,620 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,620 - mysql_store - INFO - 成功保存电影详情: 时间旅馆
+2026-03-10 20:45:05,620 - mysql_store - INFO - 成功保存电影: 绿液惊魂, ID: 1786
+2026-03-10 20:45:05,620 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,620 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,637 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,637 - mysql_store - INFO - 成功保存电影详情: 绿液惊魂
+2026-03-10 20:45:05,637 - mysql_store - INFO - 成功保存电影: 搜查瑠公圳, ID: 1787
+2026-03-10 20:45:05,637 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,637 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,652 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,654 - mysql_store - INFO - 成功保存电影详情: 搜查瑠公圳
+2026-03-10 20:45:05,660 - mysql_store - INFO - 成功保存电影: 超级马力欧银河大电影, ID: 1788
+2026-03-10 20:45:05,662 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,664 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,667 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,667 - mysql_store - INFO - 成功保存电影详情: 超级马力欧银河大电影
+2026-03-10 20:45:05,667 - mysql_store - INFO - 成功保存电影: 我的妈耶, ID: 1789
+2026-03-10 20:45:05,667 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,683 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,685 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,685 - mysql_store - INFO - 成功保存电影详情: 我的妈耶
+2026-03-10 20:45:05,685 - mysql_store - INFO - 成功保存电影: 我，许可, ID: 1790
+2026-03-10 20:45:05,685 - mysql_store - INFO - 成功保存电影详情: 我，许可
+2026-03-10 20:45:05,699 - mysql_store - INFO - 成功保存电影: 北回归线以北, ID: 1791
+2026-03-10 20:45:05,699 - mysql_store - INFO - 成功保存电影详情: 北回归线以北
+2026-03-10 20:45:05,699 - mysql_store - INFO - 成功保存电影: 凌晨两点半3, ID: 1792
+2026-03-10 20:45:05,699 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,699 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,699 - mysql_store - INFO - 成功保存电影详情: 凌晨两点半3
+2026-03-10 20:45:05,718 - mysql_store - INFO - 成功保存电影: 八子参军, ID: 1793
+2026-03-10 20:45:05,737 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,737 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,746 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-10 20:45:05,746 - mysql_store - INFO - 成功保存电影详情: 八子参军
+2026-03-10 20:45:06,106 - main - INFO - 爬虫执行完成
+2026-03-10 20:45:06,106 - main - INFO - 清理资源...
+2026-03-10 20:45:06,110 - requester - INFO - HTTP会话已关闭
+2026-03-10 20:45:06,110 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-03-10 20:45:06,110 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-03-10 20:45:06,112 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-03-10 20:45:06,112 - main - INFO - 爬虫退出

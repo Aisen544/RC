@@ -127,7 +127,7 @@
         ORDER BY imported_at DESC
     </select>
 
-    <!-- 查询指定时间后爬取的电影 -->
+    <!-- 查询指定时间后爬取的电影（使用导入时间） -->
     <select id="findMoviesCrawledSince" resultMap="MovieResultMap">
         SELECT
         <include refid="Base_Column_List"/>
@@ -137,13 +137,14 @@
         ORDER BY imported_at DESC
     </select>
 
-    <!-- 查询评分最高的新电影 -->
+    <!-- 查询评分最高的新电影（使用导入时间） -->
     <select id="findPopularNewMovies" resultMap="MovieResultMap">
         SELECT
         <include refid="Base_Column_List"/>
         FROM `movie`
         WHERE source = 'crawler'
           AND rating_count > 0
+          AND imported_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)
         ORDER BY rating DESC, rating_count DESC
         LIMIT #{limit}
     </select>

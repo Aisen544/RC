@@ -68,6 +68,7 @@ const page = ref(1)
 const pageSize = ref(20)
 const total = ref(0)
 const movies = ref([])
+const allMovies = ref([]) // 用于本地分页（例如新片）
 const loading = ref(false)
 
 const pageTitle = computed(() => {
@@ -84,8 +85,16 @@ const pageTitle = computed(() => {
 })
 
 const showPagination = computed(() => {
-  return type.value === 'popular' || type.value === 'latest' || type.value === 'recommended'
+  // 新片也使用前端本地分页
+  return type.value === 'popular' || type.value === 'latest' || type.value === 'recommended' || type.value === 'new'
 })
+
+const applyLocalPage = () => {
+  const list = Array.isArray(allMovies.value) ? allMovies.value : []
+  const from = (page.value - 1) * pageSize.value
+  const to = from + pageSize.value
+  movies.value = list.slice(from, to)
+}
 
 const loadData = async () => {
   loading.value = true
@@ -118,10 +127,11 @@ const loadData = async () => {
       movies.value = data.list || []
       total.value = data.total || movies.value.length
     } else if (type.value === 'new') {
-      // 新片暂不做后端分页，一次性拉取后前端展示
+      // 新片一次性拉取，前端本地分页
       const list = await movieApi.getNewMovies()
-      movies.value = Array.isArray(list) ? list : []
-      total.value = movies.value.length
+      allMovies.value = Array.isArray(list) ? list : []
+      total.value = allMovies.value.length
+      applyLocalPage()
     } else {
       const list = await movieApi.getMovies({ page: page.value, size: pageSize.value })
       movies.value = Array.isArray(list) ? list : []
@@ -137,7 +147,11 @@ const loadData = async () => {
 
 const handlePageChange = (newPage) => {
   page.value = newPage
-  loadData()
+  if (type.value === 'new') {
+    applyLocalPage()
+  } else {
+    loadData()
+  }
 }
 
 watch(
