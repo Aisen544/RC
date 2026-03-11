@@ -41,7 +41,7 @@ TMDB_CONFIG = {
     "api_key": "805ca98fb8a5d2c9ac85269069f80371",  # TMDB API Key
     "base_url": "https://api.themoviedb.org/3",
     "image_base_url": "https://image.tmdb.org/t/p/w500",
-    "language": "zh-CN",  # 中文数据
+    "language": "zh-CN",  #
     "timeout": 10,
     "max_retry": 3,
     # 代理配置（Clash for Windows 默认端口）

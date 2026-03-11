@@ -112,4 +112,14 @@ public interface MovieMapper {
      * 更新电影评分
      */
     int updateRating(@Param("id") Integer id, @Param("rating") Double rating, @Param("count") Integer count);
+
+    /**
+     * 查询没有海报的电影
+     */
+    List<Movie> findMoviesWithoutPoster();
+
+    /**
+     * 更新电影海报地址
+     */
+    int updatePosterUrl(@Param("id") Integer id, @Param("posterUrl") String posterUrl);
 }

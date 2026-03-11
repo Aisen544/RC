@@ -140,11 +140,7 @@
                     <source>17</source>
                     <target>17</target>
                     <encoding>UTF-8</encoding>
-                    <executable>C:\Users\Aisen\.jdks\corretto-17.0.12</executable>
-
-                    <!-- 请修改为你的 Java 17 路径，例如：D:\Java\jdk-17\bin\javac.exe -->
-                    <!-- 如果使用 IDEA 的 JDK，可以删除 executable 配置 -->
-                    <!-- <executable>D:\Java\jdk-17\bin\javac.exe</executable> -->
+                    <executable>C:\Users\Aisen\.jdks\corretto-17.0.12\bin\javac.exe</executable>
                     <fork>true</fork>
                 </configuration>
             </plugin>

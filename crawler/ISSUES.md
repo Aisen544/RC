@@ -626,6 +626,269 @@ python main.py
 
 ---
 
+### 问题9: Maven 编译失败（executable 路径错误）
+
+**问题描述**:
+```
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile
+Compilation failure
+```
+
+**现象**:
+- Maven 编译时报 "Compilation failure" 但没有详细错误信息
+- 有时编译成功，有时失败，不稳定
+
+**原因**:
+- `pom.xml` 中的 `maven-compiler-plugin` 配置了 `executable` 参数
+- 路径配置错误：指向目录而非 javac.exe 文件
+- 错误配置：`C:\Users\Aisen\.jdks\corretto-17.0.12`
+- 正确配置：`C:\Users\Aisen\.jdks\corretto-17.0.12\bin\javac.exe`
+
+**解决方法**:
+```xml
+<!-- 修改 pom.xml -->
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-compiler-plugin</artifactId>
+    <version>3.11.0</version>
+    <configuration>
+        <source>17</source>
+        <target>17</target>
+        <encoding>UTF-8</encoding>
+        <executable>C:\Users\Aisen\.jdks\corretto-17.0.12\bin\javac.exe</executable>
+        <fork>true</fork>
+    </configuration>
+</plugin>
+```
+
+**验证**:
+```bash
+mvn clean compile -DskipTests
+# 输出: BUILD SUCCESS
+```
+
+**状态**: ✅ 已解决
+
+---
+
+### 问题10: 数据库字段不匹配（关联表 created_at 字段）
+
+**问题描述**:
+```
+(1054, "Unknown column 'created_at' in 'field list'")
+```
+
+**现象**:
+- 保存电影-类型关联失败
+- 保存电影-导演关联失败
+- 保存电影-演员关联失败
+- 但电影主数据保存成功
+
+**原因**:
+- 爬虫代码使用 `created_at` 字段
+- 数据库 `movie_genre`、`movie_director`、`movie_actor` 表没有 `created_at` 字段
+- 代码与数据库表结构不一致
+
+**数据库表结构**:
+```sql
+-- movie_genre 表只有 movie_id 和 genre_id
+CREATE TABLE IF NOT EXISTS `movie_genre` (
+  `movie_id` INT NOT NULL,
+  `genre_id` INT NOT NULL,
+  PRIMARY KEY (`movie_id`, `genre_id`)
+);
+
+-- movie_director 表只有 movie_id, director_id, order
+CREATE TABLE IF NOT EXISTS `movie_director` (
+  `movie_id` INT NOT NULL,
+  `director_id` INT NOT NULL,
+  `order` INT DEFAULT 0,
+  PRIMARY KEY (`movie_id`, `director_id`)
+);
+
+-- movie_actor 表只有 movie_id, actor_id, character_name, order
+CREATE TABLE IF NOT EXISTS `movie_actor` (
+  `movie_id` INT NOT NULL,
+  `actor_id` INT NOT NULL,
+  `character_name` VARCHAR(100),
+  `order` INT DEFAULT 0,
+  PRIMARY KEY (`movie_id`, `actor_id`)
+);
+```
+
+**解决方法**:
+```python
+# 修改 mysql_store.py
+
+# save_movie_director 方法
+sql = "INSERT INTO movie_director (movie_id, director_id, `order`) VALUES (%s, %s, %s)"
+
+# save_movie_actor 方法
+sql = "INSERT INTO movie_actor (movie_id, actor_id, character_name, `order`) VALUES (%s, %s, %s, %s)"
+
+# save_movie_genre 方法
+sql = "INSERT INTO movie_genre (movie_id, genre_id) VALUES (%s, %s)"
+
+# save_director 方法（director 表没有 source, source_id, created_at, updated_at）
+sql = "INSERT INTO director (name) VALUES (%s)"
+
+# save_actor 方法（actor 表没有 source, source_id, created_at, updated_at）
+sql = "INSERT INTO actor (name) VALUES (%s)"
+```
+
+**验证**:
+```bash
+python main.py
+# 输出: 成功保存电影详情: 呼啸山庄
+# 输出: 无 ERROR 日志
+```
+
+**状态**: ✅ 已解决
+
+---
+
+### 问题11: 电影重复爬取
+
+**问题描述**:
+- 每次运行爬虫都会插入重复电影
+- 数据库中同一部电影有多条记录
+
+**原因**:
+- 原去重逻辑使用 `source_id` 字段
+- 数据库没有 `source_id` 字段
+- 导致去重查询永远返回空，每次都插入新记录
+
+**解决方法**:
+```python
+# 修改 mysql_store.py，新增方法
+def get_movie_id_by_title_and_year(self, title: str, release_date: str = None) -> Optional[int]:
+    """通过标题和上映年份获取电影ID（用于去重）"""
+    try:
+        with self.connection.cursor() as cursor:
+            if release_date and len(release_date) >= 4:
+                year = release_date[:4]
+                sql = "SELECT id FROM movie WHERE title = %s AND YEAR(release_date) = %s"
+                cursor.execute(sql, (title, year))
+            else:
+                sql = "SELECT id FROM movie WHERE title = %s LIMIT 1"
+                cursor.execute(sql, (title,))
+            
+            result = cursor.fetchone()
+            if result:
+                return result["id"]
+            return None
+    except Exception as e:
+        self.logger.error(f"通过标题查找电影ID失败: {str(e)}")
+        return None
+
+# 修改 save_movie_detail 方法
+existing_movie_id = self.get_movie_id_by_title_and_year(
+    movie_detail.title, 
+    movie_detail.release_date
+)
+
+if existing_movie_id:
+    # 更新现有记录
+    self.logger.info(f"电影已存在（标题+年份匹配），执行更新: {movie_detail.title}")
+else:
+    # 插入新记录
+    self.logger.info(f"新电影，执行插入: {movie_detail.title}")
+```
+
+**验证**:
+```bash
+python main.py
+# 输出: 电影已存在（标题+年份匹配），执行更新: 呼啸山庄
+# 输出: 电影已存在（标题+年份匹配），执行更新: 神头岭1938
+# ...
+# 输出: 爬虫执行完成
+```
+
+**状态**: ✅ 已解决
+
+---
+
+### 问题12: Python 控制台中文乱码
+
+**问题描述**:
+- Windows 控制台输出中文时显示乱码
+- 日志文件正常，但控制台显示异常
+
+**原因**:
+- Windows 控制台默认使用 GBK 编码
+- Python 输出 UTF-8 编码
+- 编码不匹配导致乱码
+
+**解决方法**:
+```python
+# 在 main.py 开头添加
+import sys
+import io
+
+# 设置控制台编码为 UTF-8
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8')
+```
+
+**状态**: ✅ 已解决
+
+---
+
+### 问题13: Java 版本不匹配
+
+**问题描述**:
+```
+java.lang.ClassNotFoundException: com.lv.rc.RcApplication
+```
+
+**现象**:
+- 项目需要 Java 17
+- 系统 PATH 指向 Java 8
+- 导致运行时找不到类
+
+**原因**:
+- 系统环境变量 JAVA_HOME 指向 Java 8
+- 项目使用 Java 17 特性
+- 版本不兼容
+
+**解决方法**:
+在 IDEA 中配置正确的 JDK：
+1. File → Project Structure → Project → SDK: 选择 Java 17
+2. File → Settings → Build → Compiler → Java Compiler → Project bytecode version: 17
+3. File → Settings → Build Tools → Maven → Runner → JRE: 选择 Java 17
+
+**状态**: ✅ 已解决
+
+---
+
+## 总结
+
+### 已解决问题: 13个 ✅
+1. BeautifulSoup版本兼容性（4.13.0 → 4.9.3）
+2. Brotli压缩解压（安装 brotli 库）
+3. 豆瓣HTML结构解析（class="list-item" → class="item"）
+4. MySQL字段缺失（添加 source_id, original_title, crawled_at）
+5. Neo4j数据库连接（密码：anq35426）
+6. 电影详情页JavaScript PoW验证（采用方案1：只使用列表页数据）
+7. 日期格式转换（中文 → 标准格式）
+8. 类型表字段缺失（修正 SQL 插入语句）
+9. MySQL连接失败（安装 cryptography==3.4.8）
+10. Maven编译失败（修正 executable 路径）
+11. 数据库字段不匹配（去掉 created_at 等字段）
+12. 电影重复爬取（标题+年份去重）
+13. Python控制台乱码（设置 UTF-8 编码）
+
+### 核心功能状态
+- ✅ 电影列表爬取: 成功（21/21）
+- ✅ 电影数据保存: 成功（MySQL + Neo4j双存储）
+- ✅ 去重机制: 成功（标题+年份）
+- ✅ 类型关联: 成功
+- ✅ MySQL存储: 正常工作
+- ✅ Neo4j存储: 正常工作
+- ✅ TMDB备用数据源: 已集成
+
+---
+
 **文档创建时间**: 2026-01-30
-**最后更新时间**: 2026-01-30
-**文档版本**: v2.1
+**最后更新时间**: 2026-03-11
+**文档版本**: v3.0

@@ -2,6 +2,7 @@ package com.lv.rc.controller;
 
 import com.lv.rc.dto.Result;
 import com.lv.rc.schedule.CrawlerScheduler;
+import com.lv.rc.service.MoviePosterEnrichService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -20,6 +21,9 @@ public class AdminController {
 
     @Autowired
     private CrawlerScheduler crawlerScheduler;
+
+    @Autowired
+    private MoviePosterEnrichService moviePosterEnrichService;
 
     /**
      * 手动触发爬虫
@@ -73,5 +77,33 @@ public class AdminController {
         status.put("timestamp", System.currentTimeMillis());
 
         return Result.success(status);
+    }
+
+    /**
+     * 为没有海报的电影批量补全海报
+     *
+     * @param limit 本次最多处理的电影数量（可选，默认 50）
+     * @return 补全结果
+     */
+    @PostMapping("/movies/enrich-posters")
+    public Result<Map<String, Object>> enrichMoviePosters(@RequestParam(name = "limit", defaultValue = "50") int limit) {
+        log.info("收到电影海报补全请求，limit={}", limit);
+
+        Map<String, Object> result = new HashMap<>();
+        try {
+            int updated = moviePosterEnrichService.enrichMissingPosters(limit);
+            result.put("success", true);
+            result.put("updated", updated);
+            result.put("limit", limit);
+            result.put("timestamp", System.currentTimeMillis());
+            return Result.success(result, "电影海报补全完成");
+        } catch (Exception e) {
+            log.error("电影海报补全失败", e);
+            result.put("success", false);
+            result.put("error", e.getClass().getSimpleName());
+            result.put("message", e.getMessage());
+            result.put("timestamp", System.currentTimeMillis());
+            return Result.error("电影海报补全失败: " + e.getMessage());
+        }
     }
 }

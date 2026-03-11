@@ -24,7 +24,7 @@ public class CrawlerScheduler {
     @Value("${rc.crawler.douban.script-path:F:/JavaWEB/RC/crawler/main.py}")
     private String scriptPath;
 
-    @Value("${rc.crawler.douban.python-executable:python}")
+    @Value("D:/lv/pyAI/Anaconda/python.exe")
     private String pythonExecutable;
 
     @Value("${rc.recommendation.new-movie.timeout:300}")

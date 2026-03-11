@@ -13,7 +13,7 @@
           <div class="movie-header">
             <div class="poster">
               <el-image 
-                :src="movie.posterUrl || '/default-poster.png'" 
+                :src="movie.posterUrl || '/default-poster.svg'" 
                 fit="cover"
                 :preview-src-list="movie.posterUrl ? [movie.posterUrl] : []"
               >

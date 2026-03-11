@@ -89,6 +89,40 @@ class MySQLStore:
             self.logger.error(f"获取电影ID失败: {str(e)}")
             return None
 
+    def get_movie_id_by_title_and_year(self, title: str, release_date: str = None) -> Optional[int]:
+        """
+        通过标题和上映年份获取电影ID（用于去重）
+
+        Args:
+            title: 电影标题
+            release_date: 上映日期（YYYY-MM-DD 格式）
+
+        Returns:
+            Optional[int]: 电影ID，未找到时返回None
+        """
+        try:
+            with self.connection.cursor() as cursor:
+                # 如果有上映日期，使用标题+年份匹配
+                if release_date and len(release_date) >= 4:
+                    year = release_date[:4]
+                    sql = """
+                    SELECT id FROM movie 
+                    WHERE title = %s AND YEAR(release_date) = %s
+                    """
+                    cursor.execute(sql, (title, year))
+                else:
+                    # 没有上映日期，只用标题匹配（可能误判，但总比重复好）
+                    sql = "SELECT id FROM movie WHERE title = %s LIMIT 1"
+                    cursor.execute(sql, (title,))
+                
+                result = cursor.fetchone()
+                if result:
+                    return result["id"]
+                return None
+        except Exception as e:
+            self.logger.error(f"通过标题查找电影ID失败: {str(e)}")
+            return None
+
     def save_movie(self, movie: Movie) -> Optional[int]:
         """
         保存电影
@@ -149,13 +183,10 @@ class MySQLStore:
                 if result:
                     return result["id"]
 
-            # 不存在则插入
+            # 不存在则插入（director 表只有 name, birth_date, nationality, bio 字段）
             with self.connection.cursor() as cursor:
-                sql = """
-                INSERT INTO director (name, source, source_id, created_at, updated_at)
-                VALUES (%s, %s, %s, NOW(), NOW())
-                """
-                cursor.execute(sql, (director.name, director.source, director.source_id))
+                sql = "INSERT INTO director (name) VALUES (%s)"
+                cursor.execute(sql, (director.name,))
                 self.connection.commit()
                 director_id = cursor.lastrowid
                 self.logger.debug(f"成功保存导演: {director.name}, ID: {director_id}")
@@ -184,13 +215,10 @@ class MySQLStore:
                 if result:
                     return result["id"]
 
-            # 不存在则插入
+            # 不存在则插入（actor 表只有 name, birth_date, nationality, gender, bio 字段）
             with self.connection.cursor() as cursor:
-                sql = """
-                INSERT INTO actor (name, source, source_id, created_at, updated_at)
-                VALUES (%s, %s, %s, NOW(), NOW())
-                """
-                cursor.execute(sql, (actor.name, actor.source, actor.source_id))
+                sql = "INSERT INTO actor (name) VALUES (%s)"
+                cursor.execute(sql, (actor.name,))
                 self.connection.commit()
                 actor_id = cursor.lastrowid
                 self.logger.debug(f"成功保存演员: {actor.name}, ID: {actor_id}")
@@ -214,10 +242,7 @@ class MySQLStore:
         """
         try:
             with self.connection.cursor() as cursor:
-                sql = """
-                INSERT INTO movie_director (movie_id, director_id, `order`, created_at)
-                VALUES (%s, %s, %s, NOW())
-                """
+                sql = "INSERT INTO movie_director (movie_id, director_id, `order`) VALUES (%s, %s, %s)"
                 cursor.execute(sql, (movie_id, director_id, order))
                 self.connection.commit()
                 return True
@@ -241,10 +266,7 @@ class MySQLStore:
         """
         try:
             with self.connection.cursor() as cursor:
-                sql = """
-                INSERT INTO movie_actor (movie_id, actor_id, character_name, `order`, created_at)
-                VALUES (%s, %s, %s, %s, NOW())
-                """
+                sql = "INSERT INTO movie_actor (movie_id, actor_id, character_name, `order`) VALUES (%s, %s, %s, %s)"
                 cursor.execute(sql, (movie_id, actor_id, character_name, order))
                 self.connection.commit()
                 return True
@@ -272,10 +294,7 @@ class MySQLStore:
 
             # 保存关联
             with self.connection.cursor() as cursor:
-                sql = """
-                INSERT INTO movie_genre (movie_id, genre_id, created_at)
-                VALUES (%s, %s, NOW())
-                """
+                sql = "INSERT INTO movie_genre (movie_id, genre_id) VALUES (%s, %s)"
                 cursor.execute(sql, (movie_id, genre_id))
                 self.connection.commit()
                 return True
@@ -318,12 +337,15 @@ class MySQLStore:
             # 统一将来源标记为 crawler，方便后端根据 source 区分新片数据
             movie_detail.source = "crawler"
 
-            # UPSERT：先根据 source/source_id 查找是否已存在
-            existing_movie_id = self.get_movie_id_by_source_id(movie_detail.source, movie_detail.source_id)
+            # 使用标题+年份去重（不依赖 source_id）
+            existing_movie_id = self.get_movie_id_by_title_and_year(
+                movie_detail.title, 
+                movie_detail.release_date
+            )
 
             if existing_movie_id:
-                self.logger.info(f"电影已存在，执行更新: {movie_detail.title}")
-                # 已存在时，仅更新评分、简介等信息，以及 imported_at/updated_at
+                self.logger.info(f"电影已存在（标题+年份匹配），执行更新: {movie_detail.title}")
+                # 已存在时，更新评分、简介、基本信息以及导入时间和海报
                 with self.connection.cursor() as cursor:
                     sql = """
                     UPDATE movie
@@ -332,6 +354,7 @@ class MySQLStore:
                         overview = %s,
                         release_date = %s,
                         runtime = %s,
+                        poster_url = %s,
                         imported_at = NOW(),
                         updated_at = NOW()
                     WHERE id = %s
@@ -344,19 +367,23 @@ class MySQLStore:
                             movie_detail.overview,
                             movie_detail.release_date,
                             movie_detail.runtime,
+                            getattr(movie_detail, "poster_url", None),
                             existing_movie_id,
                         ),
                     )
                     self.connection.commit()
                     movie_id = existing_movie_id
             else:
-                # 不存在则插入新电影，首次导入时间和导入时间一致
+                self.logger.info(f"新电影，执行插入: {movie_detail.title}")
+                # 不存在则插入新电影
                 movie_id = self.save_movie(movie_detail)
                 if not movie_id:
                     return False
 
-            # 保存导演和关联
+            # 保存导演和关联（先删除旧的关联再重新插入，避免重复）
             if movie_detail.directors:
+                # 删除旧的导演关联
+                self._delete_movie_directors(movie_id)
                 for i, director_name in enumerate(movie_detail.directors):
                     director = Director(name=director_name, source=movie_detail.source)
                     director_id = self.save_director(director)
@@ -365,6 +392,8 @@ class MySQLStore:
 
             # 保存演员和关联
             if movie_detail.actors:
+                # 删除旧的演员关联
+                self._delete_movie_actors(movie_id)
                 for i, actor_name in enumerate(movie_detail.actors):
                     actor = Actor(name=actor_name, source=movie_detail.source)
                     actor_id = self.save_actor(actor)
@@ -376,6 +405,8 @@ class MySQLStore:
 
             # 保存类型和关联
             if movie_detail.genres:
+                # 删除旧的类型关联
+                self._delete_movie_genres(movie_id)
                 for genre_name in movie_detail.genres:
                     self.save_movie_genre(movie_id, genre_name)
 
@@ -384,4 +415,40 @@ class MySQLStore:
 
         except Exception as e:
             self.logger.error(f"保存电影详情失败: {str(e)}")
+            return False
+
+    def _delete_movie_directors(self, movie_id: int) -> bool:
+        """删除电影-导演关联"""
+        try:
+            with self.connection.cursor() as cursor:
+                sql = "DELETE FROM movie_director WHERE movie_id = %s"
+                cursor.execute(sql, (movie_id,))
+                self.connection.commit()
+                return True
+        except Exception as e:
+            self.logger.error(f"删除电影-导演关联失败: {str(e)}")
+            return False
+
+    def _delete_movie_actors(self, movie_id: int) -> bool:
+        """删除电影-演员关联"""
+        try:
+            with self.connection.cursor() as cursor:
+                sql = "DELETE FROM movie_actor WHERE movie_id = %s"
+                cursor.execute(sql, (movie_id,))
+                self.connection.commit()
+                return True
+        except Exception as e:
+            self.logger.error(f"删除电影-演员关联失败: {str(e)}")
+            return False
+
+    def _delete_movie_genres(self, movie_id: int) -> bool:
+        """删除电影-类型关联"""
+        try:
+            with self.connection.cursor() as cursor:
+                sql = "DELETE FROM movie_genre WHERE movie_id = %s"
+                cursor.execute(sql, (movie_id,))
+                self.connection.commit()
+                return True
+        except Exception as e:
+            self.logger.error(f"删除电影-类型关联失败: {str(e)}")
             return False

@@ -1702,3 +1702,1011 @@ AttributeError: module 'typing' has no attribute 'NoReturn'
 2026-03-10 20:45:06,110 - mysql_store - INFO - MySQL数据库连接已关闭
 2026-03-10 20:45:06,112 - neo4j_store - INFO - Neo4j数据库连接已关闭
 2026-03-10 20:45:06,112 - main - INFO - 爬虫退出
+2026-03-11 16:28:28,752 - main - INFO - ============================================================
+2026-03-11 16:28:28,752 - main - INFO - 豆瓣电影爬虫启动
+2026-03-11 16:28:28,753 - main - INFO - ============================================================
+2026-03-11 16:28:28,753 - main - INFO - 初始化爬虫...
+2026-03-11 16:28:28,757 - main - INFO - 连接MySQL数据库...
+2026-03-11 16:28:28,781 - mysql_store - INFO - MySQL数据库连接成功
+2026-03-11 16:28:28,781 - main - INFO - 连接Neo4j数据库...
+2026-03-11 16:28:28,795 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-03-11 16:28:28,796 - main - INFO - Neo4j数据库连接成功
+2026-03-11 16:28:28,796 - main - INFO - 开始爬取即将上映的电影...
+2026-03-11 16:28:28,797 - main - INFO - 尝试豆瓣数据源...
+2026-03-11 16:28:28,798 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-03-11 16:28:28,798 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-03-11 16:28:31,469 - requester - DEBUG - 请求延迟 2.67 秒
+2026-03-11 16:28:31,469 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-11 16:28:31,469 - requester - DEBUG - 请求尝试 1/4
+2026-03-11 16:28:38,900 - requester - INFO - 响应状态码: 200, 耗时: 7.43秒
+2026-03-11 16:28:38,901 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-11 16:28:39,063 - parser - INFO - 成功解析 21 部电影
+2026-03-11 16:28:39,064 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-03-11 16:28:39,065 - douban_crawler - INFO - 成功爬取 21 部电影（仅列表页数据）
+2026-03-11 16:28:39,065 - main - INFO - 使用数据源: douban，共爬取 21 部电影
+2026-03-11 16:28:39,066 - main - INFO - 开始保存到数据库...
+2026-03-11 16:28:39,088 - mysql_store - INFO - 成功保存电影: 呼啸山庄, ID: 1794
+2026-03-11 16:28:39,092 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,095 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,096 - mysql_store - INFO - 成功保存电影详情: 呼啸山庄
+2026-03-11 16:28:39,105 - mysql_store - INFO - 成功保存电影: 神头岭1938, ID: 1795
+2026-03-11 16:28:39,108 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,111 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,113 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,114 - mysql_store - INFO - 成功保存电影详情: 神头岭1938
+2026-03-11 16:28:39,123 - mysql_store - INFO - 成功保存电影: 哀牢山, ID: 1796
+2026-03-11 16:28:39,125 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,128 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,130 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,132 - mysql_store - INFO - 成功保存电影详情: 哀牢山
+2026-03-11 16:28:39,140 - mysql_store - INFO - 成功保存电影: 奇迹梦之队, ID: 1797
+2026-03-11 16:28:39,142 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,144 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,146 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,147 - mysql_store - INFO - 成功保存电影详情: 奇迹梦之队
+2026-03-11 16:28:39,156 - mysql_store - INFO - 成功保存电影: 拼桌, ID: 1798
+2026-03-11 16:28:39,158 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,160 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,161 - mysql_store - INFO - 成功保存电影详情: 拼桌
+2026-03-11 16:28:39,169 - mysql_store - INFO - 成功保存电影: 上学路上之山海无阻, ID: 1799
+2026-03-11 16:28:39,170 - mysql_store - INFO - 成功保存电影详情: 上学路上之山海无阻
+2026-03-11 16:28:39,178 - mysql_store - INFO - 成功保存电影: 天才枪手, ID: 1800
+2026-03-11 16:28:39,180 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,182 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,184 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,185 - mysql_store - INFO - 成功保存电影详情: 天才枪手
+2026-03-11 16:28:39,193 - mysql_store - INFO - 成功保存电影: 挽救计划, ID: 1801
+2026-03-11 16:28:39,196 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,199 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,201 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,203 - mysql_store - INFO - 成功保存电影详情: 挽救计划
+2026-03-11 16:28:39,211 - mysql_store - INFO - 成功保存电影: 至尊马蒂, ID: 1802
+2026-03-11 16:28:39,213 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,215 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,216 - mysql_store - INFO - 成功保存电影详情: 至尊马蒂
+2026-03-11 16:28:39,224 - mysql_store - INFO - 成功保存电影: 河狸变身计划, ID: 1803
+2026-03-11 16:28:39,226 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,228 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,230 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,232 - mysql_store - INFO - 成功保存电影详情: 河狸变身计划
+2026-03-11 16:28:39,240 - mysql_store - INFO - 成功保存电影: 你好，爱美丽, ID: 1804
+2026-03-11 16:28:39,241 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,243 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,245 - mysql_store - INFO - 成功保存电影详情: 你好，爱美丽
+2026-03-11 16:28:39,253 - mysql_store - INFO - 成功保存电影: 时间旅馆, ID: 1805
+2026-03-11 16:28:39,255 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,257 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,258 - mysql_store - INFO - 成功保存电影详情: 时间旅馆
+2026-03-11 16:28:39,267 - mysql_store - INFO - 成功保存电影: 长夜将尽, ID: 1806
+2026-03-11 16:28:39,269 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,271 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,273 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,275 - mysql_store - INFO - 成功保存电影详情: 长夜将尽
+2026-03-11 16:28:39,283 - mysql_store - INFO - 成功保存电影: 绿液惊魂, ID: 1807
+2026-03-11 16:28:39,285 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,287 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,289 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,290 - mysql_store - INFO - 成功保存电影详情: 绿液惊魂
+2026-03-11 16:28:39,298 - mysql_store - INFO - 成功保存电影: 搜查瑠公圳, ID: 1808
+2026-03-11 16:28:39,300 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,302 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,304 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,306 - mysql_store - INFO - 成功保存电影详情: 搜查瑠公圳
+2026-03-11 16:28:39,313 - mysql_store - INFO - 成功保存电影: 超级马力欧银河大电影, ID: 1809
+2026-03-11 16:28:39,315 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,318 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,320 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,321 - mysql_store - INFO - 成功保存电影详情: 超级马力欧银河大电影
+2026-03-11 16:28:39,329 - mysql_store - INFO - 成功保存电影: 我，许可, ID: 1810
+2026-03-11 16:28:39,330 - mysql_store - INFO - 成功保存电影详情: 我，许可
+2026-03-11 16:28:39,339 - mysql_store - INFO - 成功保存电影: 我的妈耶, ID: 1811
+2026-03-11 16:28:39,341 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,344 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,346 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,347 - mysql_store - INFO - 成功保存电影详情: 我的妈耶
+2026-03-11 16:28:39,354 - mysql_store - INFO - 成功保存电影: 北回归线以北, ID: 1812
+2026-03-11 16:28:39,355 - mysql_store - INFO - 成功保存电影详情: 北回归线以北
+2026-03-11 16:28:39,362 - mysql_store - INFO - 成功保存电影: 凌晨两点半3, ID: 1813
+2026-03-11 16:28:39,365 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,367 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,369 - mysql_store - INFO - 成功保存电影详情: 凌晨两点半3
+2026-03-11 16:28:39,376 - mysql_store - INFO - 成功保存电影: 八子参军, ID: 1814
+2026-03-11 16:28:39,378 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,380 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,381 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:28:39,382 - mysql_store - INFO - 成功保存电影详情: 八子参军
+2026-03-11 16:28:39,418 - main - INFO - 爬虫执行完成
+2026-03-11 16:28:39,418 - main - INFO - 清理资源...
+2026-03-11 16:28:39,421 - requester - INFO - HTTP会话已关闭
+2026-03-11 16:28:39,422 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-03-11 16:28:39,422 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-03-11 16:28:39,424 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-03-11 16:28:39,424 - main - INFO - 爬虫退出
+2026-03-11 16:47:37,774 - main - INFO - ============================================================
+2026-03-11 16:47:37,775 - main - INFO - 豆瓣电影爬虫启动
+2026-03-11 16:47:37,776 - main - INFO - ============================================================
+2026-03-11 16:47:37,776 - main - INFO - 初始化爬虫...
+2026-03-11 16:47:37,778 - main - INFO - 连接MySQL数据库...
+2026-03-11 16:47:37,787 - mysql_store - INFO - MySQL数据库连接成功
+2026-03-11 16:47:37,788 - main - INFO - 连接Neo4j数据库...
+2026-03-11 16:47:37,801 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-03-11 16:47:37,801 - main - INFO - Neo4j数据库连接成功
+2026-03-11 16:47:37,802 - main - INFO - 开始爬取即将上映的电影...
+2026-03-11 16:47:37,802 - main - INFO - 尝试豆瓣数据源...
+2026-03-11 16:47:37,803 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-03-11 16:47:37,803 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-03-11 16:47:40,394 - requester - DEBUG - 请求延迟 2.59 秒
+2026-03-11 16:47:40,394 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-11 16:47:40,395 - requester - DEBUG - 请求尝试 1/4
+2026-03-11 16:47:43,218 - requester - INFO - 响应状态码: 200, 耗时: 2.82秒
+2026-03-11 16:47:43,219 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-11 16:47:43,346 - parser - INFO - 成功解析 21 部电影
+2026-03-11 16:47:43,346 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-03-11 16:47:43,347 - douban_crawler - INFO - 成功爬取 21 部电影（仅列表页数据）
+2026-03-11 16:47:43,348 - main - INFO - 使用数据源: douban，共爬取 21 部电影
+2026-03-11 16:47:43,349 - main - INFO - 开始保存到数据库...
+2026-03-11 16:47:43,358 - mysql_store - INFO - 成功保存电影: 呼啸山庄, ID: 1815
+2026-03-11 16:47:43,360 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,362 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,362 - mysql_store - INFO - 成功保存电影详情: 呼啸山庄
+2026-03-11 16:47:43,369 - mysql_store - INFO - 成功保存电影: 神头岭1938, ID: 1816
+2026-03-11 16:47:43,371 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,372 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,374 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,374 - mysql_store - INFO - 成功保存电影详情: 神头岭1938
+2026-03-11 16:47:43,382 - mysql_store - INFO - 成功保存电影: 哀牢山, ID: 1817
+2026-03-11 16:47:43,384 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,386 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,388 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,389 - mysql_store - INFO - 成功保存电影详情: 哀牢山
+2026-03-11 16:47:43,397 - mysql_store - INFO - 成功保存电影: 奇迹梦之队, ID: 1818
+2026-03-11 16:47:43,400 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,402 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,406 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,407 - mysql_store - INFO - 成功保存电影详情: 奇迹梦之队
+2026-03-11 16:47:43,417 - mysql_store - INFO - 成功保存电影: 拼桌, ID: 1819
+2026-03-11 16:47:43,421 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,424 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,425 - mysql_store - INFO - 成功保存电影详情: 拼桌
+2026-03-11 16:47:43,438 - mysql_store - INFO - 成功保存电影: 上学路上之山海无阻, ID: 1820
+2026-03-11 16:47:43,439 - mysql_store - INFO - 成功保存电影详情: 上学路上之山海无阻
+2026-03-11 16:47:43,447 - mysql_store - INFO - 成功保存电影: 天才枪手, ID: 1821
+2026-03-11 16:47:43,449 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,451 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,453 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,454 - mysql_store - INFO - 成功保存电影详情: 天才枪手
+2026-03-11 16:47:43,461 - mysql_store - INFO - 成功保存电影: 挽救计划, ID: 1822
+2026-03-11 16:47:43,463 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,465 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,466 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,468 - mysql_store - INFO - 成功保存电影详情: 挽救计划
+2026-03-11 16:47:43,475 - mysql_store - INFO - 成功保存电影: 至尊马蒂, ID: 1823
+2026-03-11 16:47:43,477 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,479 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,480 - mysql_store - INFO - 成功保存电影详情: 至尊马蒂
+2026-03-11 16:47:43,487 - mysql_store - INFO - 成功保存电影: 河狸变身计划, ID: 1824
+2026-03-11 16:47:43,489 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,490 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,492 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,493 - mysql_store - INFO - 成功保存电影详情: 河狸变身计划
+2026-03-11 16:47:43,501 - mysql_store - INFO - 成功保存电影: 你好，爱美丽, ID: 1825
+2026-03-11 16:47:43,502 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,504 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,505 - mysql_store - INFO - 成功保存电影详情: 你好，爱美丽
+2026-03-11 16:47:43,512 - mysql_store - INFO - 成功保存电影: 时间旅馆, ID: 1826
+2026-03-11 16:47:43,514 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,516 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,517 - mysql_store - INFO - 成功保存电影详情: 时间旅馆
+2026-03-11 16:47:43,523 - mysql_store - INFO - 成功保存电影: 长夜将尽, ID: 1827
+2026-03-11 16:47:43,525 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,526 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,529 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,530 - mysql_store - INFO - 成功保存电影详情: 长夜将尽
+2026-03-11 16:47:43,537 - mysql_store - INFO - 成功保存电影: 绿液惊魂, ID: 1828
+2026-03-11 16:47:43,539 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,542 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,544 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,544 - mysql_store - INFO - 成功保存电影详情: 绿液惊魂
+2026-03-11 16:47:43,551 - mysql_store - INFO - 成功保存电影: 搜查瑠公圳, ID: 1829
+2026-03-11 16:47:43,553 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,555 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,556 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,556 - mysql_store - INFO - 成功保存电影详情: 搜查瑠公圳
+2026-03-11 16:47:43,563 - mysql_store - INFO - 成功保存电影: 超级马力欧银河大电影, ID: 1830
+2026-03-11 16:47:43,565 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,567 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,568 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,569 - mysql_store - INFO - 成功保存电影详情: 超级马力欧银河大电影
+2026-03-11 16:47:43,576 - mysql_store - INFO - 成功保存电影: 我，许可, ID: 1831
+2026-03-11 16:47:43,577 - mysql_store - INFO - 成功保存电影详情: 我，许可
+2026-03-11 16:47:43,583 - mysql_store - INFO - 成功保存电影: 我的妈耶, ID: 1832
+2026-03-11 16:47:43,584 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,585 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,586 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,587 - mysql_store - INFO - 成功保存电影详情: 我的妈耶
+2026-03-11 16:47:43,594 - mysql_store - INFO - 成功保存电影: 北回归线以北, ID: 1833
+2026-03-11 16:47:43,595 - mysql_store - INFO - 成功保存电影详情: 北回归线以北
+2026-03-11 16:47:43,601 - mysql_store - INFO - 成功保存电影: 凌晨两点半3, ID: 1834
+2026-03-11 16:47:43,603 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,605 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,606 - mysql_store - INFO - 成功保存电影详情: 凌晨两点半3
+2026-03-11 16:47:43,613 - mysql_store - INFO - 成功保存电影: 八子参军, ID: 1835
+2026-03-11 16:47:43,616 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,617 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,619 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 16:47:43,620 - mysql_store - INFO - 成功保存电影详情: 八子参军
+2026-03-11 16:47:43,653 - main - INFO - 爬虫执行完成
+2026-03-11 16:47:43,653 - main - INFO - 清理资源...
+2026-03-11 16:47:43,656 - requester - INFO - HTTP会话已关闭
+2026-03-11 16:47:43,656 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-03-11 16:47:43,657 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-03-11 16:47:43,658 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-03-11 16:47:43,659 - main - INFO - 爬虫退出
+2026-03-11 17:14:08,816 - main - INFO - ============================================================
+2026-03-11 17:14:08,832 - main - INFO - 豆瓣电影爬虫启动
+2026-03-11 17:14:08,832 - main - INFO - ============================================================
+2026-03-11 17:14:08,832 - main - INFO - 初始化爬虫...
+2026-03-11 17:14:08,832 - main - INFO - 连接MySQL数据库...
+2026-03-11 17:14:08,848 - mysql_store - INFO - MySQL数据库连接成功
+2026-03-11 17:14:08,848 - main - INFO - 连接Neo4j数据库...
+2026-03-11 17:14:08,880 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-03-11 17:14:08,880 - main - INFO - Neo4j数据库连接成功
+2026-03-11 17:14:08,880 - main - INFO - 开始爬取即将上映的电影...
+2026-03-11 17:14:08,880 - main - INFO - 尝试豆瓣数据源...
+2026-03-11 17:14:08,880 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-03-11 17:14:08,880 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-03-11 17:14:11,696 - requester - DEBUG - 请求延迟 2.81 秒
+2026-03-11 17:14:11,696 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-11 17:14:11,696 - requester - DEBUG - 请求尝试 1/4
+2026-03-11 17:14:14,552 - requester - INFO - 响应状态码: 200, 耗时: 2.86秒
+2026-03-11 17:14:14,552 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-11 17:14:14,696 - parser - INFO - 成功解析 21 部电影
+2026-03-11 17:14:14,696 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-03-11 17:14:14,696 - douban_crawler - INFO - 成功爬取 21 部电影（仅列表页数据）
+2026-03-11 17:14:14,696 - main - INFO - 使用数据源: douban，共爬取 21 部电影
+2026-03-11 17:14:14,696 - main - INFO - 开始保存到数据库...
+2026-03-11 17:14:14,711 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 呼啸山庄
+2026-03-11 17:14:14,727 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,727 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,727 - mysql_store - INFO - 成功保存电影详情: 呼啸山庄
+2026-03-11 17:14:14,727 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 神头岭1938
+2026-03-11 17:14:14,743 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,743 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,743 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,743 - mysql_store - INFO - 成功保存电影详情: 神头岭1938
+2026-03-11 17:14:14,743 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 哀牢山
+2026-03-11 17:14:14,759 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,759 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,759 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,759 - mysql_store - INFO - 成功保存电影详情: 哀牢山
+2026-03-11 17:14:14,759 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 奇迹梦之队
+2026-03-11 17:14:14,775 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,775 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,791 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,791 - mysql_store - INFO - 成功保存电影详情: 奇迹梦之队
+2026-03-11 17:14:14,791 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 拼桌
+2026-03-11 17:14:14,807 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,807 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,807 - mysql_store - INFO - 成功保存电影详情: 拼桌
+2026-03-11 17:14:14,807 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 上学路上之山海无阻
+2026-03-11 17:14:14,807 - mysql_store - INFO - 成功保存电影详情: 上学路上之山海无阻
+2026-03-11 17:14:14,823 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 天才枪手
+2026-03-11 17:14:14,839 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,839 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,839 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,839 - mysql_store - INFO - 成功保存电影详情: 天才枪手
+2026-03-11 17:14:14,839 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 挽救计划
+2026-03-11 17:14:14,855 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,855 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,855 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,855 - mysql_store - INFO - 成功保存电影详情: 挽救计划
+2026-03-11 17:14:14,855 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 至尊马蒂
+2026-03-11 17:14:14,870 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,870 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,870 - mysql_store - INFO - 成功保存电影详情: 至尊马蒂
+2026-03-11 17:14:14,886 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 河狸变身计划
+2026-03-11 17:14:14,902 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,902 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,902 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,902 - mysql_store - INFO - 成功保存电影详情: 河狸变身计划
+2026-03-11 17:14:14,902 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 你好，爱美丽
+2026-03-11 17:14:14,918 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,918 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,918 - mysql_store - INFO - 成功保存电影详情: 你好，爱美丽
+2026-03-11 17:14:14,918 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 时间旅馆
+2026-03-11 17:14:14,934 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,934 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,934 - mysql_store - INFO - 成功保存电影详情: 时间旅馆
+2026-03-11 17:14:14,934 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 长夜将尽
+2026-03-11 17:14:14,950 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,950 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,950 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,950 - mysql_store - INFO - 成功保存电影详情: 长夜将尽
+2026-03-11 17:14:14,950 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 绿液惊魂
+2026-03-11 17:14:14,966 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,966 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,966 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,966 - mysql_store - INFO - 成功保存电影详情: 绿液惊魂
+2026-03-11 17:14:14,982 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 搜查瑠公圳
+2026-03-11 17:14:14,982 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,982 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,998 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:14,998 - mysql_store - INFO - 成功保存电影详情: 搜查瑠公圳
+2026-03-11 17:14:14,998 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 超级马力欧银河大电影
+2026-03-11 17:14:14,998 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:15,014 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:15,014 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:15,014 - mysql_store - INFO - 成功保存电影详情: 超级马力欧银河大电影
+2026-03-11 17:14:15,014 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我，许可
+2026-03-11 17:14:15,014 - mysql_store - INFO - 成功保存电影详情: 我，许可
+2026-03-11 17:14:15,031 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我的妈耶
+2026-03-11 17:14:15,031 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:15,047 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:15,047 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:15,047 - mysql_store - INFO - 成功保存电影详情: 我的妈耶
+2026-03-11 17:14:15,047 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 北回归线以北
+2026-03-11 17:14:15,047 - mysql_store - INFO - 成功保存电影详情: 北回归线以北
+2026-03-11 17:14:15,062 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 凌晨两点半3
+2026-03-11 17:14:15,062 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:15,078 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:15,078 - mysql_store - INFO - 成功保存电影详情: 凌晨两点半3
+2026-03-11 17:14:15,078 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 八子参军
+2026-03-11 17:14:15,078 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:15,094 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:15,094 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:14:15,094 - mysql_store - INFO - 成功保存电影详情: 八子参军
+2026-03-11 17:14:15,144 - main - INFO - 爬虫执行完成
+2026-03-11 17:14:15,144 - main - INFO - 清理资源...
+2026-03-11 17:14:15,144 - requester - INFO - HTTP会话已关闭
+2026-03-11 17:14:15,144 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-03-11 17:14:15,144 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-03-11 17:14:15,144 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-03-11 17:14:15,144 - main - INFO - 爬虫退出
+2026-03-11 17:16:00,465 - main - INFO - ============================================================
+2026-03-11 17:16:00,465 - main - INFO - 豆瓣电影爬虫启动
+2026-03-11 17:16:00,465 - main - INFO - ============================================================
+2026-03-11 17:16:00,465 - main - INFO - 初始化爬虫...
+2026-03-11 17:16:00,465 - main - INFO - 连接MySQL数据库...
+2026-03-11 17:16:00,481 - mysql_store - INFO - MySQL数据库连接成功
+2026-03-11 17:16:00,481 - main - INFO - 连接Neo4j数据库...
+2026-03-11 17:16:00,497 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-03-11 17:16:00,497 - main - INFO - Neo4j数据库连接成功
+2026-03-11 17:16:00,497 - main - INFO - 开始爬取即将上映的电影...
+2026-03-11 17:16:00,497 - main - INFO - 尝试豆瓣数据源...
+2026-03-11 17:16:00,497 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-03-11 17:16:00,497 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-03-11 17:16:03,910 - requester - DEBUG - 请求延迟 3.40 秒
+2026-03-11 17:16:03,910 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-11 17:16:03,910 - requester - DEBUG - 请求尝试 1/4
+2026-03-11 17:16:07,694 - requester - INFO - 响应状态码: 200, 耗时: 3.78秒
+2026-03-11 17:16:07,694 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-11 17:16:07,822 - parser - INFO - 成功解析 21 部电影
+2026-03-11 17:16:07,824 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-03-11 17:16:07,824 - douban_crawler - INFO - 成功爬取 21 部电影（仅列表页数据）
+2026-03-11 17:16:07,826 - main - INFO - 使用数据源: douban，共爬取 21 部电影
+2026-03-11 17:16:07,826 - main - INFO - 开始保存到数据库...
+2026-03-11 17:16:07,828 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 呼啸山庄
+2026-03-11 17:16:07,834 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,834 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,834 - mysql_store - INFO - 成功保存电影详情: 呼啸山庄
+2026-03-11 17:16:07,834 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 神头岭1938
+2026-03-11 17:16:07,850 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,850 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,850 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,850 - mysql_store - INFO - 成功保存电影详情: 神头岭1938
+2026-03-11 17:16:07,866 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 哀牢山
+2026-03-11 17:16:07,866 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,866 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,882 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,882 - mysql_store - INFO - 成功保存电影详情: 哀牢山
+2026-03-11 17:16:07,882 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 奇迹梦之队
+2026-03-11 17:16:07,898 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,898 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,898 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,898 - mysql_store - INFO - 成功保存电影详情: 奇迹梦之队
+2026-03-11 17:16:07,898 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 拼桌
+2026-03-11 17:16:07,898 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,914 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,914 - mysql_store - INFO - 成功保存电影详情: 拼桌
+2026-03-11 17:16:07,914 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 上学路上之山海无阻
+2026-03-11 17:16:07,914 - mysql_store - INFO - 成功保存电影详情: 上学路上之山海无阻
+2026-03-11 17:16:07,914 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 天才枪手
+2026-03-11 17:16:07,929 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,929 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,929 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,929 - mysql_store - INFO - 成功保存电影详情: 天才枪手
+2026-03-11 17:16:07,929 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 挽救计划
+2026-03-11 17:16:07,945 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,946 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,948 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,949 - mysql_store - INFO - 成功保存电影详情: 挽救计划
+2026-03-11 17:16:07,951 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 至尊马蒂
+2026-03-11 17:16:07,957 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,957 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,961 - mysql_store - INFO - 成功保存电影详情: 至尊马蒂
+2026-03-11 17:16:07,961 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 河狸变身计划
+2026-03-11 17:16:07,961 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,961 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,961 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,961 - mysql_store - INFO - 成功保存电影详情: 河狸变身计划
+2026-03-11 17:16:07,977 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 你好，爱美丽
+2026-03-11 17:16:07,977 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,977 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,977 - mysql_store - INFO - 成功保存电影详情: 你好，爱美丽
+2026-03-11 17:16:07,977 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 时间旅馆
+2026-03-11 17:16:07,993 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,993 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:07,993 - mysql_store - INFO - 成功保存电影详情: 时间旅馆
+2026-03-11 17:16:07,993 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 长夜将尽
+2026-03-11 17:16:07,993 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,008 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,008 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,008 - mysql_store - INFO - 成功保存电影详情: 长夜将尽
+2026-03-11 17:16:08,008 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 绿液惊魂
+2026-03-11 17:16:08,008 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,008 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,024 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,024 - mysql_store - INFO - 成功保存电影详情: 绿液惊魂
+2026-03-11 17:16:08,024 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 搜查瑠公圳
+2026-03-11 17:16:08,024 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,024 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,024 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,040 - mysql_store - INFO - 成功保存电影详情: 搜查瑠公圳
+2026-03-11 17:16:08,040 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 超级马力欧银河大电影
+2026-03-11 17:16:08,040 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,040 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,040 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,056 - mysql_store - INFO - 成功保存电影详情: 超级马力欧银河大电影
+2026-03-11 17:16:08,056 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我，许可
+2026-03-11 17:16:08,056 - mysql_store - INFO - 成功保存电影详情: 我，许可
+2026-03-11 17:16:08,056 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我的妈耶
+2026-03-11 17:16:08,072 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,072 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,072 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,072 - mysql_store - INFO - 成功保存电影详情: 我的妈耶
+2026-03-11 17:16:08,072 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 北回归线以北
+2026-03-11 17:16:08,072 - mysql_store - INFO - 成功保存电影详情: 北回归线以北
+2026-03-11 17:16:08,072 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 凌晨两点半3
+2026-03-11 17:16:08,088 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,088 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,088 - mysql_store - INFO - 成功保存电影详情: 凌晨两点半3
+2026-03-11 17:16:08,104 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 八子参军
+2026-03-11 17:16:08,104 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,104 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,119 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:16:08,119 - mysql_store - INFO - 成功保存电影详情: 八子参军
+2026-03-11 17:16:08,153 - main - INFO - 爬虫执行完成
+2026-03-11 17:16:08,153 - main - INFO - 清理资源...
+2026-03-11 17:16:08,166 - requester - INFO - HTTP会话已关闭
+2026-03-11 17:16:08,167 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-03-11 17:16:08,167 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-03-11 17:16:08,167 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-03-11 17:16:08,167 - main - INFO - 爬虫退出
+2026-03-11 17:19:24,245 - main - INFO - ============================================================
+2026-03-11 17:19:24,245 - main - INFO - 豆瓣电影爬虫启动
+2026-03-11 17:19:24,245 - main - INFO - ============================================================
+2026-03-11 17:19:24,245 - main - INFO - 初始化爬虫...
+2026-03-11 17:19:24,245 - main - INFO - 连接MySQL数据库...
+2026-03-11 17:19:24,268 - mysql_store - INFO - MySQL数据库连接成功
+2026-03-11 17:19:24,268 - main - INFO - 连接Neo4j数据库...
+2026-03-11 17:19:24,293 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-03-11 17:19:24,293 - main - INFO - Neo4j数据库连接成功
+2026-03-11 17:19:24,293 - main - INFO - 开始爬取即将上映的电影...
+2026-03-11 17:19:24,308 - main - INFO - 尝试豆瓣数据源...
+2026-03-11 17:19:24,308 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-03-11 17:19:24,308 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-03-11 17:19:27,685 - requester - DEBUG - 请求延迟 3.37 秒
+2026-03-11 17:19:27,685 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-11 17:19:27,685 - requester - DEBUG - 请求尝试 1/4
+2026-03-11 17:19:30,870 - requester - INFO - 响应状态码: 200, 耗时: 3.18秒
+2026-03-11 17:19:30,870 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-11 17:19:30,973 - parser - INFO - 成功解析 21 部电影
+2026-03-11 17:19:30,973 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-03-11 17:19:30,973 - douban_crawler - INFO - 成功爬取 21 部电影（仅列表页数据）
+2026-03-11 17:19:30,973 - main - INFO - 使用数据源: douban，共爬取 21 部电影
+2026-03-11 17:19:30,973 - main - INFO - 开始保存到数据库...
+2026-03-11 17:19:30,998 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 呼啸山庄
+2026-03-11 17:19:31,006 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,014 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,014 - mysql_store - INFO - 成功保存电影详情: 呼啸山庄
+2026-03-11 17:19:31,017 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 神头岭1938
+2026-03-11 17:19:31,021 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,028 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,029 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,029 - mysql_store - INFO - 成功保存电影详情: 神头岭1938
+2026-03-11 17:19:31,031 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 哀牢山
+2026-03-11 17:19:31,039 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,039 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,042 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,042 - mysql_store - INFO - 成功保存电影详情: 哀牢山
+2026-03-11 17:19:31,042 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 奇迹梦之队
+2026-03-11 17:19:31,052 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,053 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,053 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,053 - mysql_store - INFO - 成功保存电影详情: 奇迹梦之队
+2026-03-11 17:19:31,053 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 拼桌
+2026-03-11 17:19:31,053 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,053 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,053 - mysql_store - INFO - 成功保存电影详情: 拼桌
+2026-03-11 17:19:31,053 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 上学路上之山海无阻
+2026-03-11 17:19:31,073 - mysql_store - INFO - 成功保存电影详情: 上学路上之山海无阻
+2026-03-11 17:19:31,075 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 天才枪手
+2026-03-11 17:19:31,077 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,084 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,084 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,084 - mysql_store - INFO - 成功保存电影详情: 天才枪手
+2026-03-11 17:19:31,088 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 挽救计划
+2026-03-11 17:19:31,088 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,088 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,088 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,088 - mysql_store - INFO - 成功保存电影详情: 挽救计划
+2026-03-11 17:19:31,088 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 至尊马蒂
+2026-03-11 17:19:31,100 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,100 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,100 - mysql_store - INFO - 成功保存电影详情: 至尊马蒂
+2026-03-11 17:19:31,100 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 河狸变身计划
+2026-03-11 17:19:31,116 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,116 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,116 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,116 - mysql_store - INFO - 成功保存电影详情: 河狸变身计划
+2026-03-11 17:19:31,116 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 你好，爱美丽
+2026-03-11 17:19:31,133 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,133 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,133 - mysql_store - INFO - 成功保存电影详情: 你好，爱美丽
+2026-03-11 17:19:31,133 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 时间旅馆
+2026-03-11 17:19:31,147 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,150 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,150 - mysql_store - INFO - 成功保存电影详情: 时间旅馆
+2026-03-11 17:19:31,154 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 长夜将尽
+2026-03-11 17:19:31,163 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,163 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,163 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,163 - mysql_store - INFO - 成功保存电影详情: 长夜将尽
+2026-03-11 17:19:31,163 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 绿液惊魂
+2026-03-11 17:19:31,179 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,179 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,179 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,179 - mysql_store - INFO - 成功保存电影详情: 绿液惊魂
+2026-03-11 17:19:31,195 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 搜查瑠公圳
+2026-03-11 17:19:31,195 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,211 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,213 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,213 - mysql_store - INFO - 成功保存电影详情: 搜查瑠公圳
+2026-03-11 17:19:31,213 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 超级马力欧银河大电影
+2026-03-11 17:19:31,227 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,232 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,234 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,234 - mysql_store - INFO - 成功保存电影详情: 超级马力欧银河大电影
+2026-03-11 17:19:31,234 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我，许可
+2026-03-11 17:19:31,246 - mysql_store - INFO - 成功保存电影详情: 我，许可
+2026-03-11 17:19:31,249 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我的妈耶
+2026-03-11 17:19:31,259 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,259 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,259 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,259 - mysql_store - INFO - 成功保存电影详情: 我的妈耶
+2026-03-11 17:19:31,259 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 北回归线以北
+2026-03-11 17:19:31,275 - mysql_store - INFO - 成功保存电影详情: 北回归线以北
+2026-03-11 17:19:31,275 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 凌晨两点半3
+2026-03-11 17:19:31,291 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,291 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,291 - mysql_store - INFO - 成功保存电影详情: 凌晨两点半3
+2026-03-11 17:19:31,291 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 八子参军
+2026-03-11 17:19:31,307 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,307 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,307 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 17:19:31,307 - mysql_store - INFO - 成功保存电影详情: 八子参军
+2026-03-11 17:19:31,361 - main - INFO - 爬虫执行完成
+2026-03-11 17:19:31,377 - main - INFO - 清理资源...
+2026-03-11 17:19:31,384 - requester - INFO - HTTP会话已关闭
+2026-03-11 17:19:31,384 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-03-11 17:19:31,386 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-03-11 17:19:31,386 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-03-11 17:19:31,386 - main - INFO - 爬虫退出
+2026-03-11 18:26:36,920 - main - INFO - ============================================================
+2026-03-11 18:26:36,920 - main - INFO - 豆瓣电影爬虫启动
+2026-03-11 18:26:36,921 - main - INFO - ============================================================
+2026-03-11 18:26:36,922 - main - INFO - 初始化爬虫...
+2026-03-11 18:26:36,924 - main - INFO - 连接MySQL数据库...
+2026-03-11 18:26:36,934 - mysql_store - INFO - MySQL数据库连接成功
+2026-03-11 18:26:36,935 - main - INFO - 连接Neo4j数据库...
+2026-03-11 18:26:36,960 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-03-11 18:26:36,961 - main - INFO - Neo4j数据库连接成功
+2026-03-11 18:26:36,962 - main - INFO - 开始爬取即将上映的电影...
+2026-03-11 18:26:36,962 - main - INFO - 尝试豆瓣数据源...
+2026-03-11 18:26:36,963 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-03-11 18:26:36,964 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-03-11 18:26:39,944 - requester - DEBUG - 请求延迟 2.98 秒
+2026-03-11 18:26:39,946 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-11 18:26:39,949 - requester - DEBUG - 请求尝试 1/4
+2026-03-11 18:26:42,769 - requester - INFO - 响应状态码: 200, 耗时: 2.82秒
+2026-03-11 18:26:42,770 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-11 18:26:42,882 - parser - INFO - 成功解析 21 部电影
+2026-03-11 18:26:42,883 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-03-11 18:26:42,883 - douban_crawler - INFO - 成功爬取 21 部电影（仅列表页数据）
+2026-03-11 18:26:42,884 - main - INFO - 使用数据源: douban，共爬取 21 部电影
+2026-03-11 18:26:42,885 - main - INFO - 开始保存到数据库...
+2026-03-11 18:26:42,886 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 呼啸山庄
+2026-03-11 18:26:42,901 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,904 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,905 - mysql_store - INFO - 成功保存电影详情: 呼啸山庄
+2026-03-11 18:26:42,907 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 神头岭1938
+2026-03-11 18:26:42,917 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,919 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,921 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,922 - mysql_store - INFO - 成功保存电影详情: 神头岭1938
+2026-03-11 18:26:42,925 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 哀牢山
+2026-03-11 18:26:42,934 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,937 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,939 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,940 - mysql_store - INFO - 成功保存电影详情: 哀牢山
+2026-03-11 18:26:42,943 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 奇迹梦之队
+2026-03-11 18:26:42,953 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,956 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,958 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,960 - mysql_store - INFO - 成功保存电影详情: 奇迹梦之队
+2026-03-11 18:26:42,962 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 拼桌
+2026-03-11 18:26:42,971 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,974 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,976 - mysql_store - INFO - 成功保存电影详情: 拼桌
+2026-03-11 18:26:42,978 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 上学路上之山海无阻
+2026-03-11 18:26:42,985 - mysql_store - INFO - 成功保存电影详情: 上学路上之山海无阻
+2026-03-11 18:26:42,987 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 天才枪手
+2026-03-11 18:26:42,995 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,997 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:42,999 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,000 - mysql_store - INFO - 成功保存电影详情: 天才枪手
+2026-03-11 18:26:43,002 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 挽救计划
+2026-03-11 18:26:43,009 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,011 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,012 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,013 - mysql_store - INFO - 成功保存电影详情: 挽救计划
+2026-03-11 18:26:43,016 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 至尊马蒂
+2026-03-11 18:26:43,023 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,025 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,026 - mysql_store - INFO - 成功保存电影详情: 至尊马蒂
+2026-03-11 18:26:43,027 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 河狸变身计划
+2026-03-11 18:26:43,035 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,037 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,038 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,039 - mysql_store - INFO - 成功保存电影详情: 河狸变身计划
+2026-03-11 18:26:43,040 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 你好，爱美丽
+2026-03-11 18:26:43,047 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,048 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,049 - mysql_store - INFO - 成功保存电影详情: 你好，爱美丽
+2026-03-11 18:26:43,051 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 时间旅馆
+2026-03-11 18:26:43,059 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,061 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,061 - mysql_store - INFO - 成功保存电影详情: 时间旅馆
+2026-03-11 18:26:43,063 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 长夜将尽
+2026-03-11 18:26:43,071 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,073 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,075 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,076 - mysql_store - INFO - 成功保存电影详情: 长夜将尽
+2026-03-11 18:26:43,079 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 绿液惊魂
+2026-03-11 18:26:43,086 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,088 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,090 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,091 - mysql_store - INFO - 成功保存电影详情: 绿液惊魂
+2026-03-11 18:26:43,092 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 搜查瑠公圳
+2026-03-11 18:26:43,100 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,101 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,103 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,104 - mysql_store - INFO - 成功保存电影详情: 搜查瑠公圳
+2026-03-11 18:26:43,105 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 超级马力欧银河大电影
+2026-03-11 18:26:43,111 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,114 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,115 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,116 - mysql_store - INFO - 成功保存电影详情: 超级马力欧银河大电影
+2026-03-11 18:26:43,117 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我，许可
+2026-03-11 18:26:43,124 - mysql_store - INFO - 成功保存电影详情: 我，许可
+2026-03-11 18:26:43,130 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我的妈耶
+2026-03-11 18:26:43,139 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,141 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,142 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,143 - mysql_store - INFO - 成功保存电影详情: 我的妈耶
+2026-03-11 18:26:43,144 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 北回归线以北
+2026-03-11 18:26:43,150 - mysql_store - INFO - 成功保存电影详情: 北回归线以北
+2026-03-11 18:26:43,151 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 凌晨两点半3
+2026-03-11 18:26:43,157 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,160 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,162 - mysql_store - INFO - 成功保存电影详情: 凌晨两点半3
+2026-03-11 18:26:43,164 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 八子参军
+2026-03-11 18:26:43,170 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,172 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,173 - mysql_store - ERROR - 保存电影-类型关联失败: (1054, "Unknown column 'created_at' in 'field list'")
+2026-03-11 18:26:43,174 - mysql_store - INFO - 成功保存电影详情: 八子参军
+2026-03-11 18:26:43,198 - main - INFO - 爬虫执行完成
+2026-03-11 18:26:43,198 - main - INFO - 清理资源...
+2026-03-11 18:26:43,201 - requester - INFO - HTTP会话已关闭
+2026-03-11 18:26:43,202 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-03-11 18:26:43,203 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-03-11 18:26:43,204 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-03-11 18:26:43,204 - main - INFO - 爬虫退出
+2026-03-11 18:35:28,011 - main - INFO - ============================================================
+2026-03-11 18:35:28,011 - main - INFO - 豆瓣电影爬虫启动
+2026-03-11 18:35:28,011 - main - INFO - ============================================================
+2026-03-11 18:35:28,011 - main - INFO - 初始化爬虫...
+2026-03-11 18:35:28,027 - main - INFO - 连接MySQL数据库...
+2026-03-11 18:35:28,027 - mysql_store - INFO - MySQL数据库连接成功
+2026-03-11 18:35:28,027 - main - INFO - 连接Neo4j数据库...
+2026-03-11 18:35:28,042 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-03-11 18:35:28,042 - main - INFO - Neo4j数据库连接成功
+2026-03-11 18:35:28,042 - main - INFO - 开始爬取即将上映的电影...
+2026-03-11 18:35:28,042 - main - INFO - 尝试豆瓣数据源...
+2026-03-11 18:35:28,042 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-03-11 18:35:28,042 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-03-11 18:35:31,472 - requester - DEBUG - 请求延迟 3.42 秒
+2026-03-11 18:35:31,472 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-11 18:35:31,472 - requester - DEBUG - 请求尝试 1/4
+2026-03-11 18:35:34,625 - requester - INFO - 响应状态码: 200, 耗时: 3.15秒
+2026-03-11 18:35:34,625 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-11 18:35:34,724 - parser - INFO - 成功解析 21 部电影
+2026-03-11 18:35:34,739 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-03-11 18:35:34,739 - douban_crawler - INFO - 成功爬取 21 部电影（仅列表页数据）
+2026-03-11 18:35:34,739 - main - INFO - 使用数据源: douban，共爬取 21 部电影
+2026-03-11 18:35:34,739 - main - INFO - 开始保存到数据库...
+2026-03-11 18:35:34,739 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 呼啸山庄
+2026-03-11 18:35:34,771 - mysql_store - INFO - 成功保存电影详情: 呼啸山庄
+2026-03-11 18:35:34,771 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 神头岭1938
+2026-03-11 18:35:34,803 - mysql_store - INFO - 成功保存电影详情: 神头岭1938
+2026-03-11 18:35:34,803 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 哀牢山
+2026-03-11 18:35:34,834 - mysql_store - INFO - 成功保存电影详情: 哀牢山
+2026-03-11 18:35:34,834 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 奇迹梦之队
+2026-03-11 18:35:34,882 - mysql_store - INFO - 成功保存电影详情: 奇迹梦之队
+2026-03-11 18:35:34,882 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 拼桌
+2026-03-11 18:35:34,914 - mysql_store - INFO - 成功保存电影详情: 拼桌
+2026-03-11 18:35:34,914 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 上学路上之山海无阻
+2026-03-11 18:35:34,914 - mysql_store - INFO - 成功保存电影详情: 上学路上之山海无阻
+2026-03-11 18:35:34,914 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 天才枪手
+2026-03-11 18:35:34,946 - mysql_store - INFO - 成功保存电影详情: 天才枪手
+2026-03-11 18:35:34,962 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 挽救计划
+2026-03-11 18:35:34,978 - mysql_store - INFO - 成功保存电影详情: 挽救计划
+2026-03-11 18:35:34,978 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 至尊马蒂
+2026-03-11 18:35:35,011 - mysql_store - INFO - 成功保存电影详情: 至尊马蒂
+2026-03-11 18:35:35,031 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 河狸变身计划
+2026-03-11 18:35:35,104 - mysql_store - INFO - 成功保存电影详情: 河狸变身计划
+2026-03-11 18:35:35,104 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 你好，爱美丽
+2026-03-11 18:35:35,120 - mysql_store - INFO - 成功保存电影详情: 你好，爱美丽
+2026-03-11 18:35:35,120 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 时间旅馆
+2026-03-11 18:35:35,153 - mysql_store - INFO - 成功保存电影详情: 时间旅馆
+2026-03-11 18:35:35,153 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 长夜将尽
+2026-03-11 18:35:35,184 - mysql_store - INFO - 成功保存电影详情: 长夜将尽
+2026-03-11 18:35:35,184 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 绿液惊魂
+2026-03-11 18:35:35,216 - mysql_store - INFO - 成功保存电影详情: 绿液惊魂
+2026-03-11 18:35:35,216 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 搜查瑠公圳
+2026-03-11 18:35:35,247 - mysql_store - INFO - 成功保存电影详情: 搜查瑠公圳
+2026-03-11 18:35:35,247 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 超级马力欧银河大电影
+2026-03-11 18:35:35,280 - mysql_store - INFO - 成功保存电影详情: 超级马力欧银河大电影
+2026-03-11 18:35:35,296 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我，许可
+2026-03-11 18:35:35,296 - mysql_store - INFO - 成功保存电影详情: 我，许可
+2026-03-11 18:35:35,296 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我的妈耶
+2026-03-11 18:35:35,328 - mysql_store - INFO - 成功保存电影详情: 我的妈耶
+2026-03-11 18:35:35,344 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 北回归线以北
+2026-03-11 18:35:35,344 - mysql_store - INFO - 成功保存电影详情: 北回归线以北
+2026-03-11 18:35:35,344 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 凌晨两点半3
+2026-03-11 18:35:35,376 - mysql_store - INFO - 成功保存电影详情: 凌晨两点半3
+2026-03-11 18:35:35,376 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 八子参军
+2026-03-11 18:35:35,408 - mysql_store - INFO - 成功保存电影详情: 八子参军
+2026-03-11 18:35:35,456 - main - INFO - 爬虫执行完成
+2026-03-11 18:35:35,456 - main - INFO - 清理资源...
+2026-03-11 18:35:35,460 - requester - INFO - HTTP会话已关闭
+2026-03-11 18:35:35,460 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-03-11 18:35:35,460 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-03-11 18:35:35,460 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-03-11 18:35:35,460 - main - INFO - 爬虫退出
+2026-03-11 18:36:20,328 - main - INFO - ============================================================
+2026-03-11 18:36:20,328 - main - INFO - 豆瓣电影爬虫启动
+2026-03-11 18:36:20,328 - main - INFO - ============================================================
+2026-03-11 18:36:20,329 - main - INFO - 初始化爬虫...
+2026-03-11 18:36:20,329 - main - INFO - 连接MySQL数据库...
+2026-03-11 18:36:20,340 - mysql_store - INFO - MySQL数据库连接成功
+2026-03-11 18:36:20,341 - main - INFO - 连接Neo4j数据库...
+2026-03-11 18:36:20,353 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-03-11 18:36:20,354 - main - INFO - Neo4j数据库连接成功
+2026-03-11 18:36:20,354 - main - INFO - 开始爬取即将上映的电影...
+2026-03-11 18:36:20,355 - main - INFO - 尝试豆瓣数据源...
+2026-03-11 18:36:20,356 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-03-11 18:36:20,356 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-03-11 18:36:22,920 - requester - DEBUG - 请求延迟 2.56 秒
+2026-03-11 18:36:22,920 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-11 18:36:22,922 - requester - DEBUG - 请求尝试 1/4
+2026-03-11 18:36:25,917 - requester - INFO - 响应状态码: 200, 耗时: 2.99秒
+2026-03-11 18:36:25,917 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-11 18:36:26,037 - parser - INFO - 成功解析 21 部电影
+2026-03-11 18:36:26,037 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-03-11 18:36:26,037 - douban_crawler - INFO - 成功爬取 21 部电影（仅列表页数据）
+2026-03-11 18:36:26,037 - main - INFO - 使用数据源: douban，共爬取 21 部电影
+2026-03-11 18:36:26,039 - main - INFO - 开始保存到数据库...
+2026-03-11 18:36:26,039 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 呼啸山庄
+2026-03-11 18:36:26,065 - mysql_store - INFO - 成功保存电影详情: 呼啸山庄
+2026-03-11 18:36:26,065 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 神头岭1938
+2026-03-11 18:36:26,113 - mysql_store - INFO - 成功保存电影详情: 神头岭1938
+2026-03-11 18:36:26,124 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 哀牢山
+2026-03-11 18:36:26,155 - mysql_store - INFO - 成功保存电影详情: 哀牢山
+2026-03-11 18:36:26,155 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 奇迹梦之队
+2026-03-11 18:36:26,176 - mysql_store - INFO - 成功保存电影详情: 奇迹梦之队
+2026-03-11 18:36:26,194 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 拼桌
+2026-03-11 18:36:26,207 - mysql_store - INFO - 成功保存电影详情: 拼桌
+2026-03-11 18:36:26,223 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 上学路上之山海无阻
+2026-03-11 18:36:26,225 - mysql_store - INFO - 成功保存电影详情: 上学路上之山海无阻
+2026-03-11 18:36:26,232 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 天才枪手
+2026-03-11 18:36:26,255 - mysql_store - INFO - 成功保存电影详情: 天才枪手
+2026-03-11 18:36:26,271 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 挽救计划
+2026-03-11 18:36:26,303 - mysql_store - INFO - 成功保存电影详情: 挽救计划
+2026-03-11 18:36:26,303 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 至尊马蒂
+2026-03-11 18:36:26,335 - mysql_store - INFO - 成功保存电影详情: 至尊马蒂
+2026-03-11 18:36:26,335 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 河狸变身计划
+2026-03-11 18:36:26,372 - mysql_store - INFO - 成功保存电影详情: 河狸变身计划
+2026-03-11 18:36:26,376 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 你好，爱美丽
+2026-03-11 18:36:26,403 - mysql_store - INFO - 成功保存电影详情: 你好，爱美丽
+2026-03-11 18:36:26,405 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 时间旅馆
+2026-03-11 18:36:26,439 - mysql_store - INFO - 成功保存电影详情: 时间旅馆
+2026-03-11 18:36:26,442 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 长夜将尽
+2026-03-11 18:36:26,479 - mysql_store - INFO - 成功保存电影详情: 长夜将尽
+2026-03-11 18:36:26,479 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 绿液惊魂
+2026-03-11 18:36:26,511 - mysql_store - INFO - 成功保存电影详情: 绿液惊魂
+2026-03-11 18:36:26,511 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 搜查瑠公圳
+2026-03-11 18:36:26,543 - mysql_store - INFO - 成功保存电影详情: 搜查瑠公圳
+2026-03-11 18:36:26,543 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 超级马力欧银河大电影
+2026-03-11 18:36:26,593 - mysql_store - INFO - 成功保存电影详情: 超级马力欧银河大电影
+2026-03-11 18:36:26,595 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我，许可
+2026-03-11 18:36:26,597 - mysql_store - INFO - 成功保存电影详情: 我，许可
+2026-03-11 18:36:26,607 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我的妈耶
+2026-03-11 18:36:26,640 - mysql_store - INFO - 成功保存电影详情: 我的妈耶
+2026-03-11 18:36:26,640 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 北回归线以北
+2026-03-11 18:36:26,654 - mysql_store - INFO - 成功保存电影详情: 北回归线以北
+2026-03-11 18:36:26,657 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 凌晨两点半3
+2026-03-11 18:36:26,670 - mysql_store - INFO - 成功保存电影详情: 凌晨两点半3
+2026-03-11 18:36:26,688 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 八子参军
+2026-03-11 18:36:26,718 - mysql_store - INFO - 成功保存电影详情: 八子参军
+2026-03-11 18:36:26,766 - main - INFO - 爬虫执行完成
+2026-03-11 18:36:26,766 - main - INFO - 清理资源...
+2026-03-11 18:36:26,771 - requester - INFO - HTTP会话已关闭
+2026-03-11 18:36:26,771 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-03-11 18:36:26,771 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-03-11 18:36:26,771 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-03-11 18:36:26,771 - main - INFO - 爬虫退出
+2026-03-11 18:36:40,831 - main - INFO - ============================================================
+2026-03-11 18:36:40,831 - main - INFO - 豆瓣电影爬虫启动
+2026-03-11 18:36:40,831 - main - INFO - ============================================================
+2026-03-11 18:36:40,833 - main - INFO - 初始化爬虫...
+2026-03-11 18:36:40,835 - main - INFO - 连接MySQL数据库...
+2026-03-11 18:36:40,842 - mysql_store - INFO - MySQL数据库连接成功
+2026-03-11 18:36:40,842 - main - INFO - 连接Neo4j数据库...
+2026-03-11 18:36:40,847 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-03-11 18:36:40,858 - main - INFO - Neo4j数据库连接成功
+2026-03-11 18:36:40,858 - main - INFO - 开始爬取即将上映的电影...
+2026-03-11 18:36:40,858 - main - INFO - 尝试豆瓣数据源...
+2026-03-11 18:36:40,858 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-03-11 18:36:40,858 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-03-11 18:36:43,881 - requester - DEBUG - 请求延迟 3.02 秒
+2026-03-11 18:36:43,881 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-11 18:36:43,881 - requester - DEBUG - 请求尝试 1/4
+2026-03-11 18:36:48,941 - requester - INFO - 响应状态码: 200, 耗时: 5.06秒
+2026-03-11 18:36:48,941 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-11 18:36:49,047 - parser - INFO - 成功解析 21 部电影
+2026-03-11 18:36:49,047 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-03-11 18:36:49,047 - douban_crawler - INFO - 成功爬取 21 部电影（仅列表页数据）
+2026-03-11 18:36:49,047 - main - INFO - 使用数据源: douban，共爬取 21 部电影
+2026-03-11 18:36:49,047 - main - INFO - 开始保存到数据库...
+2026-03-11 18:36:49,047 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 呼啸山庄
+2026-03-11 18:36:49,079 - mysql_store - INFO - 成功保存电影详情: 呼啸山庄
+2026-03-11 18:36:49,079 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 神头岭1938
+2026-03-11 18:36:49,111 - mysql_store - INFO - 成功保存电影详情: 神头岭1938
+2026-03-11 18:36:49,127 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 哀牢山
+2026-03-11 18:36:49,159 - mysql_store - INFO - 成功保存电影详情: 哀牢山
+2026-03-11 18:36:49,159 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 奇迹梦之队
+2026-03-11 18:36:49,222 - mysql_store - INFO - 成功保存电影详情: 奇迹梦之队
+2026-03-11 18:36:49,222 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 拼桌
+2026-03-11 18:36:49,257 - mysql_store - INFO - 成功保存电影详情: 拼桌
+2026-03-11 18:36:49,262 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 上学路上之山海无阻
+2026-03-11 18:36:49,268 - mysql_store - INFO - 成功保存电影详情: 上学路上之山海无阻
+2026-03-11 18:36:49,272 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 天才枪手
+2026-03-11 18:36:49,302 - mysql_store - INFO - 成功保存电影详情: 天才枪手
+2026-03-11 18:36:49,304 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 挽救计划
+2026-03-11 18:36:49,323 - mysql_store - INFO - 成功保存电影详情: 挽救计划
+2026-03-11 18:36:49,333 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 至尊马蒂
+2026-03-11 18:36:49,353 - mysql_store - INFO - 成功保存电影详情: 至尊马蒂
+2026-03-11 18:36:49,353 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 河狸变身计划
+2026-03-11 18:36:49,381 - mysql_store - INFO - 成功保存电影详情: 河狸变身计划
+2026-03-11 18:36:49,397 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 你好，爱美丽
+2026-03-11 18:36:49,413 - mysql_store - INFO - 成功保存电影详情: 你好，爱美丽
+2026-03-11 18:36:49,413 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 时间旅馆
+2026-03-11 18:36:49,445 - mysql_store - INFO - 成功保存电影详情: 时间旅馆
+2026-03-11 18:36:49,445 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 长夜将尽
+2026-03-11 18:36:49,492 - mysql_store - INFO - 成功保存电影详情: 长夜将尽
+2026-03-11 18:36:49,492 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 绿液惊魂
+2026-03-11 18:36:49,525 - mysql_store - INFO - 成功保存电影详情: 绿液惊魂
+2026-03-11 18:36:49,525 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 搜查瑠公圳
+2026-03-11 18:36:49,566 - mysql_store - INFO - 成功保存电影详情: 搜查瑠公圳
+2026-03-11 18:36:49,572 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 超级马力欧银河大电影
+2026-03-11 18:36:49,607 - mysql_store - INFO - 成功保存电影详情: 超级马力欧银河大电影
+2026-03-11 18:36:49,607 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我，许可
+2026-03-11 18:36:49,619 - mysql_store - INFO - 成功保存电影详情: 我，许可
+2026-03-11 18:36:49,619 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我的妈耶
+2026-03-11 18:36:49,651 - mysql_store - INFO - 成功保存电影详情: 我的妈耶
+2026-03-11 18:36:49,651 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 北回归线以北
+2026-03-11 18:36:49,667 - mysql_store - INFO - 成功保存电影详情: 北回归线以北
+2026-03-11 18:36:49,667 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 凌晨两点半3
+2026-03-11 18:36:49,683 - mysql_store - INFO - 成功保存电影详情: 凌晨两点半3
+2026-03-11 18:36:49,699 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 八子参军
+2026-03-11 18:36:49,730 - mysql_store - INFO - 成功保存电影详情: 八子参军
+2026-03-11 18:36:49,746 - main - INFO - 爬虫执行完成
+2026-03-11 18:36:49,762 - main - INFO - 清理资源...
+2026-03-11 18:36:49,762 - requester - INFO - HTTP会话已关闭
+2026-03-11 18:36:49,762 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-03-11 18:36:49,764 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-03-11 18:36:49,765 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-03-11 18:36:49,765 - main - INFO - 爬虫退出
+2026-03-11 18:37:54,663 - main - INFO - ============================================================
+2026-03-11 18:37:54,664 - main - INFO - 豆瓣电影爬虫启动
+2026-03-11 18:37:54,664 - main - INFO - ============================================================
+2026-03-11 18:37:54,665 - main - INFO - 初始化爬虫...
+2026-03-11 18:37:54,667 - main - INFO - 连接MySQL数据库...
+2026-03-11 18:37:54,676 - mysql_store - INFO - MySQL数据库连接成功
+2026-03-11 18:37:54,677 - main - INFO - 连接Neo4j数据库...
+2026-03-11 18:37:55,075 - neo4j_store - INFO - Neo4j数据库连接成功
+2026-03-11 18:37:55,076 - main - INFO - Neo4j数据库连接成功
+2026-03-11 18:37:55,077 - main - INFO - 开始爬取即将上映的电影...
+2026-03-11 18:37:55,078 - main - INFO - 尝试豆瓣数据源...
+2026-03-11 18:37:55,079 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-03-11 18:37:55,079 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-03-11 18:37:58,456 - requester - DEBUG - 请求延迟 3.38 秒
+2026-03-11 18:37:58,456 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-03-11 18:37:58,457 - requester - DEBUG - 请求尝试 1/4
+2026-03-11 18:38:01,206 - requester - INFO - 响应状态码: 200, 耗时: 2.75秒
+2026-03-11 18:38:01,206 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-03-11 18:38:01,316 - parser - INFO - 成功解析 21 部电影
+2026-03-11 18:38:01,317 - douban_crawler - INFO - 成功爬取 21 部即将上映的电影
+2026-03-11 18:38:01,318 - douban_crawler - INFO - 成功爬取 21 部电影（仅列表页数据）
+2026-03-11 18:38:01,318 - main - INFO - 使用数据源: douban，共爬取 21 部电影
+2026-03-11 18:38:01,318 - main - INFO - 开始保存到数据库...
+2026-03-11 18:38:01,320 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 呼啸山庄
+2026-03-11 18:38:01,340 - mysql_store - INFO - 成功保存电影详情: 呼啸山庄
+2026-03-11 18:38:01,343 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 神头岭1938
+2026-03-11 18:38:01,367 - mysql_store - INFO - 成功保存电影详情: 神头岭1938
+2026-03-11 18:38:01,369 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 哀牢山
+2026-03-11 18:38:01,395 - mysql_store - INFO - 成功保存电影详情: 哀牢山
+2026-03-11 18:38:01,397 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 奇迹梦之队
+2026-03-11 18:38:01,428 - mysql_store - INFO - 成功保存电影详情: 奇迹梦之队
+2026-03-11 18:38:01,430 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 拼桌
+2026-03-11 18:38:01,452 - mysql_store - INFO - 成功保存电影详情: 拼桌
+2026-03-11 18:38:01,454 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 上学路上之山海无阻
+2026-03-11 18:38:01,461 - mysql_store - INFO - 成功保存电影详情: 上学路上之山海无阻
+2026-03-11 18:38:01,464 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 天才枪手
+2026-03-11 18:38:01,496 - mysql_store - INFO - 成功保存电影详情: 天才枪手
+2026-03-11 18:38:01,498 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 挽救计划
+2026-03-11 18:38:01,526 - mysql_store - INFO - 成功保存电影详情: 挽救计划
+2026-03-11 18:38:01,528 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 至尊马蒂
+2026-03-11 18:38:01,549 - mysql_store - INFO - 成功保存电影详情: 至尊马蒂
+2026-03-11 18:38:01,550 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 河狸变身计划
+2026-03-11 18:38:01,575 - mysql_store - INFO - 成功保存电影详情: 河狸变身计划
+2026-03-11 18:38:01,576 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 你好，爱美丽
+2026-03-11 18:38:01,595 - mysql_store - INFO - 成功保存电影详情: 你好，爱美丽
+2026-03-11 18:38:01,596 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 时间旅馆
+2026-03-11 18:38:01,616 - mysql_store - INFO - 成功保存电影详情: 时间旅馆
+2026-03-11 18:38:01,636 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 长夜将尽
+2026-03-11 18:38:01,688 - mysql_store - INFO - 成功保存电影详情: 长夜将尽
+2026-03-11 18:38:01,690 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 绿液惊魂
+2026-03-11 18:38:01,731 - mysql_store - INFO - 成功保存电影详情: 绿液惊魂
+2026-03-11 18:38:01,733 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 搜查瑠公圳
+2026-03-11 18:38:01,778 - mysql_store - INFO - 成功保存电影详情: 搜查瑠公圳
+2026-03-11 18:38:01,780 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 超级马力欧银河大电影
+2026-03-11 18:38:01,808 - mysql_store - INFO - 成功保存电影详情: 超级马力欧银河大电影
+2026-03-11 18:38:01,810 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我，许可
+2026-03-11 18:38:01,817 - mysql_store - INFO - 成功保存电影详情: 我，许可
+2026-03-11 18:38:01,819 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 我的妈耶
+2026-03-11 18:38:01,853 - mysql_store - INFO - 成功保存电影详情: 我的妈耶
+2026-03-11 18:38:01,856 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 北回归线以北
+2026-03-11 18:38:01,865 - mysql_store - INFO - 成功保存电影详情: 北回归线以北
+2026-03-11 18:38:01,868 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 凌晨两点半3
+2026-03-11 18:38:01,892 - mysql_store - INFO - 成功保存电影详情: 凌晨两点半3
+2026-03-11 18:38:01,894 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 八子参军
+2026-03-11 18:38:01,922 - mysql_store - INFO - 成功保存电影详情: 八子参军
+2026-03-11 18:38:02,267 - main - INFO - 爬虫执行完成
+2026-03-11 18:38:02,268 - main - INFO - 清理资源...
+2026-03-11 18:38:02,270 - requester - INFO - HTTP会话已关闭
+2026-03-11 18:38:02,270 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-03-11 18:38:02,271 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-03-11 18:38:02,271 - neo4j_store - INFO - Neo4j数据库连接已关闭
+2026-03-11 18:38:02,272 - main - INFO - 爬虫退出

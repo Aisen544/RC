@@ -2,7 +2,7 @@
   <el-card class="movie-card" :body-style="{ padding: '0' }" @click="goToDetail">
     <div class="poster-wrapper">
       <el-image
-        :src="movie.posterUrl || '/default-poster.png'"
+        :src="movie.posterUrl || '/default-poster.svg'"
         fit="cover"
         class="poster"
         lazy

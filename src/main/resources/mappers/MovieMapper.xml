@@ -212,4 +212,20 @@
         WHERE id = #{id}
     </update>
 
+    <!-- 查询没有海报的电影 -->
+    <select id="findMoviesWithoutPoster" resultMap="MovieResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `movie`
+        WHERE (poster_url IS NULL OR poster_url = '')
+    </select>
+
+    <!-- 更新电影海报地址 -->
+    <update id="updatePosterUrl">
+        UPDATE `movie`
+        SET poster_url = #{posterUrl},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
 </mapper>
