@@ -11,6 +11,7 @@ import com.lv.rc.mapper.MovieMapper;
 import com.lv.rc.service.MovieService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -75,6 +76,7 @@ public class MovieServiceImpl implements MovieService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "similarityMatrix", cacheManager = "similarityMatrixCacheManager", allEntries = true)
     public Movie create(Movie movie) {
         movieMapper.insert(movie);
         return movie;
@@ -89,6 +91,7 @@ public class MovieServiceImpl implements MovieService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "similarityMatrix", cacheManager = "similarityMatrixCacheManager", allEntries = true)
     public boolean deleteById(Integer id) {
         return movieMapper.deleteById(id) > 0;
     }
@@ -158,6 +161,21 @@ public class MovieServiceImpl implements MovieService {
     @Override
     public int count() {
         return movieMapper.count();
+    }
+
+    @Override
+    public int countMoviesWithDirectors() {
+        return movieMapper.countMoviesWithDirectors();
+    }
+
+    @Override
+    public int countMoviesWithActors() {
+        return movieMapper.countMoviesWithActors();
+    }
+
+    @Override
+    public int countMoviesWithGenres() {
+        return movieMapper.countMoviesWithGenres();
     }
 
     @Override

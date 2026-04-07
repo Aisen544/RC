@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 知识图谱推荐控制器
@@ -39,19 +40,8 @@ public class GraphController {
         log.info("为用户 {} 进行知识图谱推荐，数量: {}", userId, topN);
 
         try {
-            // 获取推荐的电影ID列表
             List<Map.Entry<Integer, Double>> recommendations = knowledgeGraphRecommendation.recommend(userId, topN);
-
-            // 转换为电影对象
-            List<Movie> movies = new ArrayList<>();
-            for (Map.Entry<Integer, Double> entry : recommendations) {
-                Movie movie = movieService.findById(entry.getKey());
-                if (movie != null) {
-                    movie.setPriority(entry.getValue());
-                    movies.add(movie);
-                }
-            }
-
+            List<Movie> movies = moviesWithPriorityFromEntries(recommendations);
             return Result.success(movies, "知识图谱推荐成功");
         } catch (Exception e) {
             log.error("知识图谱推荐失败", e);
@@ -70,24 +60,33 @@ public class GraphController {
         log.info("获取与电影 {} 相关的电影，数量: {}", movieId, topN);
 
         try {
-            // 获取相关的电影ID列表
             List<Map.Entry<Integer, Double>> relatedMovies = knowledgeGraphRecommendation.getRelatedMovies(movieId, topN);
-
-            // 转换为电影对象
-            List<Movie> movies = new ArrayList<>();
-            for (Map.Entry<Integer, Double> entry : relatedMovies) {
-                Movie movie = movieService.findById(entry.getKey());
-                if (movie != null) {
-                    movie.setPriority(entry.getValue());
-                    movies.add(movie);
-                }
-            }
-
+            List<Movie> movies = moviesWithPriorityFromEntries(relatedMovies);
             return Result.success(movies, "获取相关电影成功");
         } catch (Exception e) {
             log.error("获取相关电影失败", e);
             return Result.error("获取失败: " + e.getMessage());
         }
+    }
+
+    private List<Movie> moviesWithPriorityFromEntries(List<Map.Entry<Integer, Double>> entries) {
+        if (entries.isEmpty()) {
+            return new ArrayList<>();
+        }
+        List<Integer> ids = entries.stream().map(Map.Entry::getKey).collect(Collectors.toList());
+        Map<Integer, Double> scoreById = entries.stream()
+            .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, Double::sum));
+        List<Movie> movies = movieService.findByIds(ids);
+        Map<Integer, Movie> byId = movies.stream().collect(Collectors.toMap(Movie::getId, m -> m, (a, b) -> a));
+        List<Movie> ordered = new ArrayList<>();
+        for (Integer id : ids) {
+            Movie m = byId.get(id);
+            if (m != null) {
+                m.setPriority(scoreById.getOrDefault(id, 0.0));
+                ordered.add(m);
+            }
+        }
+        return ordered;
     }
 
     /**
@@ -100,28 +99,10 @@ public class GraphController {
 
         try {
             Map<String, Object> stats = new HashMap<>();
-
-            // 电影统计
-            List<Movie> allMovies = movieService.findAll();
-            stats.put("totalMovies", allMovies.size());
-
-            // 导演统计（模拟）
-            long directorCount = allMovies.stream()
-                .filter(m -> m.getDirectors() != null && !m.getDirectors().isEmpty())
-                .count();
-            stats.put("moviesWithDirectors", directorCount);
-
-            // 演员统计（模拟）
-            long actorCount = allMovies.stream()
-                .filter(m -> m.getActors() != null && !m.getActors().isEmpty())
-                .count();
-            stats.put("moviesWithActors", actorCount);
-
-            // 类型统计（模拟）
-            long genreCount = allMovies.stream()
-                .filter(m -> m.getGenres() != null && !m.getGenres().isEmpty())
-                .count();
-            stats.put("moviesWithGenres", genreCount);
+            stats.put("totalMovies", movieService.count());
+            stats.put("moviesWithDirectors", movieService.countMoviesWithDirectors());
+            stats.put("moviesWithActors", movieService.countMoviesWithActors());
+            stats.put("moviesWithGenres", movieService.countMoviesWithGenres());
 
             return Result.success(stats, "获取统计信息成功");
         } catch (Exception e) {

@@ -208,7 +208,7 @@
 | MySQL | 8.0 | 关系数据库 |
 | Neo4j | 4.4/5.2 | 图数据库 |
 | MyBatis | 2.2.2 | ORM 框架 |
-| Apache Mahout | 0.13.0 | 推荐算法库 |
+| Apache Mahout | 0.13.0 | 依赖保留；ItemCF 主路径为自研 `ItemSimilarityMatrixService` |
 | Redis | 6.x | 缓存数据库 |
 
 ### 前端技术

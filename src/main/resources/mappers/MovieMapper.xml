@@ -228,4 +228,16 @@
         WHERE id = #{id}
     </update>
 
+    <select id="countMoviesWithDirectors" resultType="int">
+        SELECT COUNT(DISTINCT movie_id) FROM `movie_director`
+    </select>
+
+    <select id="countMoviesWithActors" resultType="int">
+        SELECT COUNT(DISTINCT movie_id) FROM `movie_actor`
+    </select>
+
+    <select id="countMoviesWithGenres" resultType="int">
+        SELECT COUNT(DISTINCT movie_id) FROM `movie_genre`
+    </select>
+
 </mapper>

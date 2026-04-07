@@ -29,11 +29,11 @@ spring:
       idle-timeout: 600000
       max-lifetime: 1800000
 
-  # JPA 配置
+  # JPA 配置（详细 SQL 日志请使用 spring.profiles.active=dev）
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQL8Dialect
@@ -62,7 +62,7 @@ spring:
         max-idle: 8
         min-idle: 0
 
-# MyBatis 配置
+# MyBatis 配置（将每条 SQL 打到控制台请使用 spring.profiles.active=dev）
 mybatis:
   mapper-locations: classpath:mappers/*.xml
   type-aliases-package: com.lv.rc.mybatis.entity
@@ -70,15 +70,14 @@ mybatis:
     map-underscore-to-camel-case: true
     cache-enabled: true
     lazy-loading-enabled: true
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 
 # 日志配置
 logging:
   level:
     root: INFO
-    com.lv.rc: DEBUG
-    org.springframework.data.neo4j: DEBUG
-    org.springframework.data.redis: DEBUG
+    com.lv.rc: INFO
+    org.springframework.data.neo4j: INFO
+    org.springframework.data.redis: INFO
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
     file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

@@ -6,10 +6,10 @@
 
 ## 核心特性
 
-- **协同过滤推荐**：基于UserCF和ItemCF的传统推荐算法
-- **知识图谱增强**：利用Neo4j构建电影-导演-演员-类型关系网络
-- **实时新片推荐**：爬取豆瓣最新上映电影，基于用户历史偏好推荐新片
-- **混合推荐策略**：融合多种推荐算法，提升推荐质量
+- **协同过滤推荐**：实现 **Item-based CF**（物品相似度矩阵 + 余弦相似度）；**User-based CF** 保留独立接口，混合推荐中未参与融合
+- **知识图谱增强**：在 MySQL 中维护导演/演员/类型关联，在线推荐按关系加权扩展候选；Neo4j 用于图数据导入与统计，与关系库双存储
+- **实时新片推荐**：爬取豆瓣等新片入库，按近时间窗口与用户偏好匹配
+- **混合推荐策略**：**ItemCF + 知识图谱式推荐 + 新片推荐** 三路融合（默认权重见 `application.yml` 中 `rc.recommendation.*.weight`）
 
 ## 技术栈
 
@@ -18,7 +18,7 @@
 - **语言**：Java 17
 - **数据库**：MySQL 8.0, Neo4j 4.4, Redis 6.x
 - **ORM**：MyBatis, Spring Data Neo4j
-- **推荐算法**：Apache Mahout, 自定义算法
+- **推荐算法**：自研 **ItemSimilarityMatrixService**（全量评分构建物品相似度，Caffeine 缓存）；`pom.xml` 中保留 Apache Mahout 等依赖，主路径未调用 Mahout API
 
 ### 前端
 - **框架**：Vue 3
@@ -28,7 +28,7 @@
 ### 爬虫
 - **语言**：Python 3.8+
 - **工具**：Selenium, BeautifulSoup, Requests
-- **调度**：APScheduler
+- **调度**：Python 侧可用 APScheduler；新片同步亦可由后端 **Spring `@Scheduled`** 触发（见 `rc.recommendation.new-movie.cron`）
 
 ## 项目结构
 
@@ -178,9 +178,9 @@ mysql -u root -p123456 rc_movie < src/main/resources/db/add_directors_actors.sql
 
 ### 推荐相关
 
-- `GET /api/recommendations/user/{userId}?topN=10` - 混合推荐（ItemCF + UserCF）
-- `GET /api/recommendations/item-cf/{userId}?topN=10` - 基于物品的协同过滤
-- `GET /api/recommendations/user-cf/{userId}?topN=10&k=10` - 基于用户的协同过滤
+- `GET /api/recommendations/user/{userId}?topN=10` - **混合推荐**（ItemCF + 知识图谱式推荐 + 新片；权重默认 **0.35 / 0.35 / 0.3**，可配置）
+- `GET /api/recommendations/item-cf/{userId}?topN=10` - 基于物品的协同过滤（单路）
+- `GET /api/recommendations/user-cf/{userId}?topN=10&k=10` - 接口保留；当前实现中与 **ItemCF 同路径**（混合推荐未使用 UserCF）
 - `GET /api/recommendations/similar/{movieId}?topN=10` - 获取相似电影
 
 ### 知识图谱相关
@@ -247,7 +247,7 @@ mysql -u root -p123456 rc_movie < src/main/resources/db/add_directors_actors.sql
 - [x] Spring Security 配置（允许所有请求）
 - [x] 测试数据导入（20用户/20电影/225评分）
 - [x] 导演、演员和关联数据导入（20导演/40演员）
-- [x] 协同过滤算法实现（ItemCF + UserCF）
+- [x] 协同过滤算法实现（ItemCF；UserCF 类存在，混合推荐以 ItemCF+KG+新片 为准）
 - [x] 知识图谱推荐算法实现
 - [x] 混合推荐策略实现
 - [x] 推荐算法测试通过
@@ -255,11 +255,8 @@ mysql -u root -p123456 rc_movie < src/main/resources/db/add_directors_actors.sql
 - [x] Neo4j 知识图谱数据导入
 - [x] 知识图谱测试通过
 
-待办任务：
-- [ ] 新片爬虫开发
-- [ ] 新片推荐算法
-- [ ] 前端界面开发
-- [ ] 系统测试与优化
+待办任务（随迭代更新，详见 [PROJECT_TODO.md](PROJECT_TODO.md)）：
+- [ ] 收藏/评论等扩展功能与系统测试深化
 
 详细开发日志请参考：[PROJECT_TODO.md](PROJECT_TODO.md)
 
@@ -267,8 +264,8 @@ mysql -u root -p123456 rc_movie < src/main/resources/db/add_directors_actors.sql
 
 ### 1. 协同过滤（Collaborative Filtering）
 
-- **User-based CF**：基于用户的协同过滤
-- **Item-based CF**：基于物品的协同过滤
+- **Item-based CF**：基于物品相似度矩阵（主路径）
+- **User-based CF**：实现保留；**混合推荐未融合**；`/api/recommendations/user-cf` 当前与 ItemCF 一致
 
 ### 2. 知识图谱推荐（Knowledge Graph）
 
@@ -276,11 +273,13 @@ mysql -u root -p123456 rc_movie < src/main/resources/db/add_directors_actors.sql
 - 基于演员关系推荐（权重 0.3）
 - 基于类型关系推荐（权重 0.3）
 
-### 3. 混合推荐策略
+### 3. 混合推荐策略（与 `RecommendationServiceImpl` 一致）
 
-- Item-based CF（权重 0.6）
-- User-based CF（权重 0.4）
-- 知识图谱推荐（可融合）
+- Item-based CF（默认权重 **0.35**，`rc.recommendation.item-cf.weight`）
+- 知识图谱式推荐（导演/演员/类型，默认 **0.35**，`rc.recommendation.knowledge-graph.weight`）
+- 新片推荐（默认 **0.3**，`rc.recommendation.new-movie.weight`）
+
+融合时对各路结果用「条目分数 + 排名 × 路权重」累加后排序取 TopN。
 
 ### 4. 新片推荐（New Movie Recommendation）
 
@@ -288,12 +287,13 @@ mysql -u root -p123456 rc_movie < src/main/resources/db/add_directors_actors.sql
 - 基于用户历史偏好匹配
 - 知识图谱关系推荐
 
-## 性能指标
+## 性能指标（目标/经验值，正式指标需离线或在线实验测定）
 
-- 推荐响应时间：< 1秒
-- 支持用户数：1000+
-- 推荐准确率：> 80%
-- 新片更新频率：每日
+- 推荐响应时间：目标 &lt; 1s（视缓存与数据规模）
+- 支持用户数：设计目标 1000+（未压测则以实际环境为准）
+- 新片更新频率：由爬虫/定时任务配置（如 `rc.recommendation.new-movie.cron`）
+
+缓存与接口优化（Redis、ItemCF 矩阵 Caffeine、知识图谱单次全表、Graph 批量查片、开发 Profile 等）详见仓库内 [`PERFORMANCE_OPTIMIZATION.md`](PERFORMANCE_OPTIMIZATION.md)。
 
 ## 贡献指南
 
@@ -310,6 +310,13 @@ MIT License
 
 ---
 
-**最后更新时间**：2026-01-18
+**最后更新时间**：2026-04-06
 **项目版本**：v3.0
-**项目状态**：知识图谱集成完成
+**项目状态**：混合推荐（ItemCF + 知识图谱 + 新片）与文档已与源码对齐
+
+## 答辩演示建议路径
+
+1. **注册/登录** → 前端登录页或 `POST /api/users/register`、`POST /api/users/login`
+2. **产生行为数据** → 电影详情页 **提交评分**（`POST /api/ratings`）
+3. **查看混合推荐** → 首页登录后 **「为你推荐」**（`GET /api/recommendations/user/{userId}`，见 `rc-frontend/src/views/Home.vue`）
+4. **单路对比（可选）** → `GET /api/recommendations/item-cf/{userId}`（纯 ItemCF）、`GET /api/graph/recommend/{userId}`（图谱式推荐）；新片成分已并入混合推荐，也可对照「最新上映」列表与爬虫数据

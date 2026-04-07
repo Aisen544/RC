@@ -25,7 +25,7 @@ export const recommendationApi = {
       params: { topN }
     })
   },
-  // User-based CF推荐
+  // User-based CF（后端当前与 ItemCF 同实现；混合推荐未使用 UserCF）
   getUserCFRecommendations(userId, topN = 10, k = 10) {
     return request({
       url: `/api/recommendations/user-cf/${userId}`,

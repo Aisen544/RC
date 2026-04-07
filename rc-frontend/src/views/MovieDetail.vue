@@ -321,7 +321,7 @@ const loadMovieDetail = async () => {
     const data = await movieApi.getMovieDetail(movieId)
     movie.value = data.movie
     genres.value = data.genres || []
-    if (movie.value) addRecentMovie(movie.value)
+    if (movie.value) addRecentMovie(movie.value, userStore.userId)
     if (userStore.isLoggedIn) checkFavoriteStatus()
     loadComments()
   } catch (error) {

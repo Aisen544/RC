@@ -10,7 +10,7 @@
   <rect x="40" y="80" width="320" height="440" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="8 8" rx="16"/>
   <circle cx="200" cy="260" r="60" fill="none" stroke="#ffffff" stroke-width="4"/>
   <path d="M170 280 L190 250 L215 275 L230 260 L245 285" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="200" y="360" text-anchor="middle" fill="#ffffff" font-size="22" font-family="sans-serif">‚àw¥</text>
+  <text x="200" y="360" text-anchor="middle" fill="#ffffff" font-size="22" font-family="sans-serif">ï¿½ï¿½wï¿½</text>
   <text x="200" y="395" text-anchor="middle" fill="#ecf0f1" font-size="14" font-family="sans-serif">Movie Poster Placeholder</text>
 </svg>
 

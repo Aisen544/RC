@@ -42,6 +42,12 @@ src/
 └── main.js        # 入口文件
 ```
 
+## 答辩演示建议路径
+1. `npm run dev` → 打开首页  
+2. 注册/登录 → 在多部影片详情页 **评分**  
+3. 返回首页查看 **「为你推荐」**（调用 `GET /api/recommendations/user/{userId}`，见 `src/views/Home.vue`）  
+4. 可选：用 Swagger/浏览器分别请求 ItemCF、图谱单路接口与混合结果对比  
+
 ## 功能特性
 - 首页推荐展示（热门、新片、个性化）
 - 电影详情页

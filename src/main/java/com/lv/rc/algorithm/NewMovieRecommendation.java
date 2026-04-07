@@ -59,7 +59,6 @@ public class NewMovieRecommendation {
 
     /**
      * 为用户推荐新片
-     *
      * @param userId 用户ID
      * @param topN   推荐数量
      * @return 推荐电影列表
@@ -254,7 +253,6 @@ public class NewMovieRecommendation {
 
     /**
      * 返回热门新片（冷启动策略）
-     *
      * @param topN 推荐数量
      * @return 推荐电影列表
      */

@@ -62,6 +62,21 @@ public interface MovieService {
     int count();
 
     /**
+     * 至少有一条导演关联的电影数量
+     */
+    int countMoviesWithDirectors();
+
+    /**
+     * 至少有一条演员关联的电影数量
+     */
+    int countMoviesWithActors();
+
+    /**
+     * 至少有一条类型关联的电影数量
+     */
+    int countMoviesWithGenres();
+
+    /**
      * 根据数据来源查询电影
      */
     List<Movie> findBySource(String source);

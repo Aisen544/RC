@@ -57,20 +57,6 @@
 
     <!-- 推荐区域 -->
     <div class="content">
-      <!-- 最近浏览 -->
-      <section v-if="recentMovies.length > 0" class="section">
-        <div class="section-header">
-          <h2>最近浏览</h2>
-        </div>
-        <div class="movie-grid">
-          <MovieCard
-            v-for="movie in recentMovies"
-            :key="movie.id"
-            :movie="movie"
-          />
-        </div>
-      </section>
-
       <!-- 新片推荐区 -->
       <section class="section">
         <div class="section-header">
@@ -142,12 +128,26 @@
           />
         </div>
       </section>
+
+      <!-- 最近浏览 -->
+      <section v-if="recentMovies.length > 0" class="section">
+        <div class="section-header">
+          <h2>最近浏览</h2>
+        </div>
+        <div class="movie-grid">
+          <MovieCard
+            v-for="movie in recentMovies"
+            :key="movie.id"
+            :movie="movie"
+          />
+        </div>
+      </section>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { VideoCamera, Search } from '@element-plus/icons-vue'
 import { useUserStore } from '@/stores/user'
@@ -166,6 +166,10 @@ const newMovies = ref([])
 const popularMovies = ref([])
 const recommendations = ref([])
 const recentMovies = ref([])
+
+const refreshRecentMovies = () => {
+  recentMovies.value = getRecentMovies(userStore.userId)
+}
 
 // 加载首页数据
 const loadHomeData = async () => {
@@ -233,8 +237,12 @@ const handleLogout = () => {
 
 onMounted(() => {
   userStore.restoreUser()
-  recentMovies.value = getRecentMovies()
+  refreshRecentMovies()
   loadHomeData()
+})
+
+watch(() => userStore.userId, () => {
+  refreshRecentMovies()
 })
 </script>
 

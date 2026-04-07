@@ -62,8 +62,8 @@ USER_AGENTS = [
 
 # 调度配置
 SCHEDULE_CONFIG = {
-    "daily_time": "22:00",  # 每天晚上10点爬取
-    "interval_hours": 12    # 或每12小时爬取一次
+    "daily_time": "4:00",  # 每天晚上4点爬取
+    "interval_hours": 2    # 或每2小时爬取一次
 }
 
 # 日志配置

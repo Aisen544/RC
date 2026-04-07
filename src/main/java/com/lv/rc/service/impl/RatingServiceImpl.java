@@ -7,6 +7,7 @@ import com.lv.rc.service.MovieService;
 import com.lv.rc.service.RatingService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,6 +43,7 @@ public class RatingServiceImpl implements RatingService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "similarityMatrix", cacheManager = "similarityMatrixCacheManager", allEntries = true)
     public Rating create(Rating rating) {
         ratingMapper.insert(rating);
 
@@ -53,6 +55,7 @@ public class RatingServiceImpl implements RatingService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "similarityMatrix", cacheManager = "similarityMatrixCacheManager", allEntries = true)
     public Rating update(Rating rating) {
         ratingMapper.update(rating);
 
@@ -64,6 +67,7 @@ public class RatingServiceImpl implements RatingService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "similarityMatrix", cacheManager = "similarityMatrixCacheManager", allEntries = true)
     public boolean deleteById(Long id) {
         Rating rating = findById(id);
         if (rating != null) {

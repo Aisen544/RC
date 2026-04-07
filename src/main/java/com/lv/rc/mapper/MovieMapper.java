@@ -122,4 +122,19 @@ public interface MovieMapper {
      * 更新电影海报地址
      */
     int updatePosterUrl(@Param("id") Integer id, @Param("posterUrl") String posterUrl);
+
+    /**
+     * 至少有一条导演关联的电影数量
+     */
+    int countMoviesWithDirectors();
+
+    /**
+     * 至少有一条演员关联的电影数量
+     */
+    int countMoviesWithActors();
+
+    /**
+     * 至少有一条类型关联的电影数量
+     */
+    int countMoviesWithGenres();
 }

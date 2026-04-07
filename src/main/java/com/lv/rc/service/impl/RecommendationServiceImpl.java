@@ -35,6 +35,7 @@ public class RecommendationServiceImpl implements RecommendationService {
     @Autowired
     private MovieService movieService;
 
+    //权重配置
     @Value("${rc.recommendation.item-cf.weight:0.35}")
     private double itemCFWeight;
 
@@ -68,6 +69,7 @@ public class RecommendationServiceImpl implements RecommendationService {
             Double enhancedWeight = weight + (kgRecommendations.size() - i) * kgWeight;
             movieWeightMap.merge(kgRecommendations.get(i).getKey(), enhancedWeight, Double::sum);
         }
+        //enhancedWeight = 原始预测评分 + (排名位置倒数) × 算法权重  ——排名奖励
 
         // 获取新片推荐的电影ID列表
         List<Map.Entry<Integer, Double>> newMovieRecommendations = newMovieRecommendation.recommend(userId, topN);
@@ -85,7 +87,7 @@ public class RecommendationServiceImpl implements RecommendationService {
         List<Integer> movieIds = new ArrayList<>(movieWeightMap.keySet());
         List<Movie> movies = movieService.findByIds(movieIds);
 
-        // 设置权重并排序
+        // 临时存储权重用于排序
         for (Movie movie : movies) {
             movie.setPriority(movieWeightMap.getOrDefault(movie.getId(), 0.0));
         }
