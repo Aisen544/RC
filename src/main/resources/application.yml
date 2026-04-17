@@ -113,6 +113,13 @@ rc:
       timeout: 300  # 爬虫执行超时时间（秒）
       weight: 0.3  # 新片推荐权重 30%
 
+  # 安全/鉴权配置
+  security:
+    jwt:
+      # 注意：生产环境请替换为足够长且保密的密钥
+      secret: "dev-please-change-me"
+      expiration-ms: 86400000 # 24小时
+
   # 爬虫配置
   crawler:
     douban:

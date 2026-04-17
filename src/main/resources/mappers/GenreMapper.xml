@@ -9,12 +9,14 @@
         <id property="id" column="id"/>
         <result property="name" column="name"/>
         <result property="description" column="description"/>
+        <result property="deletedAt" column="deleted_at"/>
+        <result property="deletedBy" column="deleted_by"/>
         <result property="movieId" column="movie_id"/>
     </resultMap>
 
     <!-- 基础列 -->
     <sql id="Base_Column_List">
-        id, name, description
+        id, name, description, deleted_at, deleted_by
     </sql>
 
     <!-- 根据ID查询类型 -->
@@ -23,6 +25,7 @@
         <include refid="Base_Column_List"/>
         FROM `genre`
         WHERE id = #{id}
+          AND deleted_at IS NULL
     </select>
 
     <!-- 根据名称查询类型 -->
@@ -31,6 +34,7 @@
         <include refid="Base_Column_List"/>
         FROM `genre`
         WHERE name = #{name}
+          AND deleted_at IS NULL
     </select>
 
     <!-- 插入类型 -->
@@ -52,16 +56,20 @@
     </update>
 
     <!-- 删除类型 -->
-    <delete id="deleteById">
-        DELETE FROM `genre`
+    <update id="deleteById">
+        UPDATE `genre`
+        SET deleted_at = NOW(),
+            deleted_by = NULL
         WHERE id = #{id}
-    </delete>
+          AND deleted_at IS NULL
+    </update>
 
     <!-- 查询所有类型 -->
     <select id="findAll" resultMap="GenreResultMap">
         SELECT
         <include refid="Base_Column_List"/>
         FROM `genre`
+        WHERE deleted_at IS NULL
         ORDER BY name
     </select>
 
@@ -72,6 +80,7 @@
         FROM `genre` g
         INNER JOIN `movie_genre` mg ON g.id = mg.genre_id
         WHERE mg.movie_id = #{movieId}
+          AND g.deleted_at IS NULL
         ORDER BY g.name
     </select>
 
@@ -85,6 +94,7 @@
         <foreach collection="movieIds" item="movieId" open="(" separator="," close=")">
             #{movieId}
         </foreach>
+          AND g.deleted_at IS NULL
         ORDER BY mg.movie_id, g.name
     </select>
 
@@ -97,5 +107,48 @@
             (#{movieId}, #{genreId})
         </foreach>
     </insert>
+
+    <select id="findAdminPage" resultMap="GenreResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `genre`
+        <where>
+            <if test="includeDeleted == null or includeDeleted == false">
+                deleted_at IS NULL
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    name LIKE CONCAT('%', #{keyword}, '%')
+                    OR description LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'id'">id</when>
+            <otherwise>name</otherwise>
+        </choose>
+        <choose>
+            <when test="sortOrder == 'desc' or sortOrder == 'DESC'">DESC</when>
+            <otherwise>ASC</otherwise>
+        </choose>
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countAdminPage" resultType="int">
+        SELECT COUNT(*)
+        FROM `genre`
+        <where>
+            <if test="includeDeleted == null or includeDeleted == false">
+                deleted_at IS NULL
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    name LIKE CONCAT('%', #{keyword}, '%')
+                    OR description LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+    </select>
 
 </mapper>

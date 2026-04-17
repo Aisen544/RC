@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 /**
  * 导演实体类
@@ -38,6 +39,12 @@ public class Director {
      * 简介
      */
     private String bio;
+
+    /**
+     * 软删字段
+     */
+    private LocalDateTime deletedAt;
+    private Integer deletedBy;
 
     /**
      * 电影ID（用于批量查询时的关联）

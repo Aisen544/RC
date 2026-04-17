@@ -2,6 +2,7 @@ package com.lv.rc.controller;
 
 import com.lv.rc.dto.Result;
 import com.lv.rc.entity.User;
+import com.lv.rc.security.jwt.JwtService;
 import com.lv.rc.service.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +22,9 @@ public class UserController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private JwtService jwtService;
 
     /**
      * 用户注册
@@ -83,6 +87,10 @@ public class UserController {
             data.put("email", user.getEmail());
             data.put("nickname", user.getNickname());
             data.put("avatar", user.getAvatar());
+
+            String role = (user.getRole() == null || user.getRole().isBlank()) ? "USER" : user.getRole().trim().toUpperCase();
+            data.put("role", role);
+            data.put("token", jwtService.generateToken(user.getId(), role));
 
             return Result.success(data, "登录成功");
         } catch (IllegalArgumentException e) {

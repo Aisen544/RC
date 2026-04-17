@@ -48,6 +48,31 @@ public interface UserMapper {
     List<User> findAll();
 
     /**
+     * 分页查询用户（按创建时间倒序）
+     */
+    List<User> findPage(@Param("offset") Integer offset, @Param("size") Integer size);
+
+    /**
+     * 管理后台分页查询
+     */
+    List<User> findAdminPage(
+            @Param("offset") Integer offset,
+            @Param("size") Integer size,
+            @Param("keyword") String keyword,
+            @Param("sortBy") String sortBy,
+            @Param("sortOrder") String sortOrder,
+            @Param("includeDeleted") Boolean includeDeleted
+    );
+
+    /**
+     * 管理后台分页总数
+     */
+    int countAdminPage(
+            @Param("keyword") String keyword,
+            @Param("includeDeleted") Boolean includeDeleted
+    );
+
+    /**
      * 统计用户总数
      */
     int count();

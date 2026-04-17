@@ -36,6 +36,17 @@ public class CommentServiceImpl implements CommentService {
     }
 
     @Override
+    public Comment findById(Long commentId) {
+        return commentMapper.findById(commentId);
+    }
+
+    @Override
+    @Transactional
+    public boolean adminDelete(Long commentId, Integer adminUserId) {
+        return commentMapper.softDeleteByIdForAdmin(commentId, adminUserId) > 0;
+    }
+
+    @Override
     public List<Comment> findByMovieId(Integer movieId) {
         List<Comment> list = commentMapper.findByMovieId(movieId);
         return list != null ? list : List.of();

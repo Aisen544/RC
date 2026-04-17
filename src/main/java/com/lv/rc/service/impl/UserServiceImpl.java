@@ -68,6 +68,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public List<User> findPage(Integer offset, Integer size) {
+        return userMapper.findPage(offset, size);
+    }
+
+    @Override
     public int count() {
         return userMapper.count();
     }
@@ -99,6 +104,8 @@ public class UserServiceImpl implements UserService {
         user.setPassword(password);
         user.setEmail(email);
         user.setNickname(nickname != null ? nickname : username);
+        user.setRole("USER");
+        user.setIsDisabled(false);
 
         return create(user);
     }
@@ -108,6 +115,10 @@ public class UserServiceImpl implements UserService {
         User user = findByUsername(username);
         if (user == null) {
             throw new IllegalArgumentException("用户不存在");
+        }
+
+        if (user.getIsDisabled() != null && user.getIsDisabled()) {
+            throw new IllegalArgumentException("用户已被禁用");
         }
 
         if (!passwordEncoder.matches(password, user.getPassword())) {

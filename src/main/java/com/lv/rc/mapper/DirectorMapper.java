@@ -56,4 +56,18 @@ public interface DirectorMapper {
      * 批量插入电影导演关联
      */
     int batchInsertMovieDirector(@Param("movieId") Integer movieId, @Param("directorIds") List<Integer> directorIds);
+
+    List<Director> findAdminPage(
+            @Param("offset") Integer offset,
+            @Param("size") Integer size,
+            @Param("keyword") String keyword,
+            @Param("sortBy") String sortBy,
+            @Param("sortOrder") String sortOrder,
+            @Param("includeDeleted") Boolean includeDeleted
+    );
+
+    int countAdminPage(
+            @Param("keyword") String keyword,
+            @Param("includeDeleted") Boolean includeDeleted
+    );
 }

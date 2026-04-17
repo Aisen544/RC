@@ -45,6 +45,11 @@ public interface UserService {
     List<User> findAll();
 
     /**
+     * 分页查询
+     */
+    List<User> findPage(Integer offset, Integer size);
+
+    /**
      * 统计用户总数
      */
     int count();

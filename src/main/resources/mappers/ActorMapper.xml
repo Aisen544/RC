@@ -12,12 +12,14 @@
         <result property="nationality" column="nationality"/>
         <result property="gender" column="gender"/>
         <result property="bio" column="bio"/>
+        <result property="deletedAt" column="deleted_at"/>
+        <result property="deletedBy" column="deleted_by"/>
         <result property="movieId" column="movie_id"/>
     </resultMap>
 
     <!-- 基础列 -->
     <sql id="Base_Column_List">
-        id, name, birth_date, nationality, gender, bio
+        id, name, birth_date, nationality, gender, bio, deleted_at, deleted_by
     </sql>
 
     <!-- 根据ID查询演员 -->
@@ -26,6 +28,7 @@
         <include refid="Base_Column_List"/>
         FROM `actor`
         WHERE id = #{id}
+          AND deleted_at IS NULL
     </select>
 
     <!-- 根据姓名查询演员 -->
@@ -34,6 +37,7 @@
         <include refid="Base_Column_List"/>
         FROM `actor`
         WHERE name = #{name}
+          AND deleted_at IS NULL
         LIMIT 1
     </select>
 
@@ -59,40 +63,46 @@
     </update>
 
     <!-- 删除演员 -->
-    <delete id="deleteById">
-        DELETE FROM `actor`
+    <update id="deleteById">
+        UPDATE `actor`
+        SET deleted_at = NOW(),
+            deleted_by = NULL
         WHERE id = #{id}
-    </delete>
+          AND deleted_at IS NULL
+    </update>
 
     <!-- 查询所有演员 -->
     <select id="findAll" resultMap="ActorResultMap">
         SELECT
         <include refid="Base_Column_List"/>
         FROM `actor`
+        WHERE deleted_at IS NULL
         ORDER BY name
     </select>
 
     <!-- 查询电影的演员 -->
     <select id="findByMovieId" resultMap="ActorResultMap">
         SELECT
-        a.id, a.name, a.birth_date, a.nationality, a.gender, a.bio,
+        a.id, a.name, a.birth_date, a.nationality, a.gender, a.bio, a.deleted_at, a.deleted_by,
         ma.character_name, ma.`order`
         FROM `actor` a
         INNER JOIN `movie_actor` ma ON a.id = ma.actor_id
         WHERE ma.movie_id = #{movieId}
+          AND a.deleted_at IS NULL
         ORDER BY ma.`order`
     </select>
 
     <!-- 批量查询多部电影的演员 -->
     <select id="findByMovieIds" resultMap="ActorResultMap">
         SELECT
-        a.id, a.name, a.birth_date, a.nationality, a.gender, a.bio, ma.movie_id
+        a.id, a.name, a.birth_date, a.nationality, a.gender, a.bio, a.deleted_at, a.deleted_by, ma.movie_id
         FROM `actor` a
         INNER JOIN `movie_actor` ma ON a.id = ma.actor_id
         WHERE ma.movie_id IN
         <foreach collection="movieIds" item="movieId" open="(" separator="," close=")">
             #{movieId}
         </foreach>
+          AND a.deleted_at IS NULL
         ORDER BY ma.movie_id, ma.`order`
     </select>
 
@@ -105,5 +115,51 @@
             (#{movieId}, #{actorId}, NULL, 0)
         </foreach>
     </insert>
+
+    <select id="findAdminPage" resultMap="ActorResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `actor`
+        <where>
+            <if test="includeDeleted == null or includeDeleted == false">
+                deleted_at IS NULL
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    name LIKE CONCAT('%', #{keyword}, '%')
+                    OR nationality LIKE CONCAT('%', #{keyword}, '%')
+                    OR bio LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'id'">id</when>
+            <when test="sortBy == 'birthDate'">birth_date</when>
+            <otherwise>name</otherwise>
+        </choose>
+        <choose>
+            <when test="sortOrder == 'desc' or sortOrder == 'DESC'">DESC</when>
+            <otherwise>ASC</otherwise>
+        </choose>
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countAdminPage" resultType="int">
+        SELECT COUNT(*)
+        FROM `actor`
+        <where>
+            <if test="includeDeleted == null or includeDeleted == false">
+                deleted_at IS NULL
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    name LIKE CONCAT('%', #{keyword}, '%')
+                    OR nationality LIKE CONCAT('%', #{keyword}, '%')
+                    OR bio LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+    </select>
 
 </mapper>

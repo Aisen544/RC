@@ -81,4 +81,18 @@ public interface RatingMapper {
      * 批量插入评分
      */
     int batchInsert(@Param("ratings") List<Rating> ratings);
+
+    List<Rating> findAdminPage(
+            @Param("offset") Integer offset,
+            @Param("size") Integer size,
+            @Param("keyword") String keyword,
+            @Param("sortBy") String sortBy,
+            @Param("sortOrder") String sortOrder,
+            @Param("includeDeleted") Boolean includeDeleted
+    );
+
+    int countAdminPage(
+            @Param("keyword") String keyword,
+            @Param("includeDeleted") Boolean includeDeleted
+    );
 }

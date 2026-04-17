@@ -1,357 +1,468 @@
-2026-04-07 20:26:28 [restartedMain] INFO  com.lv.rc.RcApplication - Starting RcApplication using Java 17.0.18 on LAPTOP-PBNMMUC0 with PID 105048 (F:\JavaWEB\RC\target\classes started by Aisen in F:\JavaWEB\RC)
-2026-04-07 20:26:28 [restartedMain] INFO  com.lv.rc.RcApplication - No active profile set, falling back to 1 default profile: "default"
-2026-04-07 20:26:28 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-04-07 20:26:28 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-04-07 20:26:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-04-07 20:26:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-04-07 20:26:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: javax.persistence.Entity, javax.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
-2026-04-07 20:26:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 37 ms. Found 0 JPA repository interfaces.
-2026-04-07 20:26:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-04-07 20:26:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
-2026-04-07 20:26:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 135 ms. Found 0 Neo4j repository interfaces.
-2026-04-07 20:26:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-04-07 20:26:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
-2026-04-07 20:26:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 39 ms. Found 1 Neo4j repository interfaces.
-2026-04-07 20:26:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-04-07 20:26:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
-2026-04-07 20:26:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-04-07 20:26:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 8 ms. Found 0 Redis repository interfaces.
-2026-04-07 20:26:30 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
-2026-04-07 20:26:30 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-04-07 20:26:30 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
-2026-04-07 20:26:31 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-04-07 20:26:31 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2699 ms
-2026-04-07 20:26:31 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-04-07 20:26:31 [restartedMain] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
-2026-04-07 20:26:31 [restartedMain] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
-2026-04-07 20:26:31 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-04-07 20:26:31 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-04-07 20:26:31 [restartedMain] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
-2026-04-07 20:26:32 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
-2026-04-07 20:26:32 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-04-07 20:26:32 [restartedMain] INFO  o.n.driver.internal.DriverFactory - Direct driver instance 1128133228 created for server address localhost:7687
-2026-04-07 20:26:33 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+2026-04-16 20:53:19 [restartedMain] INFO  com.lv.rc.RcApplication - Starting RcApplication using Java 17.0.18 on LAPTOP-PBNMMUC0 with PID 6740 (F:\JavaWEB\RC\target\classes started by Aisen in F:\JavaWEB\RC)
+2026-04-16 20:53:19 [restartedMain] INFO  com.lv.rc.RcApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-16 20:53:19 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-04-16 20:53:19 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-04-16 20:53:21 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-16 20:53:21 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-16 20:53:21 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: javax.persistence.Entity, javax.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2026-04-16 20:53:21 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 39 ms. Found 0 JPA repository interfaces.
+2026-04-16 20:53:21 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-16 20:53:21 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
+2026-04-16 20:53:21 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 144 ms. Found 0 Neo4j repository interfaces.
+2026-04-16 20:53:21 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-16 20:53:21 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
+2026-04-16 20:53:21 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 39 ms. Found 1 Neo4j repository interfaces.
+2026-04-16 20:53:21 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-16 20:53:21 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-04-16 20:53:21 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-04-16 20:53:21 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 9 ms. Found 0 Redis repository interfaces.
+2026-04-16 20:53:22 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-16 20:53:22 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-16 20:53:22 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-04-16 20:53:22 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-16 20:53:22 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2912 ms
+2026-04-16 20:53:22 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-04-16 20:53:22 [restartedMain] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-16 20:53:23 [restartedMain] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-16 20:53:23 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-16 20:53:23 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-16 20:53:23 [restartedMain] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
+2026-04-16 20:53:23 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-04-16 20:53:23 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-16 20:53:24 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'itemBasedCF': Unsatisfied dependency expressed through field 'ratingService'; nested exception is org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'ratingServiceImpl': Unsatisfied dependency expressed through field 'ratingMapper'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'ratingMapper' defined in file [F:\JavaWEB\RC\target\classes\com\lv\rc\mapper\RatingMapper.class]: Cannot resolve reference to bean 'sqlSessionTemplate' while setting bean property 'sqlSessionTemplate'; nested exception is org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'sqlSessionTemplate' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Unsatisfied dependency expressed through method 'sqlSessionTemplate' parameter 0; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'sqlSessionFactory' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.apache.ibatis.session.SqlSessionFactory]: Factory method 'sqlSessionFactory' threw exception; nested exception is org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [F:\JavaWEB\RC\target\classes\mappers\MovieMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error creating document instance.  Cause: org.xml.sax.SAXParseException; lineNumber: 254; columnNumber: 27; 元素内容必须由格式正确的字符数据或标记组成。
+2026-04-16 20:53:24 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-04-16 20:53:24 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-04-16 20:53:24 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-04-16 20:53:24 [restartedMain] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-04-16 20:53:24 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLoggingListener - 
 
-Using generated security password: b44a1a56-bbe7-427a-ab3f-38621418d639
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+2026-04-16 20:53:24 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'itemBasedCF': Unsatisfied dependency expressed through field 'ratingService'; nested exception is org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'ratingServiceImpl': Unsatisfied dependency expressed through field 'ratingMapper'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'ratingMapper' defined in file [F:\JavaWEB\RC\target\classes\com\lv\rc\mapper\RatingMapper.class]: Cannot resolve reference to bean 'sqlSessionTemplate' while setting bean property 'sqlSessionTemplate'; nested exception is org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'sqlSessionTemplate' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Unsatisfied dependency expressed through method 'sqlSessionTemplate' parameter 0; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'sqlSessionFactory' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.apache.ibatis.session.SqlSessionFactory]: Factory method 'sqlSessionFactory' threw exception; nested exception is org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [F:\JavaWEB\RC\target\classes\mappers\MovieMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error creating document instance.  Cause: org.xml.sax.SAXParseException; lineNumber: 254; columnNumber: 27; 元素内容必须由格式正确的字符数据或标记组成。
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:713)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:693)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:119)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:408)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1431)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:619)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:955)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:929)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.lv.rc.RcApplication.main(RcApplication.java:12)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'ratingServiceImpl': Unsatisfied dependency expressed through field 'ratingMapper'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'ratingMapper' defined in file [F:\JavaWEB\RC\target\classes\com\lv\rc\mapper\RatingMapper.class]: Cannot resolve reference to bean 'sqlSessionTemplate' while setting bean property 'sqlSessionTemplate'; nested exception is org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'sqlSessionTemplate' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Unsatisfied dependency expressed through method 'sqlSessionTemplate' parameter 0; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'sqlSessionFactory' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.apache.ibatis.session.SqlSessionFactory]: Factory method 'sqlSessionFactory' threw exception; nested exception is org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [F:\JavaWEB\RC\target\classes\mappers\MovieMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error creating document instance.  Cause: org.xml.sax.SAXParseException; lineNumber: 254; columnNumber: 27; 元素内容必须由格式正确的字符数据或标记组成。
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:713)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:693)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:119)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:408)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1431)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:619)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:276)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1391)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1311)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:710)
+	... 25 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'ratingMapper' defined in file [F:\JavaWEB\RC\target\classes\com\lv\rc\mapper\RatingMapper.class]: Cannot resolve reference to bean 'sqlSessionTemplate' while setting bean property 'sqlSessionTemplate'; nested exception is org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'sqlSessionTemplate' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Unsatisfied dependency expressed through method 'sqlSessionTemplate' parameter 0; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'sqlSessionFactory' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.apache.ibatis.session.SqlSessionFactory]: Factory method 'sqlSessionFactory' threw exception; nested exception is org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [F:\JavaWEB\RC\target\classes\mappers\MovieMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error creating document instance.  Cause: org.xml.sax.SAXParseException; lineNumber: 254; columnNumber: 27; 元素内容必须由格式正确的字符数据或标记组成。
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:342)
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveValueIfNecessary(BeanDefinitionValueResolver.java:113)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyPropertyValues(AbstractAutowireCapableBeanFactory.java:1707)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1452)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:619)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:276)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1391)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1311)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:710)
+	... 39 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'sqlSessionTemplate' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Unsatisfied dependency expressed through method 'sqlSessionTemplate' parameter 0; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'sqlSessionFactory' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.apache.ibatis.session.SqlSessionFactory]: Factory method 'sqlSessionFactory' threw exception; nested exception is org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [F:\JavaWEB\RC\target\classes\mappers\MovieMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error creating document instance.  Cause: org.xml.sax.SAXParseException; lineNumber: 254; columnNumber: 27; 元素内容必须由格式正确的字符数据或标记组成。
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:801)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:536)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1352)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1195)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:582)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:330)
+	... 52 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'sqlSessionFactory' defined in class path resource [org/mybatis/spring/boot/autoconfigure/MybatisAutoConfiguration.class]: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.apache.ibatis.session.SqlSessionFactory]: Factory method 'sqlSessionFactory' threw exception; nested exception is org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [F:\JavaWEB\RC\target\classes\mappers\MovieMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error creating document instance.  Cause: org.xml.sax.SAXParseException; lineNumber: 254; columnNumber: 27; 元素内容必须由格式正确的字符数据或标记组成。
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:633)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1352)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1195)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:582)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:276)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1391)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1311)
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:911)
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:788)
+	... 62 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.apache.ibatis.session.SqlSessionFactory]: Factory method 'sqlSessionFactory' threw exception; nested exception is org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [F:\JavaWEB\RC\target\classes\mappers\MovieMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error creating document instance.  Cause: org.xml.sax.SAXParseException; lineNumber: 254; columnNumber: 27; 元素内容必须由格式正确的字符数据或标记组成。
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:185)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648)
+	... 76 common frames omitted
+Caused by: org.springframework.core.NestedIOException: Failed to parse mapping resource: 'file [F:\JavaWEB\RC\target\classes\mappers\MovieMapper.xml]'; nested exception is org.apache.ibatis.builder.BuilderException: Error creating document instance.  Cause: org.xml.sax.SAXParseException; lineNumber: 254; columnNumber: 27; 元素内容必须由格式正确的字符数据或标记组成。
+	at org.mybatis.spring.SqlSessionFactoryBean.buildSqlSessionFactory(SqlSessionFactoryBean.java:613)
+	at org.mybatis.spring.SqlSessionFactoryBean.afterPropertiesSet(SqlSessionFactoryBean.java:491)
+	at org.mybatis.spring.SqlSessionFactoryBean.getObject(SqlSessionFactoryBean.java:633)
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration.sqlSessionFactory(MybatisAutoConfiguration.java:188)
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$9c74952a.CGLIB$sqlSessionFactory$1(<generated>)
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$9c74952a$$FastClassBySpringCGLIB$$c5e924e0.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:244)
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:331)
+	at org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration$$EnhancerBySpringCGLIB$$9c74952a.sqlSessionFactory(<generated>)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:154)
+	... 77 common frames omitted
+Caused by: org.apache.ibatis.builder.BuilderException: Error creating document instance.  Cause: org.xml.sax.SAXParseException; lineNumber: 254; columnNumber: 27; 元素内容必须由格式正确的字符数据或标记组成。
+	at org.apache.ibatis.parsing.XPathParser.createDocument(XPathParser.java:263)
+	at org.apache.ibatis.parsing.XPathParser.<init>(XPathParser.java:127)
+	at org.apache.ibatis.builder.xml.XMLMapperBuilder.<init>(XMLMapperBuilder.java:81)
+	at org.mybatis.spring.SqlSessionFactoryBean.buildSqlSessionFactory(SqlSessionFactoryBean.java:610)
+	... 90 common frames omitted
+Caused by: org.xml.sax.SAXParseException: 元素内容必须由格式正确的字符数据或标记组成。
+	at java.xml/com.sun.org.apache.xerces.internal.util.ErrorHandlerWrapper.createSAXParseException(ErrorHandlerWrapper.java:204)
+	at java.xml/com.sun.org.apache.xerces.internal.util.ErrorHandlerWrapper.fatalError(ErrorHandlerWrapper.java:178)
+	at java.xml/com.sun.org.apache.xerces.internal.impl.XMLErrorReporter.reportError(XMLErrorReporter.java:400)
+	at java.xml/com.sun.org.apache.xerces.internal.impl.XMLErrorReporter.reportError(XMLErrorReporter.java:327)
+	at java.xml/com.sun.org.apache.xerces.internal.impl.XMLScanner.reportFatalError(XMLScanner.java:1465)
+	at java.xml/com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl$FragmentContentDriver.startOfMarkup(XMLDocumentFragmentScannerImpl.java:2589)
+	at java.xml/com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl$FragmentContentDriver.next(XMLDocumentFragmentScannerImpl.java:2679)
+	at java.xml/com.sun.org.apache.xerces.internal.impl.XMLDocumentScannerImpl.next(XMLDocumentScannerImpl.java:605)
+	at java.xml/com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl.scanDocument(XMLDocumentFragmentScannerImpl.java:542)
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.XML11Configuration.parse(XML11Configuration.java:889)
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.XML11Configuration.parse(XML11Configuration.java:825)
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.XMLParser.parse(XMLParser.java:141)
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.DOMParser.parse(DOMParser.java:247)
+	at java.xml/com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderImpl.parse(DocumentBuilderImpl.java:342)
+	at org.apache.ibatis.parsing.XPathParser.createDocument(XPathParser.java:261)
+	... 93 common frames omitted
+2026-04-16 21:02:43 [restartedMain] INFO  com.lv.rc.RcApplication - Starting RcApplication using Java 17.0.18 on LAPTOP-PBNMMUC0 with PID 21548 (F:\JavaWEB\RC\target\classes started by Aisen in F:\JavaWEB\RC)
+2026-04-16 21:02:43 [restartedMain] INFO  com.lv.rc.RcApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-16 21:02:43 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-04-16 21:02:43 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-04-16 21:02:44 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-16 21:02:44 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-16 21:02:44 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: javax.persistence.Entity, javax.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2026-04-16 21:02:44 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 38 ms. Found 0 JPA repository interfaces.
+2026-04-16 21:02:44 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-16 21:02:44 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
+2026-04-16 21:02:44 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 139 ms. Found 0 Neo4j repository interfaces.
+2026-04-16 21:02:44 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-16 21:02:44 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
+2026-04-16 21:02:44 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 37 ms. Found 1 Neo4j repository interfaces.
+2026-04-16 21:02:44 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-16 21:02:44 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-04-16 21:02:44 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-04-16 21:02:44 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 9 ms. Found 0 Redis repository interfaces.
+2026-04-16 21:02:45 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-16 21:02:45 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-16 21:02:45 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-04-16 21:02:46 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-16 21:02:46 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2684 ms
+2026-04-16 21:02:46 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-04-16 21:02:46 [restartedMain] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-16 21:02:46 [restartedMain] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-16 21:02:46 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-16 21:02:46 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-16 21:02:46 [restartedMain] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
+2026-04-16 21:02:47 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-04-16 21:02:47 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-16 21:02:47 [restartedMain] INFO  o.n.driver.internal.DriverFactory - Direct driver instance 1110754269 created for server address localhost:7687
+2026-04-16 21:02:48 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
 
-This generated password is for development use only. Your security configuration must be updated before running your application in production.
-
-2026-04-07 20:26:33 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@74478a96, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@445e883b, org.springframework.security.web.context.SecurityContextPersistenceFilter@292ca278, org.springframework.security.web.header.HeaderWriterFilter@4b9fe6e7, org.springframework.web.filter.CorsFilter@6125e0e5, org.springframework.security.web.authentication.logout.LogoutFilter@4777e628, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1a62a2e2, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@c8c6a6a, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@b036283, org.springframework.security.web.session.SessionManagementFilter@59ce9d03, org.springframework.security.web.access.ExceptionTranslationFilter@57a31e5f, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@10024c58]
-2026-04-07 20:26:33 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
-2026-04-07 20:26:33 [restartedMain] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
-2026-04-07 20:26:34 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
-2026-04-07 20:26:34 [restartedMain] INFO  com.lv.rc.RcApplication - Started RcApplication in 7.256 seconds (JVM running for 8.63)
-2026-04-07 20:26:34 [restartedMain] INFO  c.l.rc.schedule.CrawlerStartupRunner - 应用启动完成，准备执行一次新片爬虫任务...
-2026-04-07 20:26:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 开始执行定时爬虫任务...
-2026-04-07 20:26:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 执行命令: D:/lv/pyAI/Anaconda/python.exe F:/JavaWEB/RC/crawler/main.py
-2026-04-07 20:26:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:36,768 - main - INFO - ============================================================
-2026-04-07 20:26:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:36,771 - main - INFO - 豆瓣电影爬虫启动
-2026-04-07 20:26:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:36,771 - main - INFO - ============================================================
-2026-04-07 20:26:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:36,772 - main - INFO - 初始化爬虫...
-2026-04-07 20:26:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:36,774 - main - INFO - 连接MySQL数据库...
-2026-04-07 20:26:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:36,784 - mysql_store - INFO - MySQL数据库连接成功
-2026-04-07 20:26:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:36,784 - main - INFO - 连接Neo4j数据库...
-2026-04-07 20:26:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:36,845 - neo4j_store - INFO - Neo4j数据库连接成功
-2026-04-07 20:26:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:36,845 - main - INFO - Neo4j数据库连接成功
-2026-04-07 20:26:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:36,845 - main - INFO - 开始爬取即将上映的电影...
-2026-04-07 20:26:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:36,846 - main - INFO - 尝试豆瓣数据源...
-2026-04-07 20:26:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:36,846 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
-2026-04-07 20:26:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:36,846 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
-2026-04-07 20:26:39 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:39,548 - requester - DEBUG - 请求延迟 2.70 秒
-2026-04-07 20:26:39 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:39,548 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
-2026-04-07 20:26:39 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:39,548 - requester - DEBUG - 请求尝试 1/4
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,407 - requester - INFO - 响应状态码: 200, 耗时: 0.86秒
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,407 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,508 - parser - INFO - 成功解析 20 部电影
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,509 - douban_crawler - INFO - 成功爬取 20 部即将上映的电影
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,509 - douban_crawler - INFO - 成功爬取 20 部电影（仅列表页数据）
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,510 - main - INFO - 使用数据源: douban，共爬取 20 部电影
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,510 - main - INFO - 开始保存到数据库...
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,515 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 角头：大桥头
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,542 - mysql_store - INFO - 成功保存电影详情: 角头：大桥头
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,544 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 植物学家
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,568 - mysql_store - INFO - 成功保存电影详情: 植物学家
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,571 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 器子
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,598 - mysql_store - INFO - 成功保存电影详情: 器子
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,600 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 不能错过的只有你2
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,605 - mysql_store - INFO - 成功保存电影详情: 不能错过的只有你2
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,607 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 迈克尔·杰克逊：巨星之路
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,635 - mysql_store - INFO - 成功保存电影详情: 迈克尔·杰克逊：巨星之路
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,637 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 登月(第一部)
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,646 - mysql_store - INFO - 成功保存电影详情: 登月(第一部)
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,648 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 穿普拉达的女王2
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,671 - mysql_store - INFO - 成功保存电影详情: 穿普拉达的女王2
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,672 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 寒战1994
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,699 - mysql_store - INFO - 成功保存电影详情: 寒战1994
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,701 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 森中有林
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,728 - mysql_store - INFO - 成功保存电影详情: 森中有林
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,731 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 消失的人
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,755 - mysql_store - INFO - 成功保存电影详情: 消失的人
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,756 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 三心两意
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,780 - mysql_store - INFO - 成功保存电影详情: 三心两意
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,781 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 猪猪侠大电影之竞速小英雄
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,806 - mysql_store - INFO - 成功保存电影详情: 猪猪侠大电影之竞速小英雄
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,808 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 真人快打2
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,834 - mysql_store - INFO - 成功保存电影详情: 真人快打2
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,836 - mysql_store - INFO - 新电影，执行插入: 青铜葵花
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,841 - mysql_store - INFO - 成功保存电影: 青铜葵花, ID: 1855
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,841 - mysql_store - INFO - 成功保存电影详情: 青铜葵花
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,842 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 错过了，遗憾吗？
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,883 - mysql_store - INFO - 成功保存电影详情: 错过了，遗憾吗？
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,884 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 为我的心动买单
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,918 - mysql_store - INFO - 成功保存电影详情: 为我的心动买单
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,920 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 凌晨两点半3
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,953 - mysql_store - INFO - 成功保存电影详情: 凌晨两点半3
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,955 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 大圣崛起
-2026-04-07 20:26:40 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:40,998 - mysql_store - INFO - 成功保存电影详情: 大圣崛起
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:41,000 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 大唐妖探
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:41,026 - mysql_store - INFO - 成功保存电影详情: 大唐妖探
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:41,028 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 流浪地球3(上)
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:41,052 - mysql_store - INFO - 成功保存电影详情: 流浪地球3(上)
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:41,441 - main - INFO - 爬虫执行完成
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:41,442 - main - INFO - 清理资源...
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:41,445 - requester - INFO - HTTP会话已关闭
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:41,446 - douban_crawler - INFO - 豆瓣爬虫已关闭
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:41,446 - mysql_store - INFO - MySQL数据库连接已关闭
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:41,446 - neo4j_store - INFO - Neo4j数据库连接已关闭
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:26:41,447 - main - INFO - 爬虫退出
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ============================================================
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 爬虫执行统计
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ============================================================
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 开始时间: 2026-04-07 20:26:36
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 结束时间: 2026-04-07 20:26:41
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 运行时长: 4.28 秒
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ------------------------------------------------------------
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 爬取电影总数: 20
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 新增电影数: 20
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 重复电影数: 0
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 失败电影数: 0
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ============================================================
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] Neo4j知识图谱统计:
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ------------------------------------------------------------
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 电影节点: 1753
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 导演节点: 19
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 演员节点: 39
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 类型节点: 33
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 导演关系: 20
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 演员关系: 40
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 类型关系: 3482
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ============================================================
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 爬虫执行成功，退出码: 0
-2026-04-07 20:26:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 定时爬虫任务结束
-2026-04-07 20:27:46 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-04-07 20:27:46 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-04-07 20:27:46 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
-2026-04-07 20:27:48 [http-nio-8080-exec-3] INFO  c.l.r.c.RecommendationController - 为用户 1 推荐电影，数量: 8
-2026-04-07 20:27:48 [http-nio-8080-exec-3] INFO  c.l.r.s.i.RecommendationServiceImpl - 为用户 1 进行混合推荐（ItemCF {:.0%} + KG {:.0%} + 新片 {:.0%}）
-2026-04-07 20:27:48 [http-nio-8080-exec-3] INFO  com.lv.rc.algorithm.ItemBasedCF - 为用户 1 推荐电影
-2026-04-07 20:27:48 [http-nio-8080-exec-3] INFO  c.l.r.a.ItemSimilarityMatrixService - 开始计算电影相似度矩阵...
-2026-04-07 20:27:49 [http-nio-8080-exec-3] INFO  c.l.r.a.ItemSimilarityMatrixService - 电影相似度矩阵计算完成，共计算 1814 部电影
-2026-04-07 20:27:49 [http-nio-8080-exec-3] INFO  c.l.r.a.KnowledgeGraphRecommendation - 为用户 1 进行知识图谱推荐
-2026-04-07 20:27:50 [http-nio-8080-exec-3] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1814 部电影的关联数据
-2026-04-07 20:27:50 [http-nio-8080-exec-3] INFO  c.l.r.a.KnowledgeGraphRecommendation - 知识图谱推荐完成，为用户 1 推荐了 8 部电影
-2026-04-07 20:27:50 [http-nio-8080-exec-3] INFO  c.l.r.a.NewMovieRecommendation - 为用户 1 进行新片推荐
-2026-04-07 20:27:50 [http-nio-8080-exec-3] INFO  c.l.r.a.NewMovieRecommendation - 用户 1 评分最高的电影数: 5
-2026-04-07 20:27:50 [http-nio-8080-exec-3] INFO  c.l.r.a.NewMovieRecommendation - 用户 1 偏好 - 导演: 4, 演员: 8, 类型: 6
-2026-04-07 20:27:50 [http-nio-8080-exec-3] INFO  c.l.r.a.NewMovieRecommendation - 找到 41 部新片
-2026-04-07 20:27:50 [http-nio-8080-exec-3] INFO  c.l.r.a.NewMovieRecommendation - 新片推荐完成，为用户 1 推荐了 0 部新片
-2026-04-07 20:27:50 [http-nio-8080-exec-3] INFO  c.l.r.s.i.RecommendationServiceImpl - 混合推荐完成，为用户 1 推荐了 8 部电影
-2026-04-07 20:28:29 [http-nio-8080-exec-4] INFO  c.l.r.c.RecommendationController - 为用户 1 推荐电影，数量: 8
-2026-04-07 20:40:04 [http-nio-8080-exec-10] INFO  c.l.r.c.RecommendationController - 为用户 1 推荐电影，数量: 8
-2026-04-07 20:40:21 [http-nio-8080-exec-2] INFO  c.l.r.c.RecommendationController - 为用户 1 推荐电影，数量: 8
-2026-04-07 20:40:30 [http-nio-8080-exec-8] INFO  c.l.r.c.RecommendationController - 为用户 1 推荐电影，数量: 8
-2026-04-07 20:42:05 [http-nio-8080-exec-3] INFO  c.l.r.c.RecommendationController - 为用户 1 推荐电影，数量: 8
-2026-04-07 20:42:31 [http-nio-8080-exec-9] INFO  c.l.r.c.RecommendationController - 为用户 2 推荐电影，数量: 8
-2026-04-07 20:42:31 [http-nio-8080-exec-9] INFO  c.l.r.s.i.RecommendationServiceImpl - 为用户 2 进行混合推荐（ItemCF {:.0%} + KG {:.0%} + 新片 {:.0%}）
-2026-04-07 20:42:31 [http-nio-8080-exec-9] INFO  com.lv.rc.algorithm.ItemBasedCF - 为用户 2 推荐电影
-2026-04-07 20:42:31 [http-nio-8080-exec-9] INFO  c.l.r.a.KnowledgeGraphRecommendation - 为用户 2 进行知识图谱推荐
-2026-04-07 20:42:32 [http-nio-8080-exec-9] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1814 部电影的关联数据
-2026-04-07 20:42:32 [http-nio-8080-exec-9] INFO  c.l.r.a.KnowledgeGraphRecommendation - 知识图谱推荐完成，为用户 2 推荐了 8 部电影
-2026-04-07 20:42:32 [http-nio-8080-exec-9] INFO  c.l.r.a.NewMovieRecommendation - 为用户 2 进行新片推荐
-2026-04-07 20:42:32 [http-nio-8080-exec-9] INFO  c.l.r.a.NewMovieRecommendation - 用户 2 评分最高的电影数: 5
-2026-04-07 20:42:32 [http-nio-8080-exec-9] INFO  c.l.r.a.NewMovieRecommendation - 用户 2 偏好 - 导演: 5, 演员: 10, 类型: 4
-2026-04-07 20:42:32 [http-nio-8080-exec-9] INFO  c.l.r.a.NewMovieRecommendation - 找到 41 部新片
-2026-04-07 20:42:32 [http-nio-8080-exec-9] INFO  c.l.r.a.NewMovieRecommendation - 新片推荐完成，为用户 2 推荐了 0 部新片
-2026-04-07 20:42:32 [http-nio-8080-exec-9] INFO  c.l.r.s.i.RecommendationServiceImpl - 混合推荐完成，为用户 2 推荐了 8 部电影
-2026-04-07 20:43:44 [http-nio-8080-exec-10] INFO  c.l.r.c.RecommendationController - 为用户 2 推荐电影，数量: 8
-2026-04-07 20:43:56 [http-nio-8080-exec-10] INFO  c.l.r.c.RecommendationController - 为用户 2 推荐电影，数量: 8
-2026-04-07 20:44:00 [http-nio-8080-exec-1] INFO  c.l.r.c.RecommendationController - 为用户 2 推荐电影（分页），page: 1，pageSize: 20
-2026-04-07 20:44:00 [http-nio-8080-exec-1] INFO  c.l.r.s.i.RecommendationServiceImpl - 为用户 2 进行混合推荐（ItemCF {:.0%} + KG {:.0%} + 新片 {:.0%}）
-2026-04-07 20:44:00 [http-nio-8080-exec-1] INFO  com.lv.rc.algorithm.ItemBasedCF - 为用户 2 推荐电影
-2026-04-07 20:44:00 [http-nio-8080-exec-1] INFO  c.l.r.a.KnowledgeGraphRecommendation - 为用户 2 进行知识图谱推荐
-2026-04-07 20:44:00 [http-nio-8080-exec-1] INFO  c.l.rc.service.impl.MovieServiceImpl - 批量查询完成，查询了 1814 部电影的关联数据
-2026-04-07 20:44:00 [http-nio-8080-exec-1] INFO  c.l.r.a.KnowledgeGraphRecommendation - 知识图谱推荐完成，为用户 2 推荐了 20 部电影
-2026-04-07 20:44:00 [http-nio-8080-exec-1] INFO  c.l.r.a.NewMovieRecommendation - 为用户 2 进行新片推荐
-2026-04-07 20:44:00 [http-nio-8080-exec-1] INFO  c.l.r.a.NewMovieRecommendation - 用户 2 评分最高的电影数: 5
-2026-04-07 20:44:01 [http-nio-8080-exec-1] INFO  c.l.r.a.NewMovieRecommendation - 用户 2 偏好 - 导演: 5, 演员: 10, 类型: 4
-2026-04-07 20:44:01 [http-nio-8080-exec-1] INFO  c.l.r.a.NewMovieRecommendation - 找到 41 部新片
-2026-04-07 20:44:01 [http-nio-8080-exec-1] INFO  c.l.r.a.NewMovieRecommendation - 新片推荐完成，为用户 2 推荐了 0 部新片
-2026-04-07 20:44:01 [http-nio-8080-exec-1] INFO  c.l.r.s.i.RecommendationServiceImpl - 混合推荐完成，为用户 2 推荐了 20 部电影
-2026-04-07 20:44:18 [http-nio-8080-exec-5] INFO  c.l.r.c.RecommendationController - 为用户 2 推荐电影（分页），page: 1，pageSize: 20
-2026-04-07 20:44:20 [http-nio-8080-exec-9] INFO  c.l.r.c.RecommendationController - 为用户 2 推荐电影，数量: 8
-2026-04-07 20:44:24 [http-nio-8080-exec-1] INFO  c.l.r.c.RecommendationController - 为用户 2 推荐电影，数量: 8
-2026-04-07 20:44:32 [http-nio-8080-exec-3] INFO  c.l.r.c.RecommendationController - 为用户 2 推荐电影，数量: 8
-2026-04-07 20:45:11 [http-nio-8080-exec-9] INFO  c.l.r.c.RecommendationController - 为用户 2 推荐电影，数量: 8
-2026-04-07 20:46:13 [http-nio-8080-exec-3] INFO  c.l.r.c.RecommendationController - 为用户 2 推荐电影，数量: 8
-2026-04-07 20:46:48 [http-nio-8080-exec-2] INFO  c.l.r.c.RecommendationController - 为用户 2 推荐电影，数量: 8
-2026-04-07 20:47:27 [SpringApplicationShutdownHook] INFO  o.n.driver.internal.InternalDriver - Closing driver instance 1128133228
-2026-04-07 20:47:27 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-04-07 20:47:27 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2026-04-07 20:47:27 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-2026-04-07 20:56:28 [restartedMain] INFO  com.lv.rc.RcApplication - Starting RcApplication using Java 17.0.18 on LAPTOP-PBNMMUC0 with PID 113872 (F:\JavaWEB\RC\target\classes started by Aisen in F:\JavaWEB\RC)
-2026-04-07 20:56:28 [restartedMain] INFO  com.lv.rc.RcApplication - No active profile set, falling back to 1 default profile: "default"
-2026-04-07 20:56:28 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-04-07 20:56:28 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-04-07 20:56:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-04-07 20:56:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-04-07 20:56:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: javax.persistence.Entity, javax.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
-2026-04-07 20:56:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 37 ms. Found 0 JPA repository interfaces.
-2026-04-07 20:56:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-04-07 20:56:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
-2026-04-07 20:56:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 119 ms. Found 0 Neo4j repository interfaces.
-2026-04-07 20:56:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-04-07 20:56:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
-2026-04-07 20:56:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 38 ms. Found 1 Neo4j repository interfaces.
-2026-04-07 20:56:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-04-07 20:56:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
-2026-04-07 20:56:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-04-07 20:56:29 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 9 ms. Found 0 Redis repository interfaces.
-2026-04-07 20:56:30 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
-2026-04-07 20:56:30 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-04-07 20:56:30 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
-2026-04-07 20:56:31 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-04-07 20:56:31 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2601 ms
-2026-04-07 20:56:31 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-04-07 20:56:31 [restartedMain] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
-2026-04-07 20:56:31 [restartedMain] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
-2026-04-07 20:56:31 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-04-07 20:56:31 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-04-07 20:56:32 [restartedMain] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
-2026-04-07 20:56:32 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
-2026-04-07 20:56:32 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-04-07 20:56:33 [restartedMain] INFO  o.n.driver.internal.DriverFactory - Direct driver instance 936678000 created for server address localhost:7687
-2026-04-07 20:56:33 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
-
-Using generated security password: d6acb53d-e749-4afa-b40f-84b7283b84f4
+Using generated security password: 5166ccb1-0a89-45e8-abdb-3c594442b009
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2026-04-07 20:56:34 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@3dbb64ca, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@a96362e, org.springframework.security.web.context.SecurityContextPersistenceFilter@531fa5ea, org.springframework.security.web.header.HeaderWriterFilter@254bb20a, org.springframework.web.filter.CorsFilter@2f0f594a, org.springframework.security.web.authentication.logout.LogoutFilter@bf6815c, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@3bb769c7, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@5489aff5, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@28e308bd, org.springframework.security.web.session.SessionManagementFilter@31d529bf, org.springframework.security.web.access.ExceptionTranslationFilter@27399980, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@3c29e2cd]
-2026-04-07 20:56:34 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
-2026-04-07 20:56:34 [restartedMain] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
-2026-04-07 20:56:35 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
-2026-04-07 20:56:36 [restartedMain] INFO  com.lv.rc.RcApplication - Started RcApplication in 8.262 seconds (JVM running for 9.495)
-2026-04-07 20:56:36 [restartedMain] INFO  c.l.rc.schedule.CrawlerStartupRunner - 应用启动完成，准备执行一次新片爬虫任务...
-2026-04-07 20:56:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 开始执行定时爬虫任务...
-2026-04-07 20:56:36 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 执行命令: D:/lv/pyAI/Anaconda/python.exe F:/JavaWEB/RC/crawler/main.py
-2026-04-07 20:56:38 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:38,326 - main - INFO - ============================================================
-2026-04-07 20:56:38 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:38,326 - main - INFO - 豆瓣电影爬虫启动
-2026-04-07 20:56:38 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:38,326 - main - INFO - ============================================================
-2026-04-07 20:56:38 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:38,326 - main - INFO - 初始化爬虫...
-2026-04-07 20:56:38 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:38,326 - main - INFO - 连接MySQL数据库...
-2026-04-07 20:56:38 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:38,341 - mysql_store - INFO - MySQL数据库连接成功
-2026-04-07 20:56:38 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:38,341 - main - INFO - 连接Neo4j数据库...
-2026-04-07 20:56:38 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:38,360 - neo4j_store - INFO - Neo4j数据库连接成功
-2026-04-07 20:56:38 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:38,360 - main - INFO - Neo4j数据库连接成功
-2026-04-07 20:56:38 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:38,360 - main - INFO - 开始爬取即将上映的电影...
-2026-04-07 20:56:38 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:38,360 - main - INFO - 尝试豆瓣数据源...
-2026-04-07 20:56:38 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:38,372 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
-2026-04-07 20:56:38 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:38,372 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
-2026-04-07 20:56:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:41,117 - requester - DEBUG - 请求延迟 2.74 秒
-2026-04-07 20:56:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:41,117 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
-2026-04-07 20:56:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:41,118 - requester - DEBUG - 请求尝试 1/4
-2026-04-07 20:56:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:41,925 - requester - INFO - 响应状态码: 200, 耗时: 0.81秒
-2026-04-07 20:56:41 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:41,926 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,053 - parser - INFO - 成功解析 20 部电影
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,053 - douban_crawler - INFO - 成功爬取 20 部即将上映的电影
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,054 - douban_crawler - INFO - 成功爬取 20 部电影（仅列表页数据）
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,055 - main - INFO - 使用数据源: douban，共爬取 20 部电影
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,055 - main - INFO - 开始保存到数据库...
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,057 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 角头：大桥头
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,077 - mysql_store - INFO - 成功保存电影详情: 角头：大桥头
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,078 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 植物学家
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,101 - mysql_store - INFO - 成功保存电影详情: 植物学家
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,103 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 器子
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,129 - mysql_store - INFO - 成功保存电影详情: 器子
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,131 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 不能错过的只有你2
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,137 - mysql_store - INFO - 成功保存电影详情: 不能错过的只有你2
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,139 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 迈克尔·杰克逊：巨星之路
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,165 - mysql_store - INFO - 成功保存电影详情: 迈克尔·杰克逊：巨星之路
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,167 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 登月(第一部)
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,174 - mysql_store - INFO - 成功保存电影详情: 登月(第一部)
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,177 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 穿普拉达的女王2
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,199 - mysql_store - INFO - 成功保存电影详情: 穿普拉达的女王2
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,201 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 寒战1994
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,228 - mysql_store - INFO - 成功保存电影详情: 寒战1994
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,230 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 森中有林
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,270 - mysql_store - INFO - 成功保存电影详情: 森中有林
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,272 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 消失的人
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,312 - mysql_store - INFO - 成功保存电影详情: 消失的人
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,314 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 三心两意
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,338 - mysql_store - INFO - 成功保存电影详情: 三心两意
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,340 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 猪猪侠大电影之竞速小英雄
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,365 - mysql_store - INFO - 成功保存电影详情: 猪猪侠大电影之竞速小英雄
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,367 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 真人快打2
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,394 - mysql_store - INFO - 成功保存电影详情: 真人快打2
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,395 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 青铜葵花
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,401 - mysql_store - INFO - 成功保存电影详情: 青铜葵花
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,402 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 错过了，遗憾吗？
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,424 - mysql_store - INFO - 成功保存电影详情: 错过了，遗憾吗？
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,427 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 为我的心动买单
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,448 - mysql_store - INFO - 成功保存电影详情: 为我的心动买单
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,451 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 凌晨两点半3
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,471 - mysql_store - INFO - 成功保存电影详情: 凌晨两点半3
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,472 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 大圣崛起
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,497 - mysql_store - INFO - 成功保存电影详情: 大圣崛起
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,498 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 大唐妖探
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,521 - mysql_store - INFO - 成功保存电影详情: 大唐妖探
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,522 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 流浪地球3(上)
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,548 - mysql_store - INFO - 成功保存电影详情: 流浪地球3(上)
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,591 - main - INFO - 爬虫执行完成
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,592 - main - INFO - 清理资源...
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,594 - requester - INFO - HTTP会话已关闭
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,594 - douban_crawler - INFO - 豆瓣爬虫已关闭
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,595 - mysql_store - INFO - MySQL数据库连接已关闭
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,596 - neo4j_store - INFO - Neo4j数据库连接已关闭
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-07 20:56:42,596 - main - INFO - 爬虫退出
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ============================================================
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 爬虫执行统计
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ============================================================
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 开始时间: 2026-04-07 20:56:38
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 结束时间: 2026-04-07 20:56:42
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 运行时长: 4.22 秒
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ------------------------------------------------------------
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 爬取电影总数: 20
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 新增电影数: 20
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 重复电影数: 0
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 失败电影数: 0
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ============================================================
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] Neo4j知识图谱统计:
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ------------------------------------------------------------
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 电影节点: 1753
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 导演节点: 19
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 演员节点: 39
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 类型节点: 33
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 导演关系: 20
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 演员关系: 40
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 类型关系: 3482
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ============================================================
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 爬虫执行成功，退出码: 0
-2026-04-07 20:56:42 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 定时爬虫任务结束
-2026-04-07 20:57:14 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-04-07 20:57:14 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-04-07 20:57:14 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
-2026-04-07 20:57:15 [http-nio-8080-exec-5] INFO  c.l.r.c.RecommendationController - 为用户 2 推荐电影，数量: 8
-2026-04-07 20:57:26 [http-nio-8080-exec-7] INFO  c.l.r.c.RecommendationController - 为用户 2 推荐电影，数量: 8
-2026-04-07 20:57:34 [http-nio-8080-exec-10] INFO  c.l.r.c.RecommendationController - 为用户 2 推荐电影，数量: 8
-2026-04-07 20:57:46 [http-nio-8080-exec-3] INFO  c.l.r.c.RecommendationController - 为用户 1 推荐电影，数量: 8
-2026-04-07 20:57:57 [http-nio-8080-exec-7] INFO  c.l.r.c.RecommendationController - 为用户 1 推荐电影，数量: 8
-2026-04-07 20:58:06 [http-nio-8080-exec-4] INFO  c.l.r.c.RecommendationController - 为用户 1 推荐电影，数量: 8
-2026-04-07 20:58:17 [SpringApplicationShutdownHook] INFO  o.n.driver.internal.InternalDriver - Closing driver instance 936678000
-2026-04-07 20:58:17 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-04-07 20:58:17 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2026-04-07 20:58:17 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-04-16 21:02:48 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@100d51f3, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1cbe0627, org.springframework.security.web.context.SecurityContextPersistenceFilter@5e86480a, org.springframework.security.web.header.HeaderWriterFilter@7d6e1055, org.springframework.web.filter.CorsFilter@4d9c8368, org.springframework.security.web.authentication.logout.LogoutFilter@11170485, com.lv.rc.security.jwt.JwtAuthenticationFilter@b872a32, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1e4c38e4, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@d99313f, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@71ff7078, org.springframework.security.web.session.SessionManagementFilter@4b2cd37c, org.springframework.security.web.access.ExceptionTranslationFilter@7a55a6e8, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@5a898d67]
+2026-04-16 21:02:48 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-04-16 21:02:48 [restartedMain] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-04-16 21:02:49 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-16 21:02:49 [restartedMain] INFO  com.lv.rc.RcApplication - Started RcApplication in 7.031 seconds (JVM running for 7.828)
+2026-04-16 21:02:49 [restartedMain] INFO  c.l.rc.schedule.CrawlerStartupRunner - 应用启动完成，准备执行一次新片爬虫任务...
+2026-04-16 21:02:49 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 开始执行定时爬虫任务...
+2026-04-16 21:02:49 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 执行命令: D:/lv/pyAI/Anaconda/python.exe F:/JavaWEB/RC/crawler/main.py
+2026-04-16 21:02:52 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:52,834 - main - INFO - ============================================================
+2026-04-16 21:02:52 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:52,834 - main - INFO - 豆瓣电影爬虫启动
+2026-04-16 21:02:52 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:52,835 - main - INFO - ============================================================
+2026-04-16 21:02:52 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:52,836 - main - INFO - 初始化爬虫...
+2026-04-16 21:02:52 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:52,839 - main - INFO - 连接MySQL数据库...
+2026-04-16 21:02:52 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:52,855 - mysql_store - INFO - MySQL数据库连接成功
+2026-04-16 21:02:52 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:52,855 - main - INFO - 连接Neo4j数据库...
+2026-04-16 21:02:56 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:56,931 - neo4j_store - ERROR - Neo4j数据库连接失败: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+2026-04-16 21:02:56 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+2026-04-16 21:02:56 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+2026-04-16 21:02:56 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:56,932 - main - WARNING - Neo4j数据库连接失败，将只使用MySQL存储: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+2026-04-16 21:02:56 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+2026-04-16 21:02:56 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+2026-04-16 21:02:56 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:56,933 - main - INFO - 开始爬取即将上映的电影...
+2026-04-16 21:02:56 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:56,933 - main - INFO - 尝试豆瓣数据源...
+2026-04-16 21:02:56 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:56,934 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-04-16 21:02:56 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:56,935 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-04-16 21:02:59 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:59,615 - requester - DEBUG - 请求延迟 2.68 秒
+2026-04-16 21:02:59 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:59,615 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-04-16 21:02:59 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:02:59,616 - requester - DEBUG - 请求尝试 1/4
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,476 - requester - INFO - 响应状态码: 200, 耗时: 0.86秒
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,476 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,582 - parser - INFO - 成功解析 22 部电影
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,583 - douban_crawler - INFO - 成功爬取 22 部即将上映的电影
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,584 - douban_crawler - INFO - 成功爬取 22 部电影（仅列表页数据）
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,585 - main - INFO - 使用数据源: douban，共爬取 22 部电影
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,585 - main - INFO - 开始保存到数据库...
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,604 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 情感价值
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,614 - mysql_store - INFO - 成功保存电影详情: 情感价值
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,617 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 器子
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,661 - mysql_store - INFO - 成功保存电影详情: 器子
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,664 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 不能错过的只有你2
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,669 - mysql_store - INFO - 成功保存电影详情: 不能错过的只有你2
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,673 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 迈克尔·杰克逊：巨星之路
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,725 - mysql_store - INFO - 成功保存电影详情: 迈克尔·杰克逊：巨星之路
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,729 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 登月(第一部)
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,737 - mysql_store - INFO - 成功保存电影详情: 登月(第一部)
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,741 - mysql_store - INFO - 新电影，执行插入: 寂静的朋友
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,753 - mysql_store - INFO - 成功保存电影: 寂静的朋友, ID: 1860
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,769 - mysql_store - INFO - 成功保存电影详情: 寂静的朋友
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,772 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 燃比娃
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,803 - mysql_store - INFO - 成功保存电影详情: 燃比娃
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,806 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 穿普拉达的女王2
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,828 - mysql_store - INFO - 成功保存电影详情: 穿普拉达的女王2
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,830 - mysql_store - INFO - 新电影，执行插入: 给阿嬷的情书
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,836 - mysql_store - INFO - 成功保存电影: 给阿嬷的情书, ID: 1861
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,847 - mysql_store - INFO - 成功保存电影详情: 给阿嬷的情书
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,848 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 寒战1994
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,874 - mysql_store - INFO - 成功保存电影详情: 寒战1994
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,876 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 森中有林
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,903 - mysql_store - INFO - 成功保存电影详情: 森中有林
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,905 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 消失的人
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,932 - mysql_store - INFO - 成功保存电影详情: 消失的人
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,934 - mysql_store - INFO - 新电影，执行插入: 10间敢死队
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,941 - mysql_store - INFO - 成功保存电影: 10间敢死队, ID: 1862
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,955 - mysql_store - INFO - 成功保存电影详情: 10间敢死队
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,957 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 三心两意
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,988 - mysql_store - INFO - 成功保存电影详情: 三心两意
+2026-04-16 21:03:00 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:00,990 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 猪猪侠大电影之竞速小英雄
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,021 - mysql_store - INFO - 成功保存电影详情: 猪猪侠大电影之竞速小英雄
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,023 - mysql_store - INFO - 新电影，执行插入: 纵横四海
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,028 - mysql_store - INFO - 成功保存电影: 纵横四海, ID: 1863
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,047 - mysql_store - INFO - 成功保存电影详情: 纵横四海
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,048 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 真人快打2
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,078 - mysql_store - INFO - 成功保存电影详情: 真人快打2
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,079 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 青铜葵花
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,085 - mysql_store - INFO - 成功保存电影详情: 青铜葵花
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,087 - mysql_store - INFO - 新电影，执行插入: 一个男人和一个女人
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,093 - mysql_store - INFO - 成功保存电影: 一个男人和一个女人, ID: 1864
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,093 - mysql_store - INFO - 成功保存电影详情: 一个男人和一个女人
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,095 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 错过了，遗憾吗？
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,116 - mysql_store - INFO - 成功保存电影详情: 错过了，遗憾吗？
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,117 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 为我的心动买单
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,140 - mysql_store - INFO - 成功保存电影详情: 为我的心动买单
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,144 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 错时告白
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,179 - mysql_store - INFO - 成功保存电影详情: 错时告白
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,181 - main - INFO - 爬虫执行完成
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,181 - main - INFO - 清理资源...
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,183 - requester - INFO - HTTP会话已关闭
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,184 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,184 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:03:01,185 - main - INFO - 爬虫退出
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ============================================================
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 爬虫执行统计
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ============================================================
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 开始时间: 2026-04-16 21:02:52
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 结束时间: 2026-04-16 21:03:01
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 运行时长: 8.35 秒
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ------------------------------------------------------------
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 爬取电影总数: 22
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 新增电影数: 22
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 重复电影数: 0
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 失败电影数: 0
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ============================================================
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 爬虫执行成功，退出码: 0
+2026-04-16 21:03:01 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 定时爬虫任务结束
+2026-04-16 21:03:41 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-16 21:03:41 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-04-16 21:03:41 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-04-16 21:11:15 [SpringApplicationShutdownHook] INFO  o.n.driver.internal.InternalDriver - Closing driver instance 1110754269
+2026-04-16 21:11:15 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-04-16 21:11:15 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-04-16 21:11:15 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-04-16 21:35:18 [restartedMain] INFO  com.lv.rc.RcApplication - Starting RcApplication using Java 17.0.18 on LAPTOP-PBNMMUC0 with PID 21204 (F:\JavaWEB\RC\target\classes started by Aisen in F:\JavaWEB\RC)
+2026-04-16 21:35:18 [restartedMain] INFO  com.lv.rc.RcApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-16 21:35:18 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-04-16 21:35:18 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-04-16 21:35:19 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-16 21:35:19 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-16 21:35:19 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: javax.persistence.Entity, javax.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2026-04-16 21:35:19 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 36 ms. Found 0 JPA repository interfaces.
+2026-04-16 21:35:19 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-16 21:35:19 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
+2026-04-16 21:35:19 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 111 ms. Found 0 Neo4j repository interfaces.
+2026-04-16 21:35:19 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-16 21:35:19 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Neo4j repositories in DEFAULT mode.
+2026-04-16 21:35:19 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 58 ms. Found 1 Neo4j repository interfaces.
+2026-04-16 21:35:19 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-16 21:35:19 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-04-16 21:35:19 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.lv.rc.repository.MovieRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-04-16 21:35:19 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 9 ms. Found 0 Redis repository interfaces.
+2026-04-16 21:35:20 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-16 21:35:20 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-16 21:35:20 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-04-16 21:35:20 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-16 21:35:20 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2641 ms
+2026-04-16 21:35:20 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-04-16 21:35:20 [restartedMain] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-04-16 21:35:21 [restartedMain] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-04-16 21:35:21 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-16 21:35:21 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-16 21:35:21 [restartedMain] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
+2026-04-16 21:35:21 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-04-16 21:35:21 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-16 21:35:22 [restartedMain] INFO  o.n.driver.internal.DriverFactory - Direct driver instance 1214476585 created for server address localhost:7687
+2026-04-16 21:35:23 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: c6fac7cd-149f-436b-8ad3-51430afe97a4
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-04-16 21:35:23 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@29aa85fb, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@25eb01f8, org.springframework.security.web.context.SecurityContextPersistenceFilter@61b33e6e, org.springframework.security.web.header.HeaderWriterFilter@7f4787f2, org.springframework.web.filter.CorsFilter@11e4b636, org.springframework.security.web.authentication.logout.LogoutFilter@3346a5d1, com.lv.rc.security.jwt.JwtAuthenticationFilter@6426f424, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2c1a8d72, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@58aa29e8, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@195e3006, org.springframework.security.web.session.SessionManagementFilter@30b07419, org.springframework.security.web.access.ExceptionTranslationFilter@7edb8e9a, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@9b01686]
+2026-04-16 21:35:23 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-04-16 21:35:23 [restartedMain] INFO  o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-04-16 21:35:23 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-16 21:35:24 [restartedMain] INFO  com.lv.rc.RcApplication - Started RcApplication in 6.883 seconds (JVM running for 7.655)
+2026-04-16 21:35:24 [restartedMain] INFO  c.l.rc.schedule.CrawlerStartupRunner - 应用启动完成，准备执行一次新片爬虫任务...
+2026-04-16 21:35:24 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 开始执行定时爬虫任务...
+2026-04-16 21:35:24 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 执行命令: D:/lv/pyAI/Anaconda/python.exe F:/JavaWEB/RC/crawler/main.py
+2026-04-16 21:35:26 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:26,113 - main - INFO - ============================================================
+2026-04-16 21:35:26 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:26,114 - main - INFO - 豆瓣电影爬虫启动
+2026-04-16 21:35:26 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:26,115 - main - INFO - ============================================================
+2026-04-16 21:35:26 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:26,116 - main - INFO - 初始化爬虫...
+2026-04-16 21:35:26 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:26,120 - main - INFO - 连接MySQL数据库...
+2026-04-16 21:35:26 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:26,132 - mysql_store - INFO - MySQL数据库连接成功
+2026-04-16 21:35:26 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:26,133 - main - INFO - 连接Neo4j数据库...
+2026-04-16 21:35:30 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:30,210 - neo4j_store - ERROR - Neo4j数据库连接失败: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+2026-04-16 21:35:30 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+2026-04-16 21:35:30 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+2026-04-16 21:35:30 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:30,212 - main - WARNING - Neo4j数据库连接失败，将只使用MySQL存储: Couldn't connect to localhost:7687 (resolved to ('127.0.0.1:7687', '[::1]:7687')):
+2026-04-16 21:35:30 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+2026-04-16 21:35:30 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [WinError 10061] 由于目标计算机积极拒绝，无法连接。)
+2026-04-16 21:35:30 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:30,213 - main - INFO - 开始爬取即将上映的电影...
+2026-04-16 21:35:30 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:30,216 - main - INFO - 尝试豆瓣数据源...
+2026-04-16 21:35:30 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:30,217 - douban_crawler - INFO - 开始爬取电影列表（仅列表页数据），类别: upcoming, 限制: 50
+2026-04-16 21:35:30 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:30,219 - douban_crawler - INFO - 开始爬取即将上映的电影，限制: 50
+2026-04-16 21:35:33 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:33,109 - requester - DEBUG - 请求延迟 2.89 秒
+2026-04-16 21:35:33 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:33,111 - requester - INFO - 开始请求: GET https://movie.douban.com/cinema/later/beijing/
+2026-04-16 21:35:33 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:33,112 - requester - DEBUG - 请求尝试 1/4
+2026-04-16 21:35:33 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:33,929 - requester - INFO - 响应状态码: 200, 耗时: 0.81秒
+2026-04-16 21:35:33 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:33,930 - requester - INFO - 请求成功: https://movie.douban.com/cinema/later/beijing/
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,060 - parser - INFO - 成功解析 22 部电影
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,061 - douban_crawler - INFO - 成功爬取 22 部即将上映的电影
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,062 - douban_crawler - INFO - 成功爬取 22 部电影（仅列表页数据）
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,063 - main - INFO - 使用数据源: douban，共爬取 22 部电影
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,063 - main - INFO - 开始保存到数据库...
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,065 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 情感价值
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,072 - mysql_store - INFO - 成功保存电影详情: 情感价值
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,074 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 器子
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,102 - mysql_store - INFO - 成功保存电影详情: 器子
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,104 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 不能错过的只有你2
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,113 - mysql_store - INFO - 成功保存电影详情: 不能错过的只有你2
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,115 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 迈克尔·杰克逊：巨星之路
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,147 - mysql_store - INFO - 成功保存电影详情: 迈克尔·杰克逊：巨星之路
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,149 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 登月(第一部)
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,156 - mysql_store - INFO - 成功保存电影详情: 登月(第一部)
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,158 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 寂静的朋友
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,183 - mysql_store - INFO - 成功保存电影详情: 寂静的朋友
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,185 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 燃比娃
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,214 - mysql_store - INFO - 成功保存电影详情: 燃比娃
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,216 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 穿普拉达的女王2
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,239 - mysql_store - INFO - 成功保存电影详情: 穿普拉达的女王2
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,242 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 给阿嬷的情书
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,264 - mysql_store - INFO - 成功保存电影详情: 给阿嬷的情书
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,266 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 寒战1994
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,291 - mysql_store - INFO - 成功保存电影详情: 寒战1994
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,293 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 森中有林
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,319 - mysql_store - INFO - 成功保存电影详情: 森中有林
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,331 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 消失的人
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,372 - mysql_store - INFO - 成功保存电影详情: 消失的人
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,375 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 10间敢死队
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,410 - mysql_store - INFO - 成功保存电影详情: 10间敢死队
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,412 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 三心两意
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,439 - mysql_store - INFO - 成功保存电影详情: 三心两意
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,441 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 猪猪侠大电影之竞速小英雄
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,467 - mysql_store - INFO - 成功保存电影详情: 猪猪侠大电影之竞速小英雄
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,469 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 纵横四海
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,500 - mysql_store - INFO - 成功保存电影详情: 纵横四海
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,503 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 真人快打2
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,538 - mysql_store - INFO - 成功保存电影详情: 真人快打2
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,542 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 青铜葵花
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,552 - mysql_store - INFO - 成功保存电影详情: 青铜葵花
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,556 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 一个男人和一个女人
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,567 - mysql_store - INFO - 成功保存电影详情: 一个男人和一个女人
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,571 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 错过了，遗憾吗？
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,603 - mysql_store - INFO - 成功保存电影详情: 错过了，遗憾吗？
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,605 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 为我的心动买单
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,630 - mysql_store - INFO - 成功保存电影详情: 为我的心动买单
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,633 - mysql_store - INFO - 电影已存在（标题+年份匹配），执行更新: 错时告白
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,661 - mysql_store - INFO - 成功保存电影详情: 错时告白
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,663 - main - INFO - 爬虫执行完成
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,663 - main - INFO - 清理资源...
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,665 - requester - INFO - HTTP会话已关闭
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,666 - douban_crawler - INFO - 豆瓣爬虫已关闭
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,667 - mysql_store - INFO - MySQL数据库连接已关闭
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 2026-04-16 21:35:34,668 - main - INFO - 爬虫退出
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ============================================================
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 爬虫执行统计
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ============================================================
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 开始时间: 2026-04-16 21:35:26
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 结束时间: 2026-04-16 21:35:34
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 运行时长: 8.55 秒
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ------------------------------------------------------------
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 爬取电影总数: 22
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 新增电影数: 22
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 重复电影数: 0
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] 失败电影数: 0
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - [爬虫] ============================================================
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 爬虫执行成功，退出码: 0
+2026-04-16 21:35:34 [restartedMain] INFO  com.lv.rc.schedule.CrawlerScheduler - 定时爬虫任务结束
+2026-04-16 21:41:34 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-16 21:41:34 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-04-16 21:41:34 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-04-16 21:42:23 [SpringApplicationShutdownHook] INFO  o.n.driver.internal.InternalDriver - Closing driver instance 1214476585
+2026-04-16 21:42:23 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-04-16 21:42:23 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-04-16 21:42:23 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

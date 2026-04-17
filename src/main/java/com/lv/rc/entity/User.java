@@ -45,6 +45,22 @@ public class User {
     private String avatar;
 
     /**
+     * 角色（ADMIN/USER）
+     */
+    private String role;
+
+    /**
+     * 是否禁用（0启用/1禁用）
+     */
+    private Boolean isDisabled;
+
+    /**
+     * 软删字段
+     */
+    private LocalDateTime deletedAt;
+    private Integer deletedBy;
+
+    /**
      * 创建时间
      */
     private LocalDateTime createdAt;

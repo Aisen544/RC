@@ -56,4 +56,18 @@ public interface GenreMapper {
      * 批量插入电影类型关联
      */
     int batchInsertMovieGenre(@Param("movieId") Integer movieId, @Param("genreIds") List<Integer> genreIds);
+
+    List<Genre> findAdminPage(
+            @Param("offset") Integer offset,
+            @Param("size") Integer size,
+            @Param("keyword") String keyword,
+            @Param("sortBy") String sortBy,
+            @Param("sortOrder") String sortOrder,
+            @Param("includeDeleted") Boolean includeDeleted
+    );
+
+    int countAdminPage(
+            @Param("keyword") String keyword,
+            @Param("includeDeleted") Boolean includeDeleted
+    );
 }

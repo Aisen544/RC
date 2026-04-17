@@ -21,4 +21,7 @@ public interface CommentMapper {
 
     /** 删除某用户某条评论（校验归属用） */
     int deleteByIdAndUserId(@Param("id") Long id, @Param("userId") Integer userId);
+
+    /** 管理员删除评论（软删，不校验归属） */
+    int softDeleteByIdForAdmin(@Param("id") Long id, @Param("adminId") Integer adminId);
 }

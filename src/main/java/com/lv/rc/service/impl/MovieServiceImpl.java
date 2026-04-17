@@ -189,6 +189,16 @@ public class MovieServiceImpl implements MovieService {
     }
 
     @Override
+    public int countNewMoviesSince(LocalDateTime since) {
+        return movieMapper.countNewMoviesSince(since);
+    }
+
+    @Override
+    public int countNewMoviesBetween(LocalDateTime start, LocalDateTime end) {
+        return movieMapper.countNewMoviesBetween(start, end);
+    }
+
+    @Override
     public List<Movie> findPopularNewMovies(int limit) {
         return movieMapper.findPopularNewMovies(limit);
     }

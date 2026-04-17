@@ -26,12 +26,22 @@ public class FavoriteServiceImpl implements FavoriteService {
     @Override
     @Transactional
     public Favorite add(Integer userId, Integer movieId) {
-        if (favoriteMapper.findByUserAndMovie(userId, movieId) != null) {
+        Favorite active = favoriteMapper.findByUserAndMovie(userId, movieId);
+        if (active != null) {
+            return active;
+        }
+
+        Favorite existing = favoriteMapper.findByUserAndMovieIncludeDeleted(userId, movieId);
+        if (existing != null) {
+            favoriteMapper.restoreByUserAndMovie(userId, movieId);
             return favoriteMapper.findByUserAndMovie(userId, movieId);
         }
-        Favorite f = new Favorite(null, userId, movieId, null);
+
+        Favorite f = new Favorite();
+        f.setUserId(userId);
+        f.setMovieId(movieId);
         favoriteMapper.insert(f);
-        return f;
+        return favoriteMapper.findById(f.getId());
     }
 
     @Override
@@ -44,6 +54,29 @@ public class FavoriteServiceImpl implements FavoriteService {
     public boolean isFavorited(Integer userId, Integer movieId) {
         if (userId == null) return false;
         return favoriteMapper.findByUserAndMovie(userId, movieId) != null;
+    }
+
+    @Override
+    public Favorite findById(Integer id) {
+        return favoriteMapper.findById(id);
+    }
+
+    @Override
+    public List<Favorite> findAll() {
+        return favoriteMapper.findAll();
+    }
+
+    @Override
+    @Transactional
+    public Favorite update(Favorite favorite) {
+        favoriteMapper.update(favorite);
+        return favoriteMapper.findById(favorite.getId());
+    }
+
+    @Override
+    @Transactional
+    public boolean deleteById(Integer id) {
+        return favoriteMapper.deleteById(id) > 0;
     }
 
     @Override

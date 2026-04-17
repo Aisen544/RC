@@ -1,12 +1,19 @@
 package com.lv.rc.controller;
 
 import com.lv.rc.dto.Result;
+import com.lv.rc.security.jwt.JwtAuthUtils;
+import com.lv.rc.service.AdminAuditLogService;
+import com.lv.rc.service.MovieService;
 import com.lv.rc.schedule.CrawlerScheduler;
 import com.lv.rc.service.MoviePosterEnrichService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -24,6 +31,12 @@ public class AdminController {
 
     @Autowired
     private MoviePosterEnrichService moviePosterEnrichService;
+
+    @Autowired
+    private MovieService movieService;
+
+    @Autowired
+    private AdminAuditLogService adminAuditLogService;
 
     /**
      * 手动触发爬虫
@@ -104,6 +117,72 @@ public class AdminController {
             result.put("message", e.getMessage());
             result.put("timestamp", System.currentTimeMillis());
             return Result.error("电影海报补全失败: " + e.getMessage());
+        }
+    }
+
+    /**
+     * 新增影片数量统计（按 movie.created_at）
+     *
+     * 使用方式：
+     * - GET /api/admin/movies/new-count?days=7
+     * - GET /api/admin/movies/new-count?start=2026-04-01&end=2026-04-16
+     */
+    @GetMapping("/movies/new-count")
+    public Result<Map<String, Object>> getNewMovieCount(
+            @RequestParam(required = false) Integer days,
+            @RequestParam(required = false) String start,
+            @RequestParam(required = false) String end,
+            HttpServletRequest request
+    ) {
+        try {
+            Integer adminUserId = JwtAuthUtils.getCurrentUserId();
+            if (adminUserId == null) {
+                return Result.error("未登录");
+            }
+
+            int count;
+            LocalDateTime startAt = null;
+            LocalDateTime endAt = null;
+            Integer usedDays = null;
+
+            if (start != null && end != null) {
+                LocalDate s = LocalDate.parse(start);
+                LocalDate e = LocalDate.parse(end);
+                startAt = s.atStartOfDay();
+                endAt = e.atTime(LocalTime.of(23, 59, 59));
+                count = movieService.countNewMoviesBetween(startAt, endAt);
+            } else {
+                int safeDays = (days == null || days <= 0) ? 7 : days;
+                usedDays = safeDays;
+                startAt = LocalDateTime.now().minusDays(safeDays);
+                count = movieService.countNewMoviesSince(startAt);
+            }
+
+            Map<String, Object> data = new HashMap<>();
+            data.put("count", count);
+            data.put("days", usedDays);
+            data.put("start", startAt);
+            data.put("end", endAt);
+
+            Map<String, Object> meta = new HashMap<>();
+            meta.put("count", count);
+            meta.put("days", usedDays);
+            meta.put("start", startAt);
+            meta.put("end", endAt);
+
+            adminAuditLogService.log(
+                    adminUserId,
+                    "NEW_MOVIES_COUNT",
+                    "MOVIE",
+                    null,
+                    meta,
+                    request.getRemoteAddr()
+            );
+
+            return Result.success(data, "查询成功");
+        } catch (Exception e) {
+            log.error("新增影片数量统计失败", e);
+            return Result.error("新增影片数量统计失败");
         }
     }
 }

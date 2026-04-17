@@ -26,7 +26,7 @@ class Parser:
         Returns:
             List[Dict]: 电影列表
         """
-        soup = BeautifulSoup(html, 'html.parser')
+        soup = BeautifulSoup(html, 'html.parser')  
         movies = []
 
         try:

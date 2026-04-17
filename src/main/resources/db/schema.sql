@@ -19,6 +19,10 @@ CREATE TABLE IF NOT EXISTS `user` (
   `email` VARCHAR(100) UNIQUE COMMENT '邮箱',
   `nickname` VARCHAR(50) COMMENT '昵称',
   `avatar` VARCHAR(255) COMMENT '头像URL',
+  `role` VARCHAR(20) NOT NULL DEFAULT 'USER' COMMENT '角色（ADMIN/USER）',
+  `is_disabled` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否禁用（0启用/1禁用）',
+  `deleted_at` DATETIME DEFAULT NULL COMMENT '删除时间（软删）',
+  `deleted_by` INT DEFAULT NULL COMMENT '删除操作者ID（管理员）',
   `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   INDEX `idx_username` (`username`),
@@ -59,6 +63,8 @@ CREATE TABLE IF NOT EXISTS `rating` (
   `movie_id` INT NOT NULL COMMENT '电影ID',
   `rating` DECIMAL(2,1) NOT NULL COMMENT '评分（0.5-5.0）',
   `timestamp` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '评分时间',
+  `deleted_at` DATETIME DEFAULT NULL COMMENT '删除时间（软删）',
+  `deleted_by` INT DEFAULT NULL COMMENT '删除操作者ID（管理员）',
   UNIQUE KEY `uk_user_movie` (`user_id`, `movie_id`),
   INDEX `idx_user_id` (`user_id`),
   INDEX `idx_movie_id` (`movie_id`),
@@ -73,7 +79,9 @@ CREATE TABLE IF NOT EXISTS `rating` (
 CREATE TABLE IF NOT EXISTS `genre` (
   `id` INT PRIMARY KEY AUTO_INCREMENT COMMENT '类型ID',
   `name` VARCHAR(50) NOT NULL UNIQUE COMMENT '类型名称',
-  `description` VARCHAR(255) COMMENT '类型描述'
+  `description` VARCHAR(255) COMMENT '类型描述',
+  `deleted_at` DATETIME DEFAULT NULL COMMENT '删除时间（软删）',
+  `deleted_by` INT DEFAULT NULL COMMENT '删除操作者ID（管理员）'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='电影类型表';
 
 -- ================================================
@@ -96,7 +104,9 @@ CREATE TABLE IF NOT EXISTS `director` (
   `name` VARCHAR(100) NOT NULL COMMENT '导演姓名',
   `birth_date` DATE COMMENT '出生日期',
   `nationality` VARCHAR(50) COMMENT '国籍',
-  `bio` TEXT COMMENT '简介'
+  `bio` TEXT COMMENT '简介',
+  `deleted_at` DATETIME DEFAULT NULL COMMENT '删除时间（软删）',
+  `deleted_by` INT DEFAULT NULL COMMENT '删除操作者ID（管理员）'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='导演表';
 
 -- ================================================
@@ -108,7 +118,9 @@ CREATE TABLE IF NOT EXISTS `actor` (
   `birth_date` DATE COMMENT '出生日期',
   `nationality` VARCHAR(50) COMMENT '国籍',
   `gender` VARCHAR(10) COMMENT '性别',
-  `bio` TEXT COMMENT '简介'
+  `bio` TEXT COMMENT '简介',
+  `deleted_at` DATETIME DEFAULT NULL COMMENT '删除时间（软删）',
+  `deleted_by` INT DEFAULT NULL COMMENT '删除操作者ID（管理员）'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='演员表';
 
 -- ================================================
@@ -167,3 +179,20 @@ INSERT INTO `genre` (`name`, `description`) VALUES
 -- 表结构创建完成！
 -- 下一步：导入 MovieLens 数据集
 -- ================================================
+
+-- ================================================
+-- 10. 管理员审计日志表
+-- ================================================
+CREATE TABLE IF NOT EXISTS `admin_audit_log` (
+  `id` BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '审计日志ID',
+  `admin_user_id` INT NOT NULL COMMENT '管理员用户ID',
+  `action` VARCHAR(50) NOT NULL COMMENT '动作类型，例如 DELETE_COMMENT / DISABLE_USER / RESET_PASSWORD',
+  `target_type` VARCHAR(50) NOT NULL COMMENT '目标类型，例如 COMMENT / USER / MOVIE',
+  `target_id` BIGINT COMMENT '目标ID',
+  `metadata` TEXT COMMENT '元数据（JSON字符串）',
+  `ip` VARCHAR(64) COMMENT '请求来源IP',
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  INDEX `idx_admin_user_id` (`admin_user_id`),
+  INDEX `idx_action` (`action`),
+  INDEX `idx_created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='管理员审计日志表';

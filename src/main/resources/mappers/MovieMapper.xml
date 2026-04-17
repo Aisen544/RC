@@ -240,4 +240,18 @@
         SELECT COUNT(DISTINCT movie_id) FROM `movie_genre`
     </select>
 
+    <!-- 统计新增电影数量（按 movie.created_at） -->
+    <select id="countNewMoviesSince" resultType="int">
+        SELECT COUNT(*)
+        FROM `movie`
+        WHERE created_at >= #{since}
+    </select>
+
+    <select id="countNewMoviesBetween" resultType="int">
+        SELECT COUNT(*)
+        FROM `movie`
+        WHERE created_at >= #{start}
+          AND created_at &lt;= #{end}
+    </select>
+
 </mapper>

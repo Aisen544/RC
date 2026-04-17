@@ -39,4 +39,10 @@ public class Rating {
      * 评分时间
      */
     private LocalDateTime timestamp;
+
+    /**
+     * 软删字段
+     */
+    private LocalDateTime deletedAt;
+    private Integer deletedBy;
 }

@@ -11,11 +11,13 @@
         <result property="movieId" column="movie_id"/>
         <result property="rating" column="rating"/>
         <result property="timestamp" column="timestamp"/>
+        <result property="deletedAt" column="deleted_at"/>
+        <result property="deletedBy" column="deleted_by"/>
     </resultMap>
 
     <!-- 基础列 -->
     <sql id="Base_Column_List">
-        id, user_id, movie_id, rating, timestamp
+        id, user_id, movie_id, rating, timestamp, deleted_at, deleted_by
     </sql>
 
     <!-- 根据ID查询评分 -->
@@ -24,6 +26,7 @@
         <include refid="Base_Column_List"/>
         FROM `rating`
         WHERE id = #{id}
+          AND deleted_at IS NULL
     </select>
 
     <!-- 查询用户对某部电影的评分 -->
@@ -33,6 +36,7 @@
         FROM `rating`
         WHERE user_id = #{userId}
           AND movie_id = #{movieId}
+          AND deleted_at IS NULL
     </select>
 
     <!-- 插入评分 -->
@@ -52,10 +56,13 @@
     </update>
 
     <!-- 删除评分 -->
-    <delete id="deleteById">
-        DELETE FROM `rating`
+    <update id="deleteById">
+        UPDATE `rating`
+        SET deleted_at = NOW(),
+            deleted_by = NULL
         WHERE id = #{id}
-    </delete>
+          AND deleted_at IS NULL
+    </update>
 
     <!-- 查询某用户的所有评分 -->
     <select id="findByUserId" resultMap="RatingResultMap">
@@ -63,6 +70,7 @@
         <include refid="Base_Column_List"/>
         FROM `rating`
         WHERE user_id = #{userId}
+          AND deleted_at IS NULL
         ORDER BY timestamp DESC
     </select>
 
@@ -72,6 +80,7 @@
         <include refid="Base_Column_List"/>
         FROM `rating`
         WHERE movie_id = #{movieId}
+          AND deleted_at IS NULL
         ORDER BY timestamp DESC
     </select>
 
@@ -80,6 +89,7 @@
         SELECT
         <include refid="Base_Column_List"/>
         FROM `rating`
+        WHERE deleted_at IS NULL
         ORDER BY timestamp DESC
     </select>
 
@@ -87,6 +97,7 @@
     <select id="getAllUserIds" resultType="java.lang.Integer">
         SELECT DISTINCT user_id
         FROM `rating`
+        WHERE deleted_at IS NULL
         ORDER BY user_id
     </select>
 
@@ -96,6 +107,7 @@
         <include refid="Base_Column_List"/>
         FROM `rating`
         WHERE user_id = #{userId}
+          AND deleted_at IS NULL
         ORDER BY rating DESC, timestamp DESC
         LIMIT #{limit}
     </select>
@@ -105,6 +117,7 @@
         SELECT COUNT(*)
         FROM `rating`
         WHERE user_id = #{userId}
+          AND deleted_at IS NULL
     </select>
 
     <!-- 统计电影评分数量 -->
@@ -112,6 +125,7 @@
         SELECT COUNT(*)
         FROM `rating`
         WHERE movie_id = #{movieId}
+          AND deleted_at IS NULL
     </select>
 
     <!-- 计算电影平均评分 -->
@@ -119,6 +133,7 @@
         SELECT AVG(rating)
         FROM `rating`
         WHERE movie_id = #{movieId}
+          AND deleted_at IS NULL
     </select>
 
     <!-- 批量插入评分 -->
@@ -130,5 +145,53 @@
             (#{item.userId}, #{item.movieId}, #{item.rating}, NOW())
         </foreach>
     </insert>
+
+    <select id="findAdminPage" resultMap="RatingResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `rating`
+        <where>
+            <if test="includeDeleted == null or includeDeleted == false">
+                deleted_at IS NULL
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    CAST(user_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(movie_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(rating AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'id'">id</when>
+            <when test="sortBy == 'rating'">rating</when>
+            <when test="sortBy == 'userId'">user_id</when>
+            <when test="sortBy == 'movieId'">movie_id</when>
+            <otherwise>`timestamp`</otherwise>
+        </choose>
+        <choose>
+            <when test="sortOrder == 'asc' or sortOrder == 'ASC'">ASC</when>
+            <otherwise>DESC</otherwise>
+        </choose>
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countAdminPage" resultType="int">
+        SELECT COUNT(*)
+        FROM `rating`
+        <where>
+            <if test="includeDeleted == null or includeDeleted == false">
+                deleted_at IS NULL
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    CAST(user_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(movie_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(rating AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+    </select>
 
 </mapper>

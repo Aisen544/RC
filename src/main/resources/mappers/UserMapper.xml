@@ -12,13 +12,17 @@
         <result property="email" column="email"/>
         <result property="nickname" column="nickname"/>
         <result property="avatar" column="avatar"/>
+        <result property="role" column="role"/>
+        <result property="isDisabled" column="is_disabled"/>
+        <result property="deletedAt" column="deleted_at"/>
+        <result property="deletedBy" column="deleted_by"/>
         <result property="createdAt" column="created_at"/>
         <result property="updatedAt" column="updated_at"/>
     </resultMap>
 
     <!-- 基础列 -->
     <sql id="Base_Column_List">
-        id, username, password, email, nickname, avatar, created_at, updated_at
+        id, username, password, email, nickname, avatar, role, is_disabled, deleted_at, deleted_by, created_at, updated_at
     </sql>
 
     <!-- 根据ID查询用户 -->
@@ -27,6 +31,7 @@
         <include refid="Base_Column_List"/>
         FROM `user`
         WHERE id = #{id}
+          AND deleted_at IS NULL
     </select>
 
     <!-- 根据用户名查询用户 -->
@@ -35,6 +40,7 @@
         <include refid="Base_Column_List"/>
         FROM `user`
         WHERE username = #{username}
+          AND deleted_at IS NULL
     </select>
 
     <!-- 根据邮箱查询用户 -->
@@ -43,14 +49,15 @@
         <include refid="Base_Column_List"/>
         FROM `user`
         WHERE email = #{email}
+          AND deleted_at IS NULL
     </select>
 
     <!-- 插入用户 -->
     <insert id="insert" parameterType="com.lv.rc.entity.User" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO `user`
-        (username, password, email, nickname, avatar, created_at, updated_at)
+        (username, password, email, nickname, avatar, role, is_disabled, created_at, updated_at)
         VALUES
-        (#{username}, #{password}, #{email}, #{nickname}, #{avatar}, NOW(), NOW())
+        (#{username}, #{password}, #{email}, #{nickname}, #{avatar}, #{role}, #{isDisabled}, NOW(), NOW())
     </insert>
 
     <!-- 更新用户 -->
@@ -62,29 +69,93 @@
             <if test="email != null">email = #{email},</if>
             <if test="nickname != null">nickname = #{nickname},</if>
             <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="role != null">role = #{role},</if>
+            <if test="isDisabled != null">is_disabled = #{isDisabled},</if>
             updated_at = NOW()
         </set>
         WHERE id = #{id}
     </update>
 
     <!-- 删除用户 -->
-    <delete id="deleteById">
-        DELETE FROM `user`
+    <update id="deleteById">
+        UPDATE `user`
+        SET deleted_at = NOW(),
+            deleted_by = NULL
         WHERE id = #{id}
-    </delete>
+          AND deleted_at IS NULL
+    </update>
 
     <!-- 查询所有用户 -->
     <select id="findAll" resultMap="UserResultMap">
         SELECT
         <include refid="Base_Column_List"/>
         FROM `user`
+        WHERE deleted_at IS NULL
         ORDER BY created_at DESC
+    </select>
+
+    <!-- 分页查询用户 -->
+    <select id="findPage" resultMap="UserResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `user`
+        WHERE deleted_at IS NULL
+        ORDER BY created_at DESC
+        LIMIT #{size} OFFSET #{offset}
     </select>
 
     <!-- 统计用户总数 -->
     <select id="count" resultType="int">
         SELECT COUNT(*)
         FROM `user`
+        WHERE deleted_at IS NULL
+    </select>
+
+    <select id="findAdminPage" resultMap="UserResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `user`
+        <where>
+            <if test="includeDeleted == null or includeDeleted == false">
+                deleted_at IS NULL
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    username LIKE CONCAT('%', #{keyword}, '%')
+                    OR nickname LIKE CONCAT('%', #{keyword}, '%')
+                    OR email LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'username'">username</when>
+            <when test="sortBy == 'email'">email</when>
+            <when test="sortBy == 'updatedAt'">updated_at</when>
+            <otherwise>created_at</otherwise>
+        </choose>
+        <choose>
+            <when test="sortOrder == 'asc' or sortOrder == 'ASC'">ASC</when>
+            <otherwise>DESC</otherwise>
+        </choose>
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countAdminPage" resultType="int">
+        SELECT COUNT(*)
+        FROM `user`
+        <where>
+            <if test="includeDeleted == null or includeDeleted == false">
+                deleted_at IS NULL
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    username LIKE CONCAT('%', #{keyword}, '%')
+                    OR nickname LIKE CONCAT('%', #{keyword}, '%')
+                    OR email LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
     </select>
 
 </mapper>

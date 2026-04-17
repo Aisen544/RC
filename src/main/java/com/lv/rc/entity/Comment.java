@@ -20,6 +20,10 @@ public class Comment {
     private String content;
     private LocalDateTime createdAt;
 
+    /** 软删字段 */
+    private LocalDateTime deletedAt;
+    private Integer deletedBy;
+
     /** 展示用：用户昵称（联表） */
     private String userNickname;
 }

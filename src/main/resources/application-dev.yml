@@ -1,0 +1,17 @@
+# 本地调试：打印 SQL 与更详细应用日志。启动示例：-Dspring.profiles.active=dev
+spring:
+  jpa:
+    show-sql: true
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: true
+    lazy-loading-enabled: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+logging:
+  level:
+    com.lv.rc: DEBUG
+    org.springframework.data.neo4j: DEBUG
+    org.springframework.data.redis: DEBUG

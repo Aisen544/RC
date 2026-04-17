@@ -10,6 +10,10 @@ public interface CommentService {
 
     boolean delete(Long commentId, Integer userId);
 
+    Comment findById(Long commentId);
+
+    boolean adminDelete(Long commentId, Integer adminUserId);
+
     List<Comment> findByMovieId(Integer movieId);
 
     int countByMovieId(Integer movieId);

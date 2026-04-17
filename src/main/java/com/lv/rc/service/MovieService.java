@@ -87,6 +87,16 @@ public interface MovieService {
     List<Movie> findMoviesCrawledSince(LocalDateTime since);
 
     /**
+     * 统计指定时间后新增的电影数量（按 movie.created_at）
+     */
+    int countNewMoviesSince(LocalDateTime since);
+
+    /**
+     * 统计区间内新增的电影数量（按 movie.created_at）
+     */
+    int countNewMoviesBetween(LocalDateTime start, LocalDateTime end);
+
+    /**
      * 查询评分最高的新电影
      */
     List<Movie> findPopularNewMovies(int limit);

@@ -137,4 +137,14 @@ public interface MovieMapper {
      * 至少有一条类型关联的电影数量
      */
     int countMoviesWithGenres();
+
+    /**
+     * 统计指定时间后新增的电影数量（按 movie.created_at）
+     */
+    int countNewMoviesSince(@Param("since") LocalDateTime since);
+
+    /**
+     * 统计区间内新增的电影数量（按 movie.created_at）
+     */
+    int countNewMoviesBetween(@Param("start") LocalDateTime start, @Param("end") LocalDateTime end);
 }

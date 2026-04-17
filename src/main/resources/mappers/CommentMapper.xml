@@ -9,6 +9,8 @@
         <result property="movieId" column="movie_id"/>
         <result property="content" column="content"/>
         <result property="createdAt" column="created_at"/>
+        <result property="deletedAt" column="deleted_at"/>
+        <result property="deletedBy" column="deleted_by"/>
         <result property="userNickname" column="user_nickname"/>
     </resultMap>
 
@@ -17,32 +19,54 @@
         VALUES (#{userId}, #{movieId}, #{content}, NOW())
     </insert>
 
-    <delete id="deleteById">
-        DELETE FROM `movie_comment` WHERE id = #{id}
-    </delete>
+    <update id="deleteById">
+        UPDATE `movie_comment`
+        SET deleted_at = NOW(),
+            deleted_by = NULL
+        WHERE id = #{id}
+          AND deleted_at IS NULL
+    </update>
 
-    <delete id="deleteByIdAndUserId">
-        DELETE FROM `movie_comment` WHERE id = #{id} AND user_id = #{userId}
-    </delete>
+    <update id="deleteByIdAndUserId">
+        UPDATE `movie_comment`
+        SET deleted_at = NOW(),
+            deleted_by = #{userId}
+        WHERE id = #{id}
+          AND user_id = #{userId}
+          AND deleted_at IS NULL
+    </update>
+
+    <update id="softDeleteByIdForAdmin">
+        UPDATE `movie_comment`
+        SET deleted_at = NOW(),
+            deleted_by = #{adminId}
+        WHERE id = #{id}
+          AND deleted_at IS NULL
+    </update>
 
     <select id="findById" resultMap="CommentResultMap">
-        SELECT c.id, c.user_id, c.movie_id, c.content, c.created_at,
+        SELECT c.id, c.user_id, c.movie_id, c.content, c.created_at, c.deleted_at, c.deleted_by,
                COALESCE(u.nickname, u.username) AS user_nickname
         FROM `movie_comment` c
         LEFT JOIN `user` u ON c.user_id = u.id
         WHERE c.id = #{id}
+          AND c.deleted_at IS NULL
     </select>
 
     <select id="findByMovieId" resultMap="CommentResultMap">
-        SELECT c.id, c.user_id, c.movie_id, c.content, c.created_at,
+        SELECT c.id, c.user_id, c.movie_id, c.content, c.created_at, c.deleted_at, c.deleted_by,
                COALESCE(u.nickname, u.username) AS user_nickname
         FROM `movie_comment` c
         LEFT JOIN `user` u ON c.user_id = u.id
         WHERE c.movie_id = #{movieId}
+          AND c.deleted_at IS NULL
         ORDER BY c.created_at DESC
     </select>
 
     <select id="countByMovieId" resultType="int">
-        SELECT COUNT(*) FROM `movie_comment` WHERE movie_id = #{movieId}
+        SELECT COUNT(*)
+        FROM `movie_comment`
+        WHERE movie_id = #{movieId}
+          AND deleted_at IS NULL
     </select>
 </mapper>

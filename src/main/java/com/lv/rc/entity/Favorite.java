@@ -18,4 +18,6 @@ public class Favorite {
     private Integer userId;
     private Integer movieId;
     private LocalDateTime createdAt;
+    private LocalDateTime deletedAt;
+    private Integer deletedBy;
 }

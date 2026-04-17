@@ -8,40 +8,146 @@
         <result property="userId" column="user_id"/>
         <result property="movieId" column="movie_id"/>
         <result property="createdAt" column="created_at"/>
+        <result property="deletedAt" column="deleted_at"/>
+        <result property="deletedBy" column="deleted_by"/>
     </resultMap>
 
-    <sql id="Base_Column_List">id, user_id, movie_id, created_at</sql>
+    <sql id="Base_Column_List">id, user_id, movie_id, created_at, deleted_at, deleted_by</sql>
 
     <insert id="insert" parameterType="com.lv.rc.entity.Favorite" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO `user_favorite` (user_id, movie_id, created_at)
         VALUES (#{userId}, #{movieId}, NOW())
     </insert>
 
-    <delete id="deleteByUserAndMovie">
-        DELETE FROM `user_favorite`
-        WHERE user_id = #{userId} AND movie_id = #{movieId}
-    </delete>
+    <update id="update">
+        UPDATE `user_favorite`
+        SET user_id = #{userId},
+            movie_id = #{movieId},
+            deleted_at = NULL,
+            deleted_by = NULL
+        WHERE id = #{id}
+    </update>
+
+    <update id="deleteById">
+        UPDATE `user_favorite`
+        SET deleted_at = NOW(),
+            deleted_by = NULL
+        WHERE id = #{id}
+          AND deleted_at IS NULL
+    </update>
+
+    <update id="deleteByUserAndMovie">
+        UPDATE `user_favorite`
+        SET deleted_at = NOW(),
+            deleted_by = NULL
+        WHERE user_id = #{userId}
+          AND movie_id = #{movieId}
+          AND deleted_at IS NULL
+    </update>
+
+    <update id="restoreByUserAndMovie">
+        UPDATE `user_favorite`
+        SET deleted_at = NULL,
+            deleted_by = NULL,
+            created_at = NOW()
+        WHERE user_id = #{userId}
+          AND movie_id = #{movieId}
+          AND deleted_at IS NOT NULL
+    </update>
+
+    <select id="findById" resultMap="FavoriteResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `user_favorite`
+        WHERE id = #{id}
+          AND deleted_at IS NULL
+    </select>
 
     <select id="findByUserAndMovie" resultMap="FavoriteResultMap">
         SELECT <include refid="Base_Column_List"/>
         FROM `user_favorite`
-        WHERE user_id = #{userId} AND movie_id = #{movieId}
+        WHERE user_id = #{userId}
+          AND movie_id = #{movieId}
+          AND deleted_at IS NULL
+    </select>
+
+    <select id="findByUserAndMovieIncludeDeleted" resultMap="FavoriteResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `user_favorite`
+        WHERE user_id = #{userId}
+          AND movie_id = #{movieId}
+        LIMIT 1
+    </select>
+
+    <select id="findAll" resultMap="FavoriteResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `user_favorite`
+        WHERE deleted_at IS NULL
+        ORDER BY created_at DESC
     </select>
 
     <select id="findByUserId" resultMap="FavoriteResultMap">
         SELECT <include refid="Base_Column_List"/>
         FROM `user_favorite`
         WHERE user_id = #{userId}
+          AND deleted_at IS NULL
         ORDER BY created_at DESC
     </select>
 
     <select id="findMovieIdsByUserId" resultType="java.lang.Integer">
         SELECT movie_id FROM `user_favorite`
         WHERE user_id = #{userId}
+          AND deleted_at IS NULL
         ORDER BY created_at DESC
     </select>
 
     <select id="countByMovieId" resultType="int">
-        SELECT COUNT(*) FROM `user_favorite` WHERE movie_id = #{movieId}
+        SELECT COUNT(*)
+        FROM `user_favorite`
+        WHERE movie_id = #{movieId}
+          AND deleted_at IS NULL
+    </select>
+
+    <select id="findAdminPage" resultMap="FavoriteResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `user_favorite`
+        <where>
+            <if test="includeDeleted == null or includeDeleted == false">
+                deleted_at IS NULL
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    CAST(user_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(movie_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'id'">id</when>
+            <when test="sortBy == 'userId'">user_id</when>
+            <when test="sortBy == 'movieId'">movie_id</when>
+            <otherwise>created_at</otherwise>
+        </choose>
+        <choose>
+            <when test="sortOrder == 'asc' or sortOrder == 'ASC'">ASC</when>
+            <otherwise>DESC</otherwise>
+        </choose>
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countAdminPage" resultType="int">
+        SELECT COUNT(*)
+        FROM `user_favorite`
+        <where>
+            <if test="includeDeleted == null or includeDeleted == false">
+                deleted_at IS NULL
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    CAST(user_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(movie_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
     </select>
 </mapper>

@@ -20,7 +20,7 @@ DB_CONFIG = {
     "neo4j": {
         "uri": "bolt://localhost:7687",
         "user": "neo4j",
-        "password": "anq35426"
+        "password": "Anq@16731"
     }
 }
 
@@ -62,8 +62,8 @@ USER_AGENTS = [
 
 # 调度配置
 SCHEDULE_CONFIG = {
-    "daily_time": "4:00",  # 每天晚上4点爬取
-    "interval_hours": 2    # 或每2小时爬取一次
+    "daily_time": "4:00",  # 每天凌晨4点爬取
+    "interval_hours": 1    # 或每1小时爬取一次
 }
 
 # 日志配置
