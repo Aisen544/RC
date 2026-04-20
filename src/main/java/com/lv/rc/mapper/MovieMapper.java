@@ -147,4 +147,21 @@ public interface MovieMapper {
      * 统计区间内新增的电影数量（按 movie.created_at）
      */
     int countNewMoviesBetween(@Param("start") LocalDateTime start, @Param("end") LocalDateTime end);
+
+    /**
+     * 管理端分页列表
+     */
+    List<Movie> findAdminPage(
+            @Param("offset") int offset,
+            @Param("size") int size,
+            @Param("keyword") String keyword,
+            @Param("source") String source,
+            @Param("sortBy") String sortBy,
+            @Param("sortOrder") String sortOrder
+    );
+
+    int countAdminPage(
+            @Param("keyword") String keyword,
+            @Param("source") String source
+    );
 }

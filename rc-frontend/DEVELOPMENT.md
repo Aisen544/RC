@@ -1,7 +1,15 @@
 # 前端开发进度文档
 
+## 最近同步（2026-04-17）
+
+- **管理后台**：`/admin/**` 路由与 `stores/admin.js`、`api/admin.js` 已落地；管理端与前台会话分离（`adminToken` / `token`）。
+- **业务页**：用户管理、**影片管理**（`MovieManagement.vue`，对接 `GET/POST/PUT/DELETE /api/admin/movies`）、类型/导演/演员、评分、收藏、评论管理等。
+- **通用能力**：`composables/useAdminPagedList.js` 分页与越界回退；`utils/adminFormat.js` 时间展示等。
+
+历史记录见下文「已完成功能」各节。
+
 ## 开发时间
-2026-02-25
+2026-02-25（首版）；持续迭代至 2026-04
 
 ## 已完成功能
 
@@ -13,14 +21,16 @@
 ### 2. 项目结构 ✅
 ```
 src/
-├── api/              # API 接口封装（7个模块）
-│   ├── index.js      # Axios 实例与拦截器
-│   ├── admin.js      # 管理员接口
+├── api/              # API 接口封装
+│   ├── index.js      # Axios 实例与拦截器（用户 token / 管理端 adminToken 分流）
+│   ├── admin.js      # 管理后台接口（/api/admin/**、影片写操作 /api/admin/movies）
 │   ├── graph.js      # 知识图谱接口
-│   ├── movie.js      # 电影接口
+│   ├── movie.js      # 电影接口（前台）
 │   ├── rating.js     # 评分接口
 │   ├── recommendation.js  # 推荐接口
 │   └── user.js       # 用户接口
+├── composables/      # 组合式函数
+│   └── useAdminPagedList.js  # 管理端列表分页与越界回退
 ├── assets/           # 静态资源
 │   └── styles/
 │       └── index.css # 全局样式
@@ -30,13 +40,16 @@ src/
 │   ├── RatingDisplay.vue  # 评分展示
 │   └── RatingInput.vue    # 评分输入
 ├── router/           # 路由配置
-│   └── index.js      # 路由定义与守卫
+│   └── index.js      # 路由定义与守卫（含 requiresAdmin）
 ├── stores/           # Pinia 状态管理
 │   ├── app.js        # 应用状态
 │   ├── movie.js      # 电影状态
-│   └── user.js       # 用户状态
+│   ├── user.js       # 用户状态
+│   └── admin.js      # 管理员会话（adminToken）
 ├── utils/            # 工具函数
+│   └── adminFormat.js   # 管理页时间格式化等
 ├── views/            # 页面组件
+│   ├── admin/        # 管理后台（AdminLayout、各 *Management.vue）
 │   ├── Home.vue      # 首页
 │   ├── Login.vue     # 登录页
 │   ├── Register.vue  # 注册页
@@ -59,7 +72,7 @@ src/
 
 #### 3.2 路由系统
 - 7个路由配置（首页、详情、登录、注册、搜索、个人中心、404）
-- 路由守卫（登录验证）
+- 路由守卫（登录验证；`requiresAuth` 前 `userStore.restoreUser()` 恢复本地会话）
 - 动态页面标题
 - 路由重定向
 
@@ -114,7 +127,15 @@ src/
 - 评分接口（提交、查询、用户评分列表、评分统计）
 - 推荐接口（个性化推荐）
 - 知识图谱接口（关系查询）
-- 管理员接口（管理功能）
+- **管理后台接口**（`admin.js`）：管理员登录、`/api/admin/users`、实体 CRUD、`/api/admin/comments`、`/api/admin/movies`（列表与写操作）等
+
+#### 3.10 管理后台（管理员）✅
+- 路由：`/admin/login`、`/admin`（子路由：dashboard、users、**movies**、genres、directors、actors、comments、ratings、favorites）
+- 布局：`AdminLayout.vue` 侧栏分组导航；`meta.requiresAdmin` + `beforeEach` 校验 `adminToken`
+- 影片管理：`MovieManagement.vue` 对接 `GET/POST/PUT/DELETE /api/admin/movies`（分页、关键词、来源、排序；新建/编辑表单字段与后端校验一致）
+- 会话校验：`adminStore.ensureValidSession()` + `/api/admin/me`；`/api/admin/**` 返回 401 时自动清理 `adminToken` 并回跳登录
+- 列表统一：`UserManagement.vue` 已迁移到 `useAdminPagedList` + `adminFormat`；`movies/users/comments` 复用 `adminListParams` 与 `useAdminListState`（筛选/分页状态持久化、失败重试）
+- 性能预埋：`vite.config.js` 增加 `manualChunks`（`vue-core` / `element-plus` / `vendor`）与 `chunkSizeWarningLimit`，减少单包耦合
 
 ### 4. UI/UX 设计 ✅
 - 现代化界面设计
@@ -129,13 +150,12 @@ src/
 ## 待开发功能
 
 ### 依赖说明
-- **收藏、评论**：需后端先提供表结构与 API（如 user_favorite、movie_comment），再开发前端。
+- **收藏、评论（用户侧）**：若已具备表与 API，可继续打磨详情页交互、列表与空态；管理端已有收藏/评论管理页。
 - **搜索建议、高级筛选**：可先做前端联想与筛选，后端建议接口为可选。
 
 ### 高优先级
-- [ ] 系统测试与主流程验证（与项目交付里程碑一致）
-- [ ] 电影收藏功能（依赖：后端收藏表与 API）
-- [ ] 评论功能（依赖：后端评论表与 API）
+- [x] 系统测试与主流程验证（构建级验证见仓库 `docs/SYSTEM_TEST_REPORT.md`；手工清单见 `docs/SMOKE_TESTS.md`）
+- [x] 用户侧收藏/评论体验与边界场景（路由守卫恢复登录态、`MovieDetail` 删除评论确认、避免与 axios 拦截器重复报错）
 
 ### 中优先级
 - [ ] 搜索建议 / 高级筛选（可选后端建议接口）
@@ -199,9 +219,9 @@ const movies = await movieStore.fetchPopularMovies(10)
 
 ## 注意事项
 1. 后端 API 需要运行在 http://localhost:8080
-2. 用户 token 存储在 localStorage
+2. 用户 token 存储在 `localStorage.token`；**管理员** token 存储在 `localStorage.adminToken`（勿混用）
 3. 所有 API 请求已统一处理错误
-4. 路由守卫保护需要登录的页面
+4. 路由守卫保护需要登录的页面；`/admin/**`（除登录页）需管理员已登录
 
 ## 开发命令
 ```bash
@@ -220,6 +240,6 @@ npm run preview
 
 ---
 
-**文档版本**: v1.2  
-**更新时间**: 2026-03-08  
-**说明**: 与 PROJECT_TODO 及当前代码同步；搜索功能已标记为已完成，待开发项已按依赖与优先级整理。
+**文档版本**: v1.5  
+**更新时间**: 2026-04-17  
+**说明**: 已同步管理后台稳态优化（鉴权闭环、通用分页格式化、列表状态持久化与重试）并与根目录计划文档对齐。

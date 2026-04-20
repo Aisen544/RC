@@ -13,6 +13,17 @@ from config import DOUBAN_CONFIG, USER_AGENTS
 from utils.logger import Logger
 
 
+def _parse_retry_after_seconds(response) -> int:
+    """解析 Retry-After（秒），无效时返回默认值。"""
+    ra = response.headers.get("Retry-After")
+    if not ra:
+        return 15
+    try:
+        return min(max(int(ra), 5), 120)
+    except ValueError:
+        return 15
+
+
 class Requester:
     """HTTP请求类"""
 
@@ -20,6 +31,13 @@ class Requester:
         self.logger = Logger.get_logger("requester")
         self.session = requests.Session()
         self.last_request_time = 0
+        self.proxies = None
+        p = DOUBAN_CONFIG.get("proxies")
+        if isinstance(p, dict) and p:
+            self.proxies = p
+        elif isinstance(p, str) and p.strip():
+            u = p.strip()
+            self.proxies = {"http": u, "https": u}
 
     def get_random_user_agent(self) -> str:
         """获取随机User-Agent"""
@@ -93,14 +111,17 @@ class Requester:
                 self.logger.debug(f"请求尝试 {attempt + 1}/{retry + 1}")
                 
                 start_time = time.time()
-                response = self.session.request(
+                req_kw = dict(
                     method=method,
                     url=url,
                     params=params,
                     data=data,
                     headers=request_headers,
-                    timeout=timeout
+                    timeout=timeout,
                 )
+                if self.proxies:
+                    req_kw["proxies"] = self.proxies
+                response = self.session.request(**req_kw)
                 elapsed = time.time() - start_time
                 
                 self.logger.info(f"响应状态码: {response.status_code}, 耗时: {elapsed:.2f}秒")
@@ -120,8 +141,14 @@ class Requester:
                     self.logger.warning("可能原因: 1.URL已变更 2.页面已删除")
                     return None
                 elif response.status_code == 429:
-                    self.logger.warning(f"请求过于频繁 (429 Too Many Requests): {url}")
-                    time.sleep(10)
+                    wait = _parse_retry_after_seconds(response)
+                    self.logger.warning(
+                        f"请求过于频繁 (429 Too Many Requests): {url}，等待 {wait}s 后重试（第 {attempt + 1} 次）"
+                    )
+                    time.sleep(wait)
+                    if attempt < retry:
+                        continue
+                    return None
                 else:
                     self.logger.warning(f"请求失败，状态码: {response.status_code}")
                     self.logger.debug(f"响应内容: {response.text[:500]}")

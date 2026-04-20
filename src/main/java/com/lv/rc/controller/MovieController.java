@@ -223,6 +223,8 @@ public class MovieController {
         try {
             Movie created = movieService.create(movie);
             return Result.success(created, "创建成功");
+        } catch (IllegalArgumentException e) {
+            return Result.error(e.getMessage());
         } catch (Exception e) {
             log.error("创建电影失败", e);
             return Result.error("创建失败");
@@ -239,6 +241,8 @@ public class MovieController {
             movie.setId(id);
             Movie updated = movieService.update(movie);
             return Result.success(updated, "更新成功");
+        } catch (IllegalArgumentException e) {
+            return Result.error(e.getMessage());
         } catch (Exception e) {
             log.error("更新电影失败", e);
             return Result.error("更新失败");

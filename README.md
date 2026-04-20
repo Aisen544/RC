@@ -10,6 +10,7 @@
 - **知识图谱增强**：在 MySQL 中维护导演/演员/类型关联，在线推荐按关系加权扩展候选；Neo4j 用于图数据导入与统计，与关系库双存储
 - **实时新片推荐**：爬取豆瓣等新片入库，按近时间窗口与用户偏好匹配
 - **混合推荐策略**：**ItemCF + 知识图谱式推荐 + 新片推荐** 三路融合（默认权重见 `application.yml` 中 `rc.recommendation.*.weight`）
+- **管理后台（Vue + Spring Security JWT）**：管理员登录后使用 `adminToken` 调用 `/api/admin/**`；支持用户管理、类型/导演/演员/评分/收藏 CRUD、评论列表与软删、**影片管理端分页列表与创建/更新/删除**（`AdminMovieController`）；Swagger 支持 Bearer 鉴权
 
 ## 技术栈
 
@@ -198,6 +199,18 @@ mysql -u root -p123456 rc_movie < src/main/resources/db/add_directors_actors.sql
 - `GET /api/movies/latest?limit=10` - 获取最新电影
 - `GET /api/movies/new?limit=10` - 获取新上映电影（爬虫数据）
 - `GET /api/movies/stats` - 获取电影统计信息
+- `POST /api/movies`、`PUT /api/movies/{id}`、`DELETE /api/movies/{id}` - 电影写操作（**需 ROLE_ADMIN + JWT**；管理端 UI 优先走下方 `/api/admin/movies`）
+
+### 管理后台（`/api/admin/**`，ROLE_ADMIN）
+
+- `POST /api/admin/login` - 管理员登录，返回 JWT（需账号 `role=ADMIN`）
+- `GET /api/admin/me` - 当前管理员信息
+- `GET /api/admin/users` - 用户分页（禁用/启用/重置密码等见控制器）
+- `GET/POST/PUT/DELETE /api/admin/genres|directors|actors|ratings|favorites` - 实体管理（软删）
+- `GET /api/admin/comments` - 评论分页列表；`DELETE /api/admin/comments/{id}` - 评论软删
+- `GET /api/admin/movies` - **影片管理端分页列表**（`keyword`、`source`、`sortBy`、`sortOrder`）
+- `POST/PUT/DELETE /api/admin/movies` - **影片创建/更新/删除**（与前台 `/api/movies` 写接口二选一；前端管理页统一使用本组）
+- `GET /api/admin/movies/new-count` - 新增影片数量统计；`POST /api/admin/crawler/trigger` 等运营接口见 `AdminController`
 
 ### 用户相关
 
@@ -256,7 +269,8 @@ mysql -u root -p123456 rc_movie < src/main/resources/db/add_directors_actors.sql
 - [x] 知识图谱测试通过
 
 待办任务（随迭代更新，详见 [PROJECT_TODO.md](PROJECT_TODO.md)）：
-- [ ] 收藏/评论等扩展功能与系统测试深化
+- [x] 系统测试与交付文档（[docs/SYSTEM_TEST_REPORT.md](docs/SYSTEM_TEST_REPORT.md)、[docs/SMOKE_TESTS.md](docs/SMOKE_TESTS.md)）
+- [ ] 可选：暗色模式、性能优化、运营看板、审计日志查询页等
 
 详细开发日志请参考：[PROJECT_TODO.md](PROJECT_TODO.md)
 
@@ -283,9 +297,9 @@ mysql -u root -p123456 rc_movie < src/main/resources/db/add_directors_actors.sql
 
 ### 4. 新片推荐（New Movie Recommendation）
 
-- 实时爬取豆瓣新片
-- 基于用户历史偏好匹配
-- 知识图谱关系推荐
+- 最近窗口内爬取的新片（`source=crawler`）按导演/演员/类型与用户高评分影片偏好匹配
+- 窗口内无新片或匹配分为空时，**融合全库热门中与偏好相近的历史影片**作为补充，再回退至热门新片冷启动（见 `NewMovieRecommendation`）
+- 与 ItemCF、知识图谱三路结果在 `RecommendationServiceImpl` 中加权融合
 
 ## 性能指标（目标/经验值，正式指标需离线或在线实验测定）
 
@@ -310,9 +324,9 @@ MIT License
 
 ---
 
-**最后更新时间**：2026-04-06
-**项目版本**：v3.0
-**项目状态**：混合推荐（ItemCF + 知识图谱 + 新片）与文档已与源码对齐
+**最后更新时间**：2026-04-17
+**项目版本**：v3.1
+**项目状态**：混合推荐与管理后台（含影片/评论等管理端页面）与当前源码对齐
 
 ## 答辩演示建议路径
 

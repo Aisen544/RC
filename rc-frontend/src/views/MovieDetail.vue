@@ -265,7 +265,7 @@ import { useUserStore } from '@/stores/user'
 import { useMovieStore } from '@/stores/movie'
 import { ratingApi } from '@/api/rating'
 import { movieApi } from '@/api/movie'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { ArrowLeft, Picture, Star, StarFilled, Edit } from '@element-plus/icons-vue'
 import RatingDisplay from '@/components/RatingDisplay.vue'
 import { addRecentMovie } from '@/utils/recentMovies'
@@ -383,7 +383,7 @@ const toggleFavorite = async () => {
       ElMessage.success('收藏成功')
     }
   } catch (e) {
-    ElMessage.error(isFavorited.value ? '取消收藏失败' : '收藏失败')
+    // 错误提示由 axios 响应拦截器统一展示
   } finally {
     favoriting.value = false
   }
@@ -416,8 +416,8 @@ const submitComment = async () => {
     ElMessage.success('评论成功')
     commentContent.value = ''
     await loadComments()
-  } catch (e) {
-    ElMessage.error('评论失败')
+  } catch {
+    // 拦截器已提示
   } finally {
     submittingComment.value = false
   }
@@ -426,11 +426,17 @@ const submitComment = async () => {
 const deleteComment = async (commentId) => {
   if (!userStore.userId) return
   try {
+    await ElMessageBox.confirm('确定删除这条评论吗？', '删除评论', {
+      type: 'warning',
+      confirmButtonText: '删除',
+      cancelButtonText: '取消'
+    })
     await commentApi.delete(commentId, userStore.userId)
     ElMessage.success('已删除')
     await loadComments()
   } catch (e) {
-    ElMessage.error('删除失败')
+    if (e === 'cancel' || e === 'close') return
+    // 删除失败时拦截器已提示
   }
 }
 

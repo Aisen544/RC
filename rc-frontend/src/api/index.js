@@ -6,10 +6,15 @@ const request = axios.create({
   timeout: 10000
 })
 
-// 请求拦截器
+// 请求拦截器：管理端接口使用 adminToken，其余使用用户 token，避免两套会话互相覆盖
 request.interceptors.request.use(
   config => {
-    const token = localStorage.getItem('token')
+    const url = config.url || ''
+    const isAdminApi =
+      url.startsWith('/api/admin') && !url.startsWith('/api/admin/login')
+    const token = isAdminApi
+      ? localStorage.getItem('adminToken')
+      : localStorage.getItem('token')
     if (token) {
       config.headers.Authorization = `Bearer ${token}`
     }
@@ -34,6 +39,21 @@ request.interceptors.response.use(
     }
   },
   error => {
+    const status = error?.response?.status
+    const url = error?.config?.url || ''
+    const isAdminApi =
+      typeof url === 'string' &&
+      url.startsWith('/api/admin') &&
+      !url.startsWith('/api/admin/login')
+    if (status === 401 && isAdminApi) {
+      localStorage.removeItem('adminToken')
+      localStorage.removeItem('adminUserInfo')
+      if (window.location.pathname.startsWith('/admin')) {
+        const red = encodeURIComponent(window.location.pathname + window.location.search)
+        window.location.href = `/admin/login?redirect=${red}`
+        return Promise.reject(error)
+      }
+    }
     ElMessage.error(error.message || '网络错误')
     return Promise.reject(error)
   }

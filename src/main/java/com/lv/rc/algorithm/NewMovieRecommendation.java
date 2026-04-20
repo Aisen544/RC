@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 
 /**
  * 新片推荐算法
- * 基于用户历史偏好（导演、演员、类型）匹配新片
+ * 基于用户历史偏好（导演、演员、类型）匹配新片；当新片窗口内无匹配或无数据时，融合全库热门中与偏好相近的历史影片。
  */
 @Slf4j
 @Component
@@ -64,46 +64,98 @@ public class NewMovieRecommendation {
      * @return 推荐电影列表
      */
     public List<Map.Entry<Integer, Double>> recommend(Integer userId, int topN) {
-        log.info("为用户 {} 进行新片推荐", userId);
+        log.info("为用户 {} 进行新片推荐（含历史偏好融合）", userId);
 
-        // 1. 提取用户偏好
+        Set<Integer> ratedMovieIds = ratingService.findByUserId(userId).stream()
+            .map(Rating::getMovieId)
+            .collect(Collectors.toSet());
+
         UserPreferences preferences = extractUserPreferences(userId);
 
-        if (preferences.preferredDirectors.isEmpty() &&
-            preferences.preferredActors.isEmpty() &&
-            preferences.preferredGenres.isEmpty()) {
+        if (isPreferenceEmpty(preferences)) {
             log.warn("用户 {} 没有历史偏好数据，返回热门新片", userId);
             return recommendPopularNewMovies(topN);
         }
 
-        // 2. 获取最近30天内爬取的新片
         LocalDateTime since = LocalDateTime.now().minusDays(30);
         List<Movie> newMovies = movieService.findMoviesCrawledSince(since);
 
         if (newMovies.isEmpty()) {
-            log.warn("最近30天没有新片数据，返回热门新片");
+            log.warn("最近30天没有新片数据，尝试历史偏好融合");
+            List<Map.Entry<Integer, Double>> historical = recommendHistoricalByPreferences(preferences, topN, ratedMovieIds);
+            if (!historical.isEmpty()) {
+                return historical;
+            }
             return recommendPopularNewMovies(topN);
         }
 
-        log.info("找到 {} 部新片", newMovies.size());
+        log.info("找到 {} 部新片候选", newMovies.size());
 
-        // 3. 计算每部新片的匹配分数
         Map<Integer, Double> movieScores = new HashMap<>();
         for (Movie movie : newMovies) {
+            if (ratedMovieIds.contains(movie.getId())) {
+                continue;
+            }
             double score = calculateMatchScore(preferences, movie);
             if (score > 0) {
                 movieScores.put(movie.getId(), score);
             }
         }
 
-        // 4. 按分数排序
-        List<Map.Entry<Integer, Double>> recommendations = movieScores.entrySet().stream()
+        if (!movieScores.isEmpty()) {
+            List<Map.Entry<Integer, Double>> recommendations = movieScores.entrySet().stream()
+                .sorted((a, b) -> Double.compare(b.getValue(), a.getValue()))
+                .limit(Math.min(topN, maxRecommendations))
+                .collect(Collectors.toList());
+            log.info("新片匹配完成，为用户 {} 输出 {} 部", userId, recommendations.size());
+            return recommendations;
+        }
+
+        log.info("新片候选无有效匹配分，尝试历史库偏好融合");
+        List<Map.Entry<Integer, Double>> historical = recommendHistoricalByPreferences(preferences, topN, ratedMovieIds);
+        if (!historical.isEmpty()) {
+            return historical;
+        }
+
+        return recommendPopularNewMovies(topN);
+    }
+
+    private static boolean isPreferenceEmpty(UserPreferences p) {
+        return p.preferredDirectors.isEmpty()
+            && p.preferredActors.isEmpty()
+            && p.preferredGenres.isEmpty();
+    }
+
+    /**
+     * 从全库热门候选中选取与用户偏好匹配的历史影片（用于与新片推荐衔接融合）。
+     */
+    private List<Map.Entry<Integer, Double>> recommendHistoricalByPreferences(
+        UserPreferences preferences,
+        int topN,
+        Set<Integer> excludeIds
+    ) {
+        int poolSize = Math.max(100, topN * 15);
+        List<Movie> shallow = movieService.findPopularMovies(poolSize);
+        if (shallow.isEmpty()) {
+            return Collections.emptyList();
+        }
+        List<Integer> ids = shallow.stream()
+            .map(Movie::getId)
+            .filter(id -> !excludeIds.contains(id))
+            .collect(Collectors.toList());
+        List<Movie> pool = movieService.findByIds(ids);
+        Map<Integer, Double> scores = new HashMap<>();
+        for (Movie movie : pool) {
+            double score = calculateMatchScore(preferences, movie);
+            if (score > 0) {
+                scores.put(movie.getId(), score);
+            }
+        }
+        return scores.entrySet().stream()
             .sorted((a, b) -> Double.compare(b.getValue(), a.getValue()))
             .limit(Math.min(topN, maxRecommendations))
+            .map(e -> new AbstractMap.SimpleEntry<>(e.getKey(), e.getValue()))
             .collect(Collectors.toList());
-
-        log.info("新片推荐完成，为用户 {} 推荐了 {} 部新片", userId, recommendations.size());
-        return recommendations;
     }
 
     /**

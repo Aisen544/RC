@@ -46,6 +46,7 @@ const loadFavorites = async () => {
   } catch (error) {
     console.error('加载收藏失败:', error)
     list.value = []
+    // 错误提示由 axios 拦截器统一处理
   } finally {
     loading.value = false
   }

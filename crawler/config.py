@@ -33,7 +33,9 @@ DOUBAN_CONFIG = {
     "detail_url_template": "/subject/{}/",
     "request_delay": 2,  # 请求延迟（秒）
     "max_retry": 3,      # 最大重试次数
-    "timeout": 10        # 请求超时（秒）
+    "timeout": 10,       # 请求超时（秒）
+    # 可选 HTTP/HTTPS 代理，例如 Clash: http://127.0.0.1:7890；也可设置环境变量 DOUBAN_HTTP_PROXY
+    "proxies": (os.environ.get("DOUBAN_HTTP_PROXY") or "").strip() or None,
 }
 
 # TMDB API 配置（备用数据源）

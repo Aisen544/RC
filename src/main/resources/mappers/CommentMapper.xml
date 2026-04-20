@@ -69,4 +69,62 @@
         WHERE movie_id = #{movieId}
           AND deleted_at IS NULL
     </select>
+
+    <select id="findAdminPage" resultMap="CommentResultMap">
+        SELECT c.id, c.user_id, c.movie_id, c.content, c.created_at, c.deleted_at, c.deleted_by,
+               COALESCE(u.nickname, u.username) AS user_nickname
+        FROM `movie_comment` c
+        LEFT JOIN `user` u ON c.user_id = u.id
+        <where>
+            <if test="includeDeleted == null or includeDeleted == false">
+                c.deleted_at IS NULL
+            </if>
+            <if test="movieId != null">
+                AND c.movie_id = #{movieId}
+            </if>
+            <if test="userId != null">
+                AND c.user_id = #{userId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    c.content LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(c.user_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(c.movie_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'id'">c.id</when>
+            <otherwise>c.created_at</otherwise>
+        </choose>
+        <choose>
+            <when test="sortOrder == 'asc' or sortOrder == 'ASC'">ASC</when>
+            <otherwise>DESC</otherwise>
+        </choose>
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countAdminPage" resultType="int">
+        SELECT COUNT(*)
+        FROM `movie_comment` c
+        <where>
+            <if test="includeDeleted == null or includeDeleted == false">
+                c.deleted_at IS NULL
+            </if>
+            <if test="movieId != null">
+                AND c.movie_id = #{movieId}
+            </if>
+            <if test="userId != null">
+                AND c.user_id = #{userId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    c.content LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(c.user_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(c.movie_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+    </select>
 </mapper>

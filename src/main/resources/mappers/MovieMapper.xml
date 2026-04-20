@@ -254,4 +254,51 @@
           AND created_at &lt;= #{end}
     </select>
 
+    <select id="findAdminPage" resultMap="MovieResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `movie`
+        <where>
+            <if test="source != null and source != ''">
+                AND source = #{source}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    title LIKE CONCAT('%', #{keyword}, '%')
+                    OR overview LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'id'">id</when>
+            <when test="sortBy == 'releaseDate'">release_date</when>
+            <when test="sortBy == 'rating'">rating</when>
+            <otherwise>created_at</otherwise>
+        </choose>
+        <choose>
+            <when test="sortOrder == 'asc' or sortOrder == 'ASC'">ASC</when>
+            <otherwise>DESC</otherwise>
+        </choose>
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countAdminPage" resultType="int">
+        SELECT COUNT(*)
+        FROM `movie`
+        <where>
+            <if test="source != null and source != ''">
+                AND source = #{source}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    title LIKE CONCAT('%', #{keyword}, '%')
+                    OR overview LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+    </select>
+
 </mapper>

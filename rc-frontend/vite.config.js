@@ -17,5 +17,19 @@ export default defineConfig({
         changeOrigin: true
       }
     }
+  },
+  build: {
+    chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return
+          if (id.includes('element-plus')) return 'element-plus'
+          if (id.includes('@element-plus/icons-vue')) return 'element-icons'
+          if (id.includes('vue') || id.includes('pinia') || id.includes('vue-router')) return 'vue-core'
+          return 'vendor'
+        }
+      }
+    }
   }
 })

@@ -24,4 +24,23 @@ public interface CommentMapper {
 
     /** 管理员删除评论（软删，不校验归属） */
     int softDeleteByIdForAdmin(@Param("id") Long id, @Param("adminId") Integer adminId);
+
+    /** 管理端分页列表 */
+    List<Comment> findAdminPage(
+            @Param("offset") int offset,
+            @Param("size") int size,
+            @Param("keyword") String keyword,
+            @Param("movieId") Integer movieId,
+            @Param("userId") Integer userId,
+            @Param("sortBy") String sortBy,
+            @Param("sortOrder") String sortOrder,
+            @Param("includeDeleted") Boolean includeDeleted
+    );
+
+    int countAdminPage(
+            @Param("keyword") String keyword,
+            @Param("movieId") Integer movieId,
+            @Param("userId") Integer userId,
+            @Param("includeDeleted") Boolean includeDeleted
+    );
 }

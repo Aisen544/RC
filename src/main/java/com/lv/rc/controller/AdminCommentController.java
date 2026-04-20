@@ -2,18 +2,22 @@ package com.lv.rc.controller;
 
 import com.lv.rc.dto.Result;
 import com.lv.rc.entity.Comment;
+import com.lv.rc.mapper.CommentMapper;
 import com.lv.rc.security.jwt.JwtAuthUtils;
 import com.lv.rc.service.AdminAuditLogService;
 import com.lv.rc.service.CommentService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -28,7 +32,64 @@ public class AdminCommentController {
     private CommentService commentService;
 
     @Autowired
+    private CommentMapper commentMapper;
+
+    @Autowired
     private AdminAuditLogService adminAuditLogService;
+
+    /**
+     * 评论分页列表（管理端）
+     */
+    @GetMapping("/comments")
+    public Result<Map<String, Object>> listComments(
+            @RequestParam(defaultValue = "1") Integer page,
+            @RequestParam(defaultValue = "20") Integer size,
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) Integer movieId,
+            @RequestParam(required = false) Integer userId,
+            @RequestParam(defaultValue = "createdAt") String sortBy,
+            @RequestParam(defaultValue = "desc") String sortOrder,
+            @RequestParam(defaultValue = "false") Boolean includeDeleted
+    ) {
+        try {
+            Integer adminUserId = JwtAuthUtils.getCurrentUserId();
+            if (adminUserId == null) {
+                return Result.error("未登录");
+            }
+
+            int safePage = page == null || page < 1 ? 1 : page;
+            int safeSize = size == null || size < 1 ? 20 : size;
+            int offset = (safePage - 1) * safeSize;
+
+            List<Comment> items = commentMapper.findAdminPage(
+                    offset,
+                    safeSize,
+                    keyword,
+                    movieId,
+                    userId,
+                    sortBy,
+                    sortOrder,
+                    includeDeleted
+            );
+            int total = commentMapper.countAdminPage(keyword, movieId, userId, includeDeleted);
+
+            Map<String, Object> data = new HashMap<>();
+            data.put("items", items);
+            data.put("total", total);
+            data.put("page", safePage);
+            data.put("size", safeSize);
+            data.put("keyword", keyword);
+            data.put("movieId", movieId);
+            data.put("userId", userId);
+            data.put("sortBy", sortBy);
+            data.put("sortOrder", sortOrder);
+            data.put("includeDeleted", includeDeleted);
+            return Result.success(data);
+        } catch (Exception e) {
+            log.error("获取评论列表失败", e);
+            return Result.error("获取评论列表失败");
+        }
+    }
 
     @DeleteMapping("/comments/{id}")
     public Result<Boolean> deleteComment(@PathVariable Long id, HttpServletRequest request) {

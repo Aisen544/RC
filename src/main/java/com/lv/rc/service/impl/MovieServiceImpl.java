@@ -16,6 +16,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -78,13 +79,15 @@ public class MovieServiceImpl implements MovieService {
     @Transactional
     @CacheEvict(cacheNames = "similarityMatrix", cacheManager = "similarityMatrixCacheManager", allEntries = true)
     public Movie create(Movie movie) {
+        validateMovieCreate(movie);
         movieMapper.insert(movie);
-        return movie;
+        return movieMapper.findById(movie.getId());
     }
 
     @Override
     @Transactional
     public Movie update(Movie movie) {
+        validateMovieUpdate(movie);
         movieMapper.update(movie);
         return findById(movie.getId());
     }
@@ -335,6 +338,41 @@ public class MovieServiceImpl implements MovieService {
             movie.setDirectors(directorMap.getOrDefault(movie.getId(), Collections.emptyList()));
             movie.setActors(actorMap.getOrDefault(movie.getId(), Collections.emptyList()));
             movie.setGenres(genreMap.getOrDefault(movie.getId(), Collections.emptyList()));
+        }
+    }
+
+    private void validateMovieCreate(Movie m) {
+        if (m == null) {
+            throw new IllegalArgumentException("请求体不能为空");
+        }
+        if (m.getTitle() == null || m.getTitle().trim().isEmpty()) {
+            throw new IllegalArgumentException("标题不能为空");
+        }
+        validateMovieNumbers(m);
+    }
+
+    private void validateMovieUpdate(Movie m) {
+        if (m == null || m.getId() == null) {
+            throw new IllegalArgumentException("电影ID不能为空");
+        }
+        if (m.getTitle() != null && m.getTitle().trim().isEmpty()) {
+            throw new IllegalArgumentException("标题不能为空");
+        }
+        validateMovieNumbers(m);
+    }
+
+    private void validateMovieNumbers(Movie m) {
+        if (m.getRuntime() != null && m.getRuntime() < 0) {
+            throw new IllegalArgumentException("时长不能为负数");
+        }
+        if (m.getRatingCount() != null && m.getRatingCount() < 0) {
+            throw new IllegalArgumentException("评分人数不能为负数");
+        }
+        if (m.getRating() != null) {
+            if (m.getRating().compareTo(BigDecimal.ZERO) < 0
+                    || m.getRating().compareTo(new BigDecimal("10")) > 0) {
+                throw new IllegalArgumentException("平均评分需在 0～10 之间");
+            }
         }
     }
 }
