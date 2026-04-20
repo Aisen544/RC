@@ -44,6 +44,7 @@
           <el-menu-item index="/admin/comments">评论管理</el-menu-item>
           <el-menu-item index="/admin/ratings">评分管理</el-menu-item>
           <el-menu-item index="/admin/favorites">收藏管理</el-menu-item>
+          <el-menu-item index="/admin/audit-logs">审计日志</el-menu-item>
         </el-sub-menu>
       </el-menu>
     </el-aside>

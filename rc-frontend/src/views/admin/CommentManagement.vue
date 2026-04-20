@@ -22,21 +22,47 @@
         :controls="false"
         placeholder="用户ID"
       />
-      <el-select v-model="filters.sortBy" style="width: 130px" @change="onSearch">
-        <el-option label="创建时间" value="createdAt" />
-        <el-option label="ID" value="id" />
-      </el-select>
-      <el-select v-model="filters.sortOrder" style="width: 100px" @change="onSearch">
-        <el-option label="降序" value="desc" />
-        <el-option label="升序" value="asc" />
-      </el-select>
-      <el-checkbox v-model="filters.includeDeleted" @change="onIncludeDeletedChange">
-        包含已删除
-      </el-checkbox>
+      <el-button @click="advancedVisible = !advancedVisible">
+        {{ advancedVisible ? '收起高级筛选' : '高级筛选' }}
+      </el-button>
       <el-button type="primary" :loading="loading" @click="onSearch">查询</el-button>
       <el-button @click="onReset">重置</el-button>
       <el-button v-if="loadFailed" type="warning" @click="load">重试加载</el-button>
     </div>
+
+    <el-card v-show="advancedVisible" class="advanced-card" shadow="never">
+      <el-form :model="filters" label-width="96px" class="advanced-form">
+        <el-form-item label="排序字段">
+          <el-select v-model="filters.sortBy" style="width: 180px" @change="onSearch">
+            <el-option label="创建时间" value="createdAt" />
+            <el-option label="ID" value="id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="排序方式">
+          <el-segmented
+            v-model="filters.sortOrder"
+            :options="[
+              { label: '降序', value: 'desc' },
+              { label: '升序', value: 'asc' }
+            ]"
+            @change="onSearch"
+          />
+        </el-form-item>
+        <el-form-item label="数据范围">
+          <el-checkbox v-model="filters.includeDeleted" @change="onIncludeDeletedChange">
+            包含已删除
+          </el-checkbox>
+        </el-form-item>
+        <el-form-item label="每页条数">
+          <el-radio-group v-model="pagination.size" @change="onPageSizeChange">
+            <el-radio-button :label="10">10</el-radio-button>
+            <el-radio-button :label="20">20</el-radio-button>
+            <el-radio-button :label="50">50</el-radio-button>
+            <el-radio-button :label="100">100</el-radio-button>
+          </el-radio-group>
+        </el-form-item>
+      </el-form>
+    </el-card>
 
     <el-table v-loading="loading" :data="tableData" border stripe empty-text="暂无数据">
       <el-table-column prop="id" label="ID" width="88" />
@@ -99,7 +125,7 @@ import { ElMessageBox } from 'element-plus'
 import { adminApi } from '@/api/admin'
 import { useAdminPagedList } from '@/composables/useAdminPagedList'
 import { useAdminListState } from '@/composables/useAdminListState'
-import { buildAdminListParams } from '@/utils/adminListParams'
+import { buildAdminParamsBySchema } from '@/utils/adminListParams'
 import { formatAdminDateTime, isSoftDeleted } from '@/utils/adminFormat'
 
 const { loading, tableData, pagination, runFetch } = useAdminPagedList()
@@ -115,6 +141,7 @@ const filters = reactive({
 
 const actionLoadingId = ref(null)
 const loadFailed = ref(false)
+const advancedVisible = ref(false)
 const { state: listState, restore } = useAdminListState('admin:comments:list', {
   filters: {
     keyword: '',
@@ -131,17 +158,18 @@ const { state: listState, restore } = useAdminListState('admin:comments:list', {
 })
 
 function buildParams() {
-  return buildAdminListParams({
+  const filterSchema = [
+    { filterKey: 'keyword', paramKey: 'keyword' },
+    { filterKey: 'movieId', paramKey: 'movieId' },
+    { filterKey: 'userId', paramKey: 'userId' },
+    { filterKey: 'sortBy', paramKey: 'sortBy' },
+    { filterKey: 'sortOrder', paramKey: 'sortOrder' },
+    { filterKey: 'includeDeleted', paramKey: 'includeDeleted' }
+  ]
+  return buildAdminParamsBySchema({
     pagination,
     filters,
-    mapping: {
-      keyword: 'keyword',
-      movieId: 'movieId',
-      userId: 'userId',
-      sortBy: 'sortBy',
-      sortOrder: 'sortOrder',
-      includeDeleted: 'includeDeleted'
-    }
+    schema: filterSchema
   })
 }
 
@@ -247,6 +275,14 @@ watch(
 
 .toolbar-num {
   width: 120px;
+}
+
+.advanced-card {
+  margin-bottom: 16px;
+}
+
+.advanced-form :deep(.el-form-item) {
+  margin-bottom: 14px;
 }
 
 .pager {

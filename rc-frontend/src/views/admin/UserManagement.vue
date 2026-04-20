@@ -9,26 +9,49 @@
         @clear="onSearch"
         @keyup.enter="onSearch"
       />
-      <div class="toolbar-sort">
-        <span class="label">排序字段</span>
-        <el-select v-model="filters.sortBy" style="width: 140px" @change="onSearch">
-          <el-option label="创建时间" value="createdAt" />
-          <el-option label="用户名" value="username" />
-          <el-option label="邮箱" value="email" />
-          <el-option label="更新时间" value="updatedAt" />
-        </el-select>
-        <el-select v-model="filters.sortOrder" style="width: 100px" @change="onSearch">
-          <el-option label="降序" value="desc" />
-          <el-option label="升序" value="asc" />
-        </el-select>
-      </div>
-      <el-checkbox v-model="filters.includeDeleted" @change="onIncludeDeletedChange">
-        包含已删除
-      </el-checkbox>
+      <el-button @click="advancedVisible = !advancedVisible">
+        {{ advancedVisible ? '收起高级筛选' : '高级筛选' }}
+      </el-button>
       <el-button type="primary" :loading="loading" @click="onSearch">查询</el-button>
       <el-button @click="onReset">重置</el-button>
       <el-button v-if="loadFailed" type="warning" @click="load">重试加载</el-button>
     </div>
+
+    <el-card v-show="advancedVisible" class="advanced-card" shadow="never">
+      <el-form :model="filters" label-width="96px" class="advanced-form">
+        <el-form-item label="排序字段">
+          <el-select v-model="filters.sortBy" style="width: 180px" @change="onSearch">
+            <el-option label="创建时间" value="createdAt" />
+            <el-option label="用户名" value="username" />
+            <el-option label="邮箱" value="email" />
+            <el-option label="更新时间" value="updatedAt" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="排序方式">
+          <el-segmented
+            v-model="filters.sortOrder"
+            :options="[
+              { label: '降序', value: 'desc' },
+              { label: '升序', value: 'asc' }
+            ]"
+            @change="onSearch"
+          />
+        </el-form-item>
+        <el-form-item label="数据范围">
+          <el-checkbox v-model="filters.includeDeleted" @change="onIncludeDeletedChange">
+            包含已删除
+          </el-checkbox>
+        </el-form-item>
+        <el-form-item label="每页条数">
+          <el-radio-group v-model="pagination.size" @change="onPageSizeChange">
+            <el-radio-button :label="10">10</el-radio-button>
+            <el-radio-button :label="20">20</el-radio-button>
+            <el-radio-button :label="50">50</el-radio-button>
+            <el-radio-button :label="100">100</el-radio-button>
+          </el-radio-group>
+        </el-form-item>
+      </el-form>
+    </el-card>
 
     <el-table
       v-loading="loading"
@@ -163,12 +186,13 @@ import { ElMessageBox } from 'element-plus'
 import { adminApi } from '@/api/admin'
 import { useAdminPagedList } from '@/composables/useAdminPagedList'
 import { useAdminListState } from '@/composables/useAdminListState'
-import { buildAdminListParams } from '@/utils/adminListParams'
+import { buildAdminParamsBySchema } from '@/utils/adminListParams'
 import { formatAdminDateTime, isSoftDeleted } from '@/utils/adminFormat'
 
 const actionLoadingId = ref(null)
 const { loading, tableData, pagination, runFetch } = useAdminPagedList()
 const loadFailed = ref(false)
+const advancedVisible = ref(false)
 
 const filters = reactive({
   keyword: '',
@@ -224,15 +248,16 @@ const { state: listState, restore } = useAdminListState('admin:users:list', {
 })
 
 function buildParams() {
-  return buildAdminListParams({
+  const filterSchema = [
+    { filterKey: 'keyword', paramKey: 'keyword' },
+    { filterKey: 'sortBy', paramKey: 'sortBy' },
+    { filterKey: 'sortOrder', paramKey: 'sortOrder' },
+    { filterKey: 'includeDeleted', paramKey: 'includeDeleted' }
+  ]
+  return buildAdminParamsBySchema({
     pagination,
     filters,
-    mapping: {
-      keyword: 'keyword',
-      sortBy: 'sortBy',
-      sortOrder: 'sortOrder',
-      includeDeleted: 'includeDeleted'
-    }
+    schema: filterSchema
   })
 }
 
@@ -379,16 +404,12 @@ watch(
   max-width: 100%;
 }
 
-.toolbar-sort {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.advanced-card {
+  margin-bottom: 16px;
 }
 
-.toolbar-sort .label {
-  font-size: 14px;
-  color: #606266;
-  white-space: nowrap;
+.advanced-form :deep(.el-form-item) {
+  margin-bottom: 14px;
 }
 
 .pager {

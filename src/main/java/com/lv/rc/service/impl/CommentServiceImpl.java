@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -55,5 +56,15 @@ public class CommentServiceImpl implements CommentService {
     @Override
     public int countByMovieId(Integer movieId) {
         return commentMapper.countByMovieId(movieId);
+    }
+
+    @Override
+    public int count() {
+        return commentMapper.count();
+    }
+
+    @Override
+    public int countNewCommentsSince(LocalDateTime since) {
+        return commentMapper.countNewCommentsSince(since);
     }
 }

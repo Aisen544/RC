@@ -283,6 +283,8 @@
 - ✅ 管理员端前端 Sprint：鉴权闭环（`/api/admin/me` 校验 + 401 回跳登录）、`UserManagement` 通用化改造、`movies/users/comments` 筛选参数复用与状态持久化、关键页失败重试与交互统一
 - ✅ 管理员端性能预埋：`rc-frontend/vite.config.js` 增加 `manualChunks` 分包（`vue-core`/`element-plus`/`vendor`）与构建阈值配置，降低单包耦合风险
 - ✅ Sprint 3：管理端主题模式（`light/dark/system`，支持跟随系统）+ `MovieManagement` 高级筛选 UI（上映/评分/时长/海报）；筛选 schema 化与状态持久化复用能力完善
+- ✅ Sprint 3.1：`UserManagement`、`CommentManagement` 完成高级筛选折叠区与 schema 参数构建对齐（统一排序/范围/分页条数交互），构建验证通过
+- ✅ 管理端运营化：`/api/admin/dashboard/stats` 聚合统计、`/api/admin/audit-logs` 审计日志查询 + 管理端审计日志页面；Movie/User/Comment 管理查询补齐细粒度筛选 SQL
 
 ### 2026-01-16
 - ✅ 修改 MovieServiceImpl，移除模拟数据
@@ -309,6 +311,6 @@
 
 ---
 
-**文档版本**: v3.8  
-**最后更新**: 2026-04-17  
-**项目状态**: 管理员端 Sprint 3（暗色模式 + 电影页高级筛选 UI）已完成；其余增强项可继续按专题迭代
+**文档版本**: v4.0  
+**最后更新**: 2026-04-20  
+**项目状态**: 管理端运营化能力（聚合统计/审计日志/细粒度筛选）已完成；其余增强项可继续按专题迭代

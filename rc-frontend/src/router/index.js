@@ -135,6 +135,14 @@ const routes = [
         meta: {
           title: '收藏管理'
         }
+      },
+      {
+        path: 'audit-logs',
+        name: 'AdminAuditLogs',
+        component: () => import('@/views/admin/AuditLogManagement.vue'),
+        meta: {
+          title: '审计日志'
+        }
       }
     ]
   },

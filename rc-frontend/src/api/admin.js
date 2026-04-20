@@ -21,6 +21,14 @@ export const adminApi = {
     })
   },
 
+  /** GET /api/admin/dashboard/stats */
+  getDashboardStats() {
+    return request({
+      url: '/api/admin/dashboard/stats',
+      method: 'get'
+    })
+  },
+
   /**
    * 用户分页列表
    * @param {object} params page, size, keyword, sortBy, sortOrder, includeDeleted
@@ -146,6 +154,14 @@ export const adminApi = {
   // ----- Comment -----
   listComments(params) {
     return request({ url: '/api/admin/comments', method: 'get', params })
+  },
+
+  // ----- Audit Logs -----
+  listAuditLogs(params) {
+    return request({ url: '/api/admin/audit-logs', method: 'get', params })
+  },
+  getAuditLog(id) {
+    return request({ url: `/api/admin/audit-logs/${id}`, method: 'get' })
   },
   deleteComment(id) {
     return request({ url: `/api/admin/comments/${id}`, method: 'delete' })

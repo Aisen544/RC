@@ -4,6 +4,7 @@ import com.lv.rc.entity.Comment;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Mapper
@@ -19,6 +20,10 @@ public interface CommentMapper {
 
     int countByMovieId(@Param("movieId") Integer movieId);
 
+    int count();
+
+    int countNewCommentsSince(@Param("since") LocalDateTime since);
+
     /** 删除某用户某条评论（校验归属用） */
     int deleteByIdAndUserId(@Param("id") Long id, @Param("userId") Integer userId);
 
@@ -32,6 +37,8 @@ public interface CommentMapper {
             @Param("keyword") String keyword,
             @Param("movieId") Integer movieId,
             @Param("userId") Integer userId,
+            @Param("createdStart") LocalDateTime createdStart,
+            @Param("createdEnd") LocalDateTime createdEnd,
             @Param("sortBy") String sortBy,
             @Param("sortOrder") String sortOrder,
             @Param("includeDeleted") Boolean includeDeleted
@@ -41,6 +48,8 @@ public interface CommentMapper {
             @Param("keyword") String keyword,
             @Param("movieId") Integer movieId,
             @Param("userId") Integer userId,
+            @Param("createdStart") LocalDateTime createdStart,
+            @Param("createdEnd") LocalDateTime createdEnd,
             @Param("includeDeleted") Boolean includeDeleted
     );
 }

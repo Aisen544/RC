@@ -5,6 +5,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -156,12 +157,26 @@ public interface MovieMapper {
             @Param("size") int size,
             @Param("keyword") String keyword,
             @Param("source") String source,
+            @Param("releaseDateStart") LocalDate releaseDateStart,
+            @Param("releaseDateEnd") LocalDate releaseDateEnd,
+            @Param("ratingMin") Double ratingMin,
+            @Param("ratingMax") Double ratingMax,
+            @Param("runtimeMin") Integer runtimeMin,
+            @Param("runtimeMax") Integer runtimeMax,
+            @Param("hasPoster") Boolean hasPoster,
             @Param("sortBy") String sortBy,
             @Param("sortOrder") String sortOrder
     );
 
     int countAdminPage(
             @Param("keyword") String keyword,
-            @Param("source") String source
+            @Param("source") String source,
+            @Param("releaseDateStart") LocalDate releaseDateStart,
+            @Param("releaseDateEnd") LocalDate releaseDateEnd,
+            @Param("ratingMin") Double ratingMin,
+            @Param("ratingMax") Double ratingMax,
+            @Param("runtimeMin") Integer runtimeMin,
+            @Param("runtimeMax") Integer runtimeMax,
+            @Param("hasPoster") Boolean hasPoster
     );
 }

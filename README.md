@@ -208,8 +208,10 @@ mysql -u root -p123456 rc_movie < src/main/resources/db/add_directors_actors.sql
 - `GET /api/admin/users` - 用户分页（禁用/启用/重置密码等见控制器）
 - `GET/POST/PUT/DELETE /api/admin/genres|directors|actors|ratings|favorites` - 实体管理（软删）
 - `GET /api/admin/comments` - 评论分页列表；`DELETE /api/admin/comments/{id}` - 评论软删
-- `GET /api/admin/movies` - **影片管理端分页列表**（`keyword`、`source`、`sortBy`、`sortOrder`）
+- `GET /api/admin/movies` - **影片管理端分页列表**（支持 `keyword`、`source`、`releaseDateStart/end`、`ratingMin/max`、`runtimeMin/max`、`hasPoster`、`sortBy`、`sortOrder`）
 - `POST/PUT/DELETE /api/admin/movies` - **影片创建/更新/删除**（与前台 `/api/movies` 写接口二选一；前端管理页统一使用本组）
+- `GET /api/admin/dashboard/stats` - Dashboard 扩展统计（用户/影片/评论总量 + 近7天新增）
+- `GET /api/admin/audit-logs`、`GET /api/admin/audit-logs/{id}` - 管理员审计日志查询（分页/筛选/排序/详情）
 - `GET /api/admin/movies/new-count` - 新增影片数量统计；`POST /api/admin/crawler/trigger` 等运营接口见 `AdminController`
 
 ### 用户相关
@@ -324,9 +326,9 @@ MIT License
 
 ---
 
-**最后更新时间**：2026-04-17
-**项目版本**：v3.1
-**项目状态**：混合推荐与管理后台（含影片/评论等管理端页面）与当前源码对齐
+**最后更新时间**：2026-04-20
+**项目版本**：v3.2
+**项目状态**：管理端运营化能力已补齐（Dashboard 聚合统计、审计日志查询页、细粒度筛选 SQL），主链路与源码对齐
 
 ## 答辩演示建议路径
 

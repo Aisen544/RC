@@ -15,6 +15,7 @@ import java.time.LocalDateTime;
 public class AdminAuditLog {
     private Long id;
     private Integer adminUserId;
+    private String adminUsername;
     private String action;
     private String targetType;
     private Long targetId;

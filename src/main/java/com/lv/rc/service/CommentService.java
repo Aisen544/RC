@@ -2,6 +2,7 @@ package com.lv.rc.service;
 
 import com.lv.rc.entity.Comment;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface CommentService {
@@ -17,4 +18,8 @@ public interface CommentService {
     List<Comment> findByMovieId(Integer movieId);
 
     int countByMovieId(Integer movieId);
+
+    int count();
+
+    int countNewCommentsSince(LocalDateTime since);
 }

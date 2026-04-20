@@ -11,6 +11,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -39,7 +42,11 @@ public class AdminUserController {
             @RequestParam(required = false) String keyword,
             @RequestParam(defaultValue = "createdAt") String sortBy,
             @RequestParam(defaultValue = "desc") String sortOrder,
-            @RequestParam(defaultValue = "false") Boolean includeDeleted
+            @RequestParam(defaultValue = "false") Boolean includeDeleted,
+            @RequestParam(required = false) String role,
+            @RequestParam(required = false) Boolean isDisabled,
+            @RequestParam(required = false) String createdStart,
+            @RequestParam(required = false) String createdEnd
     ) {
         try {
             Integer adminUserId = JwtAuthUtils.getCurrentUserId();
@@ -50,15 +57,28 @@ public class AdminUserController {
             int safePage = page == null || page < 1 ? 1 : page;
             int safeSize = size == null || size < 1 ? 20 : size;
             int offset = (safePage - 1) * safeSize;
+            LocalDateTime safeCreatedStart = parseDateStart(createdStart);
+            LocalDateTime safeCreatedEnd = parseDateEnd(createdEnd);
             List<User> users = userMapper.findAdminPage(
                     offset,
                     safeSize,
                     keyword,
                     sortBy,
                     sortOrder,
-                    includeDeleted
+                    includeDeleted,
+                    role,
+                    isDisabled,
+                    safeCreatedStart,
+                    safeCreatedEnd
             );
-            int total = userMapper.countAdminPage(keyword, includeDeleted);
+            int total = userMapper.countAdminPage(
+                    keyword,
+                    includeDeleted,
+                    role,
+                    isDisabled,
+                    safeCreatedStart,
+                    safeCreatedEnd
+            );
             users.forEach(u -> u.setPassword(null));
 
             Map<String, Object> data = new HashMap<>();
@@ -70,6 +90,10 @@ public class AdminUserController {
             data.put("sortBy", sortBy);
             data.put("sortOrder", sortOrder);
             data.put("includeDeleted", includeDeleted);
+            data.put("role", role);
+            data.put("isDisabled", isDisabled);
+            data.put("createdStart", safeCreatedStart);
+            data.put("createdEnd", safeCreatedEnd);
             return Result.success(data);
         } catch (Exception e) {
             log.error("获取用户列表失败", e);
@@ -191,6 +215,24 @@ public class AdminUserController {
         } catch (Exception e) {
             log.error("重置密码失败", e);
             return Result.error("重置密码失败");
+        }
+    }
+
+    private static LocalDateTime parseDateStart(String value) {
+        if (value == null || value.isBlank()) return null;
+        try {
+            return LocalDate.parse(value.trim()).atStartOfDay();
+        } catch (Exception ignore) {
+            return null;
+        }
+    }
+
+    private static LocalDateTime parseDateEnd(String value) {
+        if (value == null || value.isBlank()) return null;
+        try {
+            return LocalDate.parse(value.trim()).atTime(LocalTime.of(23, 59, 59));
+        } catch (Exception ignore) {
+            return null;
         }
     }
 }

@@ -70,6 +70,19 @@
           AND deleted_at IS NULL
     </select>
 
+    <select id="count" resultType="int">
+        SELECT COUNT(*)
+        FROM `movie_comment`
+        WHERE deleted_at IS NULL
+    </select>
+
+    <select id="countNewCommentsSince" resultType="int">
+        SELECT COUNT(*)
+        FROM `movie_comment`
+        WHERE deleted_at IS NULL
+          AND created_at &gt;= #{since}
+    </select>
+
     <select id="findAdminPage" resultMap="CommentResultMap">
         SELECT c.id, c.user_id, c.movie_id, c.content, c.created_at, c.deleted_at, c.deleted_by,
                COALESCE(u.nickname, u.username) AS user_nickname
@@ -84,6 +97,12 @@
             </if>
             <if test="userId != null">
                 AND c.user_id = #{userId}
+            </if>
+            <if test="createdStart != null">
+                AND c.created_at &gt;= #{createdStart}
+            </if>
+            <if test="createdEnd != null">
+                AND c.created_at &lt;= #{createdEnd}
             </if>
             <if test="keyword != null and keyword != ''">
                 AND (
@@ -117,6 +136,12 @@
             </if>
             <if test="userId != null">
                 AND c.user_id = #{userId}
+            </if>
+            <if test="createdStart != null">
+                AND c.created_at &gt;= #{createdStart}
+            </if>
+            <if test="createdEnd != null">
+                AND c.created_at &lt;= #{createdEnd}
             </if>
             <if test="keyword != null and keyword != ''">
                 AND (

@@ -1,11 +1,14 @@
 package com.lv.rc.controller;
 
 import com.lv.rc.dto.Result;
+import com.lv.rc.entity.AdminAuditLog;
 import com.lv.rc.security.jwt.JwtAuthUtils;
 import com.lv.rc.service.AdminAuditLogService;
+import com.lv.rc.service.CommentService;
 import com.lv.rc.service.MovieService;
 import com.lv.rc.schedule.CrawlerScheduler;
 import com.lv.rc.service.MoviePosterEnrichService;
+import com.lv.rc.service.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +17,7 @@ import javax.servlet.http.HttpServletRequest;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -34,6 +38,12 @@ public class AdminController {
 
     @Autowired
     private MovieService movieService;
+
+    @Autowired
+    private UserService userService;
+
+    @Autowired
+    private CommentService commentService;
 
     @Autowired
     private AdminAuditLogService adminAuditLogService;
@@ -183,6 +193,145 @@ public class AdminController {
         } catch (Exception e) {
             log.error("新增影片数量统计失败", e);
             return Result.error("新增影片数量统计失败");
+        }
+    }
+
+    @GetMapping("/dashboard/stats")
+    public Result<Map<String, Object>> getDashboardStats(HttpServletRequest request) {
+        try {
+            Integer adminUserId = JwtAuthUtils.getCurrentUserId();
+            if (adminUserId == null) {
+                return Result.error("未登录");
+            }
+
+            LocalDateTime since = LocalDateTime.now().minusDays(7);
+            int totalUsers = userService.count();
+            int totalMovies = movieService.count();
+            int totalComments = commentService.count();
+            int newUsers7d = userService.countNewUsersSince(since);
+            int newMovies7d = movieService.countNewMoviesSince(since);
+            int newComments7d = commentService.countNewCommentsSince(since);
+
+            Map<String, Object> data = new HashMap<>();
+            data.put("totalUsers", totalUsers);
+            data.put("totalMovies", totalMovies);
+            data.put("totalComments", totalComments);
+            data.put("newUsers7d", newUsers7d);
+            data.put("newMovies7d", newMovies7d);
+            data.put("newComments7d", newComments7d);
+            data.put("since", since);
+
+            adminAuditLogService.log(
+                    adminUserId,
+                    "DASHBOARD_STATS",
+                    "SYSTEM",
+                    null,
+                    data,
+                    request.getRemoteAddr()
+            );
+            return Result.success(data);
+        } catch (Exception e) {
+            log.error("获取管理端统计失败", e);
+            return Result.error("获取管理端统计失败");
+        }
+    }
+
+    @GetMapping("/audit-logs")
+    public Result<Map<String, Object>> listAuditLogs(
+            @RequestParam(defaultValue = "1") Integer page,
+            @RequestParam(defaultValue = "20") Integer size,
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) Integer adminUserId,
+            @RequestParam(required = false) String action,
+            @RequestParam(required = false) String targetType,
+            @RequestParam(required = false) String startTime,
+            @RequestParam(required = false) String endTime,
+            @RequestParam(defaultValue = "createdAt") String sortBy,
+            @RequestParam(defaultValue = "desc") String sortOrder
+    ) {
+        try {
+            Integer currentAdmin = JwtAuthUtils.getCurrentUserId();
+            if (currentAdmin == null) {
+                return Result.error("未登录");
+            }
+
+            int safePage = page == null || page < 1 ? 1 : page;
+            int safeSize = size == null || size < 1 ? 20 : size;
+            LocalDateTime safeStart = parseDateStart(startTime);
+            LocalDateTime safeEnd = parseDateEnd(endTime);
+            List<AdminAuditLog> items = adminAuditLogService.findAdminPage(
+                    safePage,
+                    safeSize,
+                    keyword,
+                    adminUserId,
+                    action,
+                    targetType,
+                    safeStart,
+                    safeEnd,
+                    sortBy,
+                    sortOrder
+            );
+            int total = adminAuditLogService.countAdminPage(
+                    keyword,
+                    adminUserId,
+                    action,
+                    targetType,
+                    safeStart,
+                    safeEnd
+            );
+            Map<String, Object> data = new HashMap<>();
+            data.put("items", items);
+            data.put("total", total);
+            data.put("page", safePage);
+            data.put("size", safeSize);
+            data.put("keyword", keyword);
+            data.put("adminUserId", adminUserId);
+            data.put("action", action);
+            data.put("targetType", targetType);
+            data.put("startTime", safeStart);
+            data.put("endTime", safeEnd);
+            data.put("sortBy", sortBy);
+            data.put("sortOrder", sortOrder);
+            return Result.success(data);
+        } catch (Exception e) {
+            log.error("查询审计日志失败", e);
+            return Result.error("查询审计日志失败");
+        }
+    }
+
+    @GetMapping("/audit-logs/{id}")
+    public Result<AdminAuditLog> getAuditLog(@PathVariable Long id) {
+        try {
+            Integer currentAdmin = JwtAuthUtils.getCurrentUserId();
+            if (currentAdmin == null) {
+                return Result.error("未登录");
+            }
+            AdminAuditLog logEntity = adminAuditLogService.findById(id);
+            if (logEntity == null) {
+                return Result.error("审计日志不存在");
+            }
+            return Result.success(logEntity);
+        } catch (Exception e) {
+            log.error("获取审计日志详情失败", e);
+            return Result.error("获取审计日志详情失败");
+        }
+    }
+
+    private static LocalDateTime parseDateStart(String value) {
+        if (value == null || value.isBlank()) return null;
+        try {
+            return LocalDate.parse(value.trim()).atStartOfDay();
+        } catch (Exception ignore) {
+            return null;
+        }
+    }
+
+    private static LocalDateTime parseDateEnd(String value) {
+        if (value == null || value.isBlank()) return null;
+        try {
+            return LocalDate.parse(value.trim()).atTime(LocalTime.of(23, 59, 59));
+        } catch (Exception ignore) {
+            return null;
         }
     }
 }

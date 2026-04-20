@@ -3,12 +3,116 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.lv.rc.mapper.AdminAuditLogMapper">
 
+    <resultMap id="AuditLogResultMap" type="com.lv.rc.entity.AdminAuditLog">
+        <id property="id" column="id"/>
+        <result property="adminUserId" column="admin_user_id"/>
+        <result property="adminUsername" column="admin_username"/>
+        <result property="action" column="action"/>
+        <result property="targetType" column="target_type"/>
+        <result property="targetId" column="target_id"/>
+        <result property="metadata" column="metadata"/>
+        <result property="ip" column="ip"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
     <insert id="insert" parameterType="com.lv.rc.entity.AdminAuditLog" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO `admin_audit_log`
         (admin_user_id, action, target_type, target_id, metadata, ip, created_at)
         VALUES
         (#{adminUserId}, #{action}, #{targetType}, #{targetId}, #{metadata}, #{ip}, NOW())
     </insert>
+
+    <select id="findAdminPage" resultMap="AuditLogResultMap">
+        SELECT a.id, a.admin_user_id, a.action, a.target_type, a.target_id, a.metadata, a.ip, a.created_at,
+               u.username AS admin_username
+        FROM `admin_audit_log` a
+        LEFT JOIN `user` u ON a.admin_user_id = u.id
+        <where>
+            <if test="adminUserId != null">
+                AND a.admin_user_id = #{adminUserId}
+            </if>
+            <if test="action != null and action != ''">
+                AND a.action = #{action}
+            </if>
+            <if test="targetType != null and targetType != ''">
+                AND a.target_type = #{targetType}
+            </if>
+            <if test="startTime != null">
+                AND a.created_at &gt;= #{startTime}
+            </if>
+            <if test="endTime != null">
+                AND a.created_at &lt;= #{endTime}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    CAST(a.id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(a.admin_user_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                    OR a.action LIKE CONCAT('%', #{keyword}, '%')
+                    OR a.target_type LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(a.target_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                    OR a.ip LIKE CONCAT('%', #{keyword}, '%')
+                    OR a.metadata LIKE CONCAT('%', #{keyword}, '%')
+                    OR u.username LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'id'">a.id</when>
+            <when test="sortBy == 'adminUserId'">a.admin_user_id</when>
+            <when test="sortBy == 'action'">a.action</when>
+            <when test="sortBy == 'targetType'">a.target_type</when>
+            <otherwise>a.created_at</otherwise>
+        </choose>
+        <choose>
+            <when test="sortOrder == 'asc' or sortOrder == 'ASC'">ASC</when>
+            <otherwise>DESC</otherwise>
+        </choose>
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countAdminPage" resultType="int">
+        SELECT COUNT(*)
+        FROM `admin_audit_log` a
+        LEFT JOIN `user` u ON a.admin_user_id = u.id
+        <where>
+            <if test="adminUserId != null">
+                AND a.admin_user_id = #{adminUserId}
+            </if>
+            <if test="action != null and action != ''">
+                AND a.action = #{action}
+            </if>
+            <if test="targetType != null and targetType != ''">
+                AND a.target_type = #{targetType}
+            </if>
+            <if test="startTime != null">
+                AND a.created_at &gt;= #{startTime}
+            </if>
+            <if test="endTime != null">
+                AND a.created_at &lt;= #{endTime}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                    CAST(a.id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(a.admin_user_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                    OR a.action LIKE CONCAT('%', #{keyword}, '%')
+                    OR a.target_type LIKE CONCAT('%', #{keyword}, '%')
+                    OR CAST(a.target_id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+                    OR a.ip LIKE CONCAT('%', #{keyword}, '%')
+                    OR a.metadata LIKE CONCAT('%', #{keyword}, '%')
+                    OR u.username LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+    </select>
+
+    <select id="findById" resultMap="AuditLogResultMap">
+        SELECT a.id, a.admin_user_id, a.action, a.target_type, a.target_id, a.metadata, a.ip, a.created_at,
+               u.username AS admin_username
+        FROM `admin_audit_log` a
+        LEFT JOIN `user` u ON a.admin_user_id = u.id
+        WHERE a.id = #{id}
+    </select>
 
 </mapper>
 

@@ -9,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,6 +34,13 @@ public class AdminMovieController {
             @RequestParam(defaultValue = "20") Integer size,
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String source,
+            @RequestParam(required = false) String releaseDateStart,
+            @RequestParam(required = false) String releaseDateEnd,
+            @RequestParam(required = false) Double ratingMin,
+            @RequestParam(required = false) Double ratingMax,
+            @RequestParam(required = false) Integer runtimeMin,
+            @RequestParam(required = false) Integer runtimeMax,
+            @RequestParam(required = false) String hasPoster,
             @RequestParam(defaultValue = "createdAt") String sortBy,
             @RequestParam(defaultValue = "desc") String sortOrder
     ) {
@@ -45,16 +53,36 @@ public class AdminMovieController {
             int safePage = page == null || page < 1 ? 1 : page;
             int safeSize = size == null || size < 1 ? 20 : size;
             int offset = (safePage - 1) * safeSize;
+            LocalDate safeReleaseDateStart = parseDateOrNull(releaseDateStart);
+            LocalDate safeReleaseDateEnd = parseDateOrNull(releaseDateEnd);
+            Boolean safeHasPoster = parseBoolOrNull(hasPoster);
 
             List<Movie> items = movieMapper.findAdminPage(
                     offset,
                     safeSize,
                     keyword,
                     source,
+                    safeReleaseDateStart,
+                    safeReleaseDateEnd,
+                    ratingMin,
+                    ratingMax,
+                    runtimeMin,
+                    runtimeMax,
+                    safeHasPoster,
                     sortBy,
                     sortOrder
             );
-            int total = movieMapper.countAdminPage(keyword, source);
+            int total = movieMapper.countAdminPage(
+                    keyword,
+                    source,
+                    safeReleaseDateStart,
+                    safeReleaseDateEnd,
+                    ratingMin,
+                    ratingMax,
+                    runtimeMin,
+                    runtimeMax,
+                    safeHasPoster
+            );
 
             Map<String, Object> data = new HashMap<>();
             data.put("items", items);
@@ -63,6 +91,13 @@ public class AdminMovieController {
             data.put("size", safeSize);
             data.put("keyword", keyword);
             data.put("source", source);
+            data.put("releaseDateStart", safeReleaseDateStart);
+            data.put("releaseDateEnd", safeReleaseDateEnd);
+            data.put("ratingMin", ratingMin);
+            data.put("ratingMax", ratingMax);
+            data.put("runtimeMin", runtimeMin);
+            data.put("runtimeMax", runtimeMax);
+            data.put("hasPoster", safeHasPoster);
             data.put("sortBy", sortBy);
             data.put("sortOrder", sortOrder);
             return Result.success(data);
@@ -123,5 +158,22 @@ public class AdminMovieController {
             log.error("删除电影失败", e);
             return Result.error("删除失败");
         }
+    }
+
+    private static LocalDate parseDateOrNull(String value) {
+        if (value == null || value.isBlank()) return null;
+        try {
+            return LocalDate.parse(value.trim());
+        } catch (Exception ignore) {
+            return null;
+        }
+    }
+
+    private static Boolean parseBoolOrNull(String value) {
+        if (value == null || value.isBlank()) return null;
+        String v = value.trim().toLowerCase();
+        if ("true".equals(v) || "1".equals(v)) return true;
+        if ("false".equals(v) || "0".equals(v)) return false;
+        return null;
     }
 }

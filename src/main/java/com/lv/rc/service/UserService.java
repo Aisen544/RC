@@ -2,6 +2,7 @@ package com.lv.rc.service;
 
 import com.lv.rc.entity.User;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -53,6 +54,11 @@ public interface UserService {
      * 统计用户总数
      */
     int count();
+
+    /**
+     * 统计指定时间后新增用户数（按 user.created_at）
+     */
+    int countNewUsersSince(LocalDateTime since);
 
     /**
      * 检查用户名是否存在

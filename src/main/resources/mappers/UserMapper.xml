@@ -126,6 +126,18 @@
                     OR email LIKE CONCAT('%', #{keyword}, '%')
                 )
             </if>
+            <if test="role != null and role != ''">
+                AND role = #{role}
+            </if>
+            <if test="isDisabled != null">
+                AND is_disabled = #{isDisabled}
+            </if>
+            <if test="createdStart != null">
+                AND created_at &gt;= #{createdStart}
+            </if>
+            <if test="createdEnd != null">
+                AND created_at &lt;= #{createdEnd}
+            </if>
         </where>
         ORDER BY
         <choose>
@@ -155,7 +167,26 @@
                     OR email LIKE CONCAT('%', #{keyword}, '%')
                 )
             </if>
+            <if test="role != null and role != ''">
+                AND role = #{role}
+            </if>
+            <if test="isDisabled != null">
+                AND is_disabled = #{isDisabled}
+            </if>
+            <if test="createdStart != null">
+                AND created_at &gt;= #{createdStart}
+            </if>
+            <if test="createdEnd != null">
+                AND created_at &lt;= #{createdEnd}
+            </if>
         </where>
+    </select>
+
+    <select id="countNewUsersSince" resultType="int">
+        SELECT COUNT(*)
+        FROM `user`
+        WHERE deleted_at IS NULL
+          AND created_at &gt;= #{since}
     </select>
 
 </mapper>

@@ -4,6 +4,7 @@ import com.lv.rc.entity.User;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -61,7 +62,11 @@ public interface UserMapper {
             @Param("keyword") String keyword,
             @Param("sortBy") String sortBy,
             @Param("sortOrder") String sortOrder,
-            @Param("includeDeleted") Boolean includeDeleted
+            @Param("includeDeleted") Boolean includeDeleted,
+            @Param("role") String role,
+            @Param("isDisabled") Boolean isDisabled,
+            @Param("createdStart") LocalDateTime createdStart,
+            @Param("createdEnd") LocalDateTime createdEnd
     );
 
     /**
@@ -69,11 +74,20 @@ public interface UserMapper {
      */
     int countAdminPage(
             @Param("keyword") String keyword,
-            @Param("includeDeleted") Boolean includeDeleted
+            @Param("includeDeleted") Boolean includeDeleted,
+            @Param("role") String role,
+            @Param("isDisabled") Boolean isDisabled,
+            @Param("createdStart") LocalDateTime createdStart,
+            @Param("createdEnd") LocalDateTime createdEnd
     );
 
     /**
      * 统计用户总数
      */
     int count();
+
+    /**
+     * 统计指定时间后新增用户数（按 user.created_at）
+     */
+    int countNewUsersSince(@Param("since") LocalDateTime since);
 }

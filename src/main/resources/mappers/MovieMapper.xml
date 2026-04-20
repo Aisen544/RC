@@ -269,6 +269,34 @@
                     OR CAST(id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
                 )
             </if>
+            <if test="releaseDateStart != null">
+                AND release_date &gt;= #{releaseDateStart}
+            </if>
+            <if test="releaseDateEnd != null">
+                AND release_date &lt;= #{releaseDateEnd}
+            </if>
+            <if test="ratingMin != null">
+                AND rating &gt;= #{ratingMin}
+            </if>
+            <if test="ratingMax != null">
+                AND rating &lt;= #{ratingMax}
+            </if>
+            <if test="runtimeMin != null">
+                AND runtime &gt;= #{runtimeMin}
+            </if>
+            <if test="runtimeMax != null">
+                AND runtime &lt;= #{runtimeMax}
+            </if>
+            <if test="hasPoster != null">
+                <choose>
+                    <when test="hasPoster">
+                        AND poster_url IS NOT NULL AND poster_url != ''
+                    </when>
+                    <otherwise>
+                        AND (poster_url IS NULL OR poster_url = '')
+                    </otherwise>
+                </choose>
+            </if>
         </where>
         ORDER BY
         <choose>
@@ -297,6 +325,34 @@
                     OR overview LIKE CONCAT('%', #{keyword}, '%')
                     OR CAST(id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
                 )
+            </if>
+            <if test="releaseDateStart != null">
+                AND release_date &gt;= #{releaseDateStart}
+            </if>
+            <if test="releaseDateEnd != null">
+                AND release_date &lt;= #{releaseDateEnd}
+            </if>
+            <if test="ratingMin != null">
+                AND rating &gt;= #{ratingMin}
+            </if>
+            <if test="ratingMax != null">
+                AND rating &lt;= #{ratingMax}
+            </if>
+            <if test="runtimeMin != null">
+                AND runtime &gt;= #{runtimeMin}
+            </if>
+            <if test="runtimeMax != null">
+                AND runtime &lt;= #{runtimeMax}
+            </if>
+            <if test="hasPoster != null">
+                <choose>
+                    <when test="hasPoster">
+                        AND poster_url IS NOT NULL AND poster_url != ''
+                    </when>
+                    <otherwise>
+                        AND (poster_url IS NULL OR poster_url = '')
+                    </otherwise>
+                </choose>
             </if>
         </where>
     </select>

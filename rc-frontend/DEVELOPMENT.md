@@ -137,6 +137,8 @@ src/
 - 列表统一：`UserManagement.vue` 已迁移到 `useAdminPagedList` + `adminFormat`；`movies/users/comments` 复用 `adminListParams` 与 `useAdminListState`（筛选/分页状态持久化、失败重试）
 - 性能预埋：`vite.config.js` 增加 `manualChunks`（`vue-core` / `element-plus` / `vendor`）与 `chunkSizeWarningLimit`，减少单包耦合
 - Sprint 3：管理端支持主题模式 `light/dark/system`（跟随系统+手动切换）；电影管理页新增高级筛选（上映区间、评分区间、时长区间、海报条件）并保持状态恢复
+- Sprint 3.1：`UserManagement`、`CommentManagement` 同步接入“高级筛选折叠区 + schema 参数构建 + 状态恢复”，与电影管理页保持一致的交互模型
+- Sprint 4（运营化）：`Dashboard.vue` 接入 `/api/admin/dashboard/stats`；新增 `AuditLogManagement.vue` + 路由 `/admin/audit-logs`；`admin.js` 新增审计日志查询接口
 
 ### 4. UI/UX 设计 ✅
 - 现代化界面设计
@@ -241,6 +243,6 @@ npm run preview
 
 ---
 
-**文档版本**: v1.6  
-**更新时间**: 2026-04-17  
-**说明**: 已同步 Sprint 3（管理端暗色模式 + 电影页高级筛选 UI）并完成构建验证。
+**文档版本**: v1.8  
+**更新时间**: 2026-04-20  
+**说明**: 已同步管理端运营化能力（Dashboard 聚合统计 + 审计日志页 + 后端细粒度筛选）并完成构建验证。
