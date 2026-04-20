@@ -29,11 +29,68 @@
         <el-option label="降序" value="desc" />
         <el-option label="升序" value="asc" />
       </el-select>
+      <el-button @click="advancedVisible = !advancedVisible">
+        {{ advancedVisible ? '收起高级筛选' : '高级筛选' }}
+      </el-button>
       <el-button type="primary" :loading="loading" @click="onSearch">查询</el-button>
       <el-button @click="onReset">重置</el-button>
       <el-button v-if="loadFailed" type="warning" @click="load">重试加载</el-button>
       <el-button type="success" @click="openCreate">新建影片</el-button>
     </div>
+
+    <el-card v-show="advancedVisible" class="advanced-card" shadow="never">
+      <el-form :model="filters" label-width="96px" class="advanced-form">
+        <el-form-item label="上映区间">
+          <el-date-picker
+            v-model="filters.releaseDateRange"
+            type="daterange"
+            value-format="YYYY-MM-DD"
+            range-separator="至"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+            unlink-panels
+            clearable
+          />
+        </el-form-item>
+        <el-form-item label="评分区间">
+          <el-slider
+            v-model="filters.ratingRange"
+            range
+            :min="0"
+            :max="10"
+            :step="0.5"
+            show-input
+            :show-input-controls="false"
+          />
+        </el-form-item>
+        <el-form-item label="时长区间">
+          <el-slider
+            v-model="filters.runtimeRange"
+            range
+            :min="0"
+            :max="300"
+            :step="5"
+            show-input
+            :show-input-controls="false"
+          />
+        </el-form-item>
+        <el-form-item label="海报">
+          <el-select v-model="filters.hasPoster" style="width: 180px" clearable>
+            <el-option label="全部" value="" />
+            <el-option label="有海报" value="true" />
+            <el-option label="无海报" value="false" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="每页条数">
+          <el-radio-group v-model="pagination.size" @change="onPageSizeChange">
+            <el-radio-button :label="10">10</el-radio-button>
+            <el-radio-button :label="20">20</el-radio-button>
+            <el-radio-button :label="50">50</el-radio-button>
+            <el-radio-button :label="100">100</el-radio-button>
+          </el-radio-group>
+        </el-form-item>
+      </el-form>
+    </el-card>
 
     <el-table v-loading="loading" :data="tableData" border stripe empty-text="暂无数据">
       <el-table-column prop="id" label="ID" width="80" />
@@ -157,7 +214,7 @@ import { ElMessageBox } from 'element-plus'
 import { adminApi } from '@/api/admin'
 import { useAdminPagedList } from '@/composables/useAdminPagedList'
 import { useAdminListState } from '@/composables/useAdminListState'
-import { buildAdminListParams } from '@/utils/adminListParams'
+import { buildAdminParamsBySchema } from '@/utils/adminListParams'
 import { formatAdminDateTime } from '@/utils/adminFormat'
 
 const { loading, tableData, pagination, runFetch } = useAdminPagedList()
@@ -166,9 +223,14 @@ const filters = reactive({
   keyword: '',
   source: '',
   sortBy: 'createdAt',
-  sortOrder: 'desc'
+  sortOrder: 'desc',
+  releaseDateRange: [],
+  ratingRange: [0, 10],
+  runtimeRange: [0, 300],
+  hasPoster: ''
 })
 const loadFailed = ref(false)
+const advancedVisible = ref(false)
 
 const dialogVisible = ref(false)
 const editingId = ref(null)
@@ -194,7 +256,11 @@ const { state: listState, restore } = useAdminListState('admin:movies:list', {
     keyword: '',
     source: '',
     sortBy: 'createdAt',
-    sortOrder: 'desc'
+    sortOrder: 'desc',
+    releaseDateRange: [],
+    ratingRange: [0, 10],
+    runtimeRange: [0, 300],
+    hasPoster: ''
   },
   pagination: {
     page: 1,
@@ -209,15 +275,48 @@ function formatDate(val) {
 }
 
 function buildListParams() {
-  return buildAdminListParams({
+  const schema = [
+    { filterKey: 'keyword', paramKey: 'keyword' },
+    { filterKey: 'source', paramKey: 'source' },
+    { filterKey: 'sortBy', paramKey: 'sortBy' },
+    { filterKey: 'sortOrder', paramKey: 'sortOrder' },
+    {
+      filterKey: 'releaseDateRange',
+      paramKey: 'releaseDateStart',
+      transform: (range) => (Array.isArray(range) && range[0] ? range[0] : null)
+    },
+    {
+      filterKey: 'releaseDateRange',
+      paramKey: 'releaseDateEnd',
+      transform: (range) => (Array.isArray(range) && range[1] ? range[1] : null)
+    },
+    {
+      filterKey: 'ratingRange',
+      paramKey: 'ratingMin',
+      transform: (range) => (Array.isArray(range) ? range[0] : null)
+    },
+    {
+      filterKey: 'ratingRange',
+      paramKey: 'ratingMax',
+      transform: (range) => (Array.isArray(range) ? range[1] : null)
+    },
+    {
+      filterKey: 'runtimeRange',
+      paramKey: 'runtimeMin',
+      transform: (range) => (Array.isArray(range) ? range[0] : null)
+    },
+    {
+      filterKey: 'runtimeRange',
+      paramKey: 'runtimeMax',
+      transform: (range) => (Array.isArray(range) ? range[1] : null)
+    },
+    { filterKey: 'hasPoster', paramKey: 'hasPoster' }
+  ]
+
+  return buildAdminParamsBySchema({
     pagination,
     filters,
-    mapping: {
-      keyword: 'keyword',
-      source: 'source',
-      sortBy: 'sortBy',
-      sortOrder: 'sortOrder'
-    }
+    schema
   })
 }
 
@@ -245,6 +344,10 @@ function onReset() {
   filters.source = ''
   filters.sortBy = 'createdAt'
   filters.sortOrder = 'desc'
+  filters.releaseDateRange = []
+  filters.ratingRange = [0, 10]
+  filters.runtimeRange = [0, 300]
+  filters.hasPoster = ''
   pagination.page = 1
   pagination.size = 20
   load()
@@ -370,6 +473,18 @@ watch(
 
 .toolbar-source {
   width: 140px;
+}
+
+.advanced-card {
+  margin-bottom: 16px;
+}
+
+.advanced-form :deep(.el-form-item) {
+  margin-bottom: 14px;
+}
+
+.advanced-form :deep(.el-slider) {
+  max-width: 560px;
 }
 
 .pager {

@@ -282,6 +282,7 @@
 - ✅ 交付：`docs/SMOKE_TESTS.md`、`docs/SYSTEM_TEST_REPORT.md`；`NewMovieRecommendation` 新片与历史偏好融合；爬虫 `Requester` 429/代理；路由 `restoreUser`；M9/M10 里程碑勾选
 - ✅ 管理员端前端 Sprint：鉴权闭环（`/api/admin/me` 校验 + 401 回跳登录）、`UserManagement` 通用化改造、`movies/users/comments` 筛选参数复用与状态持久化、关键页失败重试与交互统一
 - ✅ 管理员端性能预埋：`rc-frontend/vite.config.js` 增加 `manualChunks` 分包（`vue-core`/`element-plus`/`vendor`）与构建阈值配置，降低单包耦合风险
+- ✅ Sprint 3：管理端主题模式（`light/dark/system`，支持跟随系统）+ `MovieManagement` 高级筛选 UI（上映/评分/时长/海报）；筛选 schema 化与状态持久化复用能力完善
 
 ### 2026-01-16
 - ✅ 修改 MovieServiceImpl，移除模拟数据
@@ -308,6 +309,6 @@
 
 ---
 
-**文档版本**: v3.7  
+**文档版本**: v3.8  
 **最后更新**: 2026-04-17  
-**项目状态**: 管理员端前端稳态优化（鉴权闭环/通用化/状态恢复）完成；暗色模式与进一步性能深化仍为可选迭代
+**项目状态**: 管理员端 Sprint 3（暗色模式 + 电影页高级筛选 UI）已完成；其余增强项可继续按专题迭代

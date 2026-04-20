@@ -1,7 +1,25 @@
+:root {
+  --app-body-bg: #f5f7fa;
+  --admin-header-bg: #ffffff;
+  --admin-main-bg: #f5f7fa;
+  --admin-header-text: #303133;
+  --admin-user-text: #606266;
+  --admin-border: #ebeef5;
+}
+
+:root.admin-theme-active.admin-theme-dark {
+  --app-body-bg: #0f172a;
+  --admin-header-bg: #111827;
+  --admin-main-bg: #0b1220;
+  --admin-header-text: #e5e7eb;
+  --admin-user-text: #cbd5e1;
+  --admin-border: #334155;
+}
+
 /* 全局样式 */
 body {
   margin: 0;
   padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background: #f5f7fa;
+  background: var(--app-body-bg);
 }

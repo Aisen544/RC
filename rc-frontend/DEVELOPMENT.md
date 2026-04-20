@@ -136,6 +136,7 @@ src/
 - 会话校验：`adminStore.ensureValidSession()` + `/api/admin/me`；`/api/admin/**` 返回 401 时自动清理 `adminToken` 并回跳登录
 - 列表统一：`UserManagement.vue` 已迁移到 `useAdminPagedList` + `adminFormat`；`movies/users/comments` 复用 `adminListParams` 与 `useAdminListState`（筛选/分页状态持久化、失败重试）
 - 性能预埋：`vite.config.js` 增加 `manualChunks`（`vue-core` / `element-plus` / `vendor`）与 `chunkSizeWarningLimit`，减少单包耦合
+- Sprint 3：管理端支持主题模式 `light/dark/system`（跟随系统+手动切换）；电影管理页新增高级筛选（上映区间、评分区间、时长区间、海报条件）并保持状态恢复
 
 ### 4. UI/UX 设计 ✅
 - 现代化界面设计
@@ -240,6 +241,6 @@ npm run preview
 
 ---
 
-**文档版本**: v1.5  
+**文档版本**: v1.6  
 **更新时间**: 2026-04-17  
-**说明**: 已同步管理后台稳态优化（鉴权闭环、通用分页格式化、列表状态持久化与重试）并与根目录计划文档对齐。
+**说明**: 已同步 Sprint 3（管理端暗色模式 + 电影页高级筛选 UI）并完成构建验证。

@@ -3,19 +3,30 @@ import { adminApi } from '@/api/admin'
 
 const STORAGE_TOKEN = 'adminToken'
 const STORAGE_USER = 'adminUserInfo'
+const STORAGE_THEME = 'adminThemeMode'
+const THEME_OPTIONS = ['light', 'dark', 'system']
 
 export const useAdminStore = defineStore('admin', {
   state: () => ({
     adminInfo: null,
     token: null,
-    isAdminLoggedIn: false
+    isAdminLoggedIn: false,
+    themeMode: 'system',
+    systemPrefersDark: false,
+    mediaQuery: null,
+    mediaQueryHandler: null
   }),
 
   getters: {
     adminId: (state) => state.adminInfo?.id,
     adminUsername: (state) => state.adminInfo?.username,
     adminNickname: (state) =>
-      state.adminInfo?.nickname || state.adminInfo?.username
+      state.adminInfo?.nickname || state.adminInfo?.username,
+    effectiveTheme: (state) => {
+      if (state.themeMode === 'dark') return 'dark'
+      if (state.themeMode === 'light') return 'light'
+      return state.systemPrefersDark ? 'dark' : 'light'
+    }
   },
 
   actions: {
@@ -49,6 +60,69 @@ export const useAdminStore = defineStore('admin', {
       this.isAdminLoggedIn = false
       localStorage.removeItem(STORAGE_TOKEN)
       localStorage.removeItem(STORAGE_USER)
+    },
+
+    restoreThemeMode() {
+      const saved = localStorage.getItem(STORAGE_THEME)
+      if (saved && THEME_OPTIONS.includes(saved)) {
+        this.themeMode = saved
+      } else {
+        this.themeMode = 'system'
+      }
+    },
+
+    setThemeMode(mode) {
+      const safeMode = THEME_OPTIONS.includes(mode) ? mode : 'system'
+      this.themeMode = safeMode
+      localStorage.setItem(STORAGE_THEME, safeMode)
+      this.applyAdminThemeToDom()
+    },
+
+    bindSystemThemeListener() {
+      if (typeof window === 'undefined') return
+      if (!window.matchMedia) return
+      if (this.mediaQuery && this.mediaQueryHandler) return
+
+      const media = window.matchMedia('(prefers-color-scheme: dark)')
+      this.mediaQuery = media
+      this.systemPrefersDark = media.matches
+      this.mediaQueryHandler = (ev) => {
+        this.systemPrefersDark = ev.matches
+        if (this.themeMode === 'system') {
+          this.applyAdminThemeToDom()
+        }
+      }
+      media.addEventListener('change', this.mediaQueryHandler)
+    },
+
+    unbindSystemThemeListener() {
+      if (!this.mediaQuery || !this.mediaQueryHandler) return
+      this.mediaQuery.removeEventListener('change', this.mediaQueryHandler)
+      this.mediaQuery = null
+      this.mediaQueryHandler = null
+    },
+
+    initTheme() {
+      this.restoreThemeMode()
+      this.bindSystemThemeListener()
+      this.applyAdminThemeToDom()
+    },
+
+    applyAdminThemeToDom() {
+      if (typeof document === 'undefined') return
+      const root = document.documentElement
+      root.classList.add('admin-theme-active')
+      root.classList.remove('admin-theme-light', 'admin-theme-dark')
+      const dark = this.effectiveTheme === 'dark'
+      root.classList.add(dark ? 'admin-theme-dark' : 'admin-theme-light')
+      // Element Plus 暗色变量跟随 `dark` class
+      root.classList.toggle('dark', dark)
+    },
+
+    clearAdminThemeFromDom() {
+      if (typeof document === 'undefined') return
+      const root = document.documentElement
+      root.classList.remove('admin-theme-active', 'admin-theme-light', 'admin-theme-dark', 'dark')
     },
 
     async login(credentials) {

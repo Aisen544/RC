@@ -54,6 +54,16 @@
           <span class="breadcrumb">{{ pageTitle }}</span>
         </div>
         <div class="header-right">
+          <el-select
+            v-model="themeMode"
+            class="theme-select"
+            size="small"
+            @change="onThemeChange"
+          >
+            <el-option label="浅色" value="light" />
+            <el-option label="深色" value="dark" />
+            <el-option label="跟随系统" value="system" />
+          </el-select>
           <span class="user-label">{{ adminStore.adminNickname }}</span>
           <el-button type="primary" link @click="onLogout">退出</el-button>
         </div>
@@ -70,7 +80,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import {
@@ -88,6 +98,23 @@ const adminStore = useAdminStore()
 const activeMenu = computed(() => route.path)
 
 const pageTitle = computed(() => route.meta.title || '管理后台')
+const themeMode = computed({
+  get: () => adminStore.themeMode,
+  set: (val) => adminStore.setThemeMode(val)
+})
+
+function onThemeChange(mode) {
+  adminStore.setThemeMode(mode)
+}
+
+onMounted(() => {
+  adminStore.initTheme()
+})
+
+onBeforeUnmount(() => {
+  adminStore.clearAdminThemeFromDom()
+  adminStore.unbindSystemThemeListener()
+})
 
 async function onLogout() {
   try {
@@ -138,15 +165,15 @@ async function onLogout() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #fff;
-  border-bottom: 1px solid #ebeef5;
+  background: var(--admin-header-bg);
+  border-bottom: 1px solid var(--admin-border);
   padding: 0 20px;
 }
 
 .breadcrumb {
   font-size: 16px;
   font-weight: 500;
-  color: #303133;
+  color: var(--admin-header-text);
 }
 
 .header-right {
@@ -155,13 +182,17 @@ async function onLogout() {
   gap: 12px;
 }
 
+.theme-select {
+  width: 120px;
+}
+
 .user-label {
-  color: #606266;
+  color: var(--admin-user-text);
   font-size: 14px;
 }
 
 .admin-main {
-  background: #f5f7fa;
+  background: var(--admin-main-bg);
   padding: 20px;
 }
 
