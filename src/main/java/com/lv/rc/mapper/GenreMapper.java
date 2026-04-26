@@ -57,6 +57,11 @@ public interface GenreMapper {
      */
     int batchInsertMovieGenre(@Param("movieId") Integer movieId, @Param("genreIds") List<Integer> genreIds);
 
+    /**
+     * 删除电影的类型关联
+     */
+    int deleteMovieGenreByMovieId(@Param("movieId") Integer movieId);
+
     List<Genre> findAdminPage(
             @Param("offset") Integer offset,
             @Param("size") Integer size,

@@ -285,6 +285,7 @@
 - ✅ Sprint 3：管理端主题模式（`light/dark/system`，支持跟随系统）+ `MovieManagement` 高级筛选 UI（上映/评分/时长/海报）；筛选 schema 化与状态持久化复用能力完善
 - ✅ Sprint 3.1：`UserManagement`、`CommentManagement` 完成高级筛选折叠区与 schema 参数构建对齐（统一排序/范围/分页条数交互），构建验证通过
 - ✅ 管理端运营化：`/api/admin/dashboard/stats` 聚合统计、`/api/admin/audit-logs` 审计日志查询 + 管理端审计日志页面；Movie/User/Comment 管理查询补齐细粒度筛选 SQL
+- ✅ 管理端影片导入：新增 Excel 模板下载与导入接口（支持 `-` 空值占位、`title+releaseDate` 幂等 upsert、演员/导演/类型关系重建、导入后触发 Neo4j 全量同步）
 
 ### 2026-01-16
 - ✅ 修改 MovieServiceImpl，移除模拟数据
@@ -311,6 +312,6 @@
 
 ---
 
-**文档版本**: v4.0  
+**文档版本**: v4.1  
 **最后更新**: 2026-04-20  
-**项目状态**: 管理端运营化能力（聚合统计/审计日志/细粒度筛选）已完成；其余增强项可继续按专题迭代
+**项目状态**: 管理端运营化 + 影片导入能力（模板下载/Excel导入/图谱同步）已落地；其余增强项可继续按专题迭代

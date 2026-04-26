@@ -139,6 +139,7 @@ src/
 - Sprint 3：管理端支持主题模式 `light/dark/system`（跟随系统+手动切换）；电影管理页新增高级筛选（上映区间、评分区间、时长区间、海报条件）并保持状态恢复
 - Sprint 3.1：`UserManagement`、`CommentManagement` 同步接入“高级筛选折叠区 + schema 参数构建 + 状态恢复”，与电影管理页保持一致的交互模型
 - Sprint 4（运营化）：`Dashboard.vue` 接入 `/api/admin/dashboard/stats`；新增 `AuditLogManagement.vue` + 路由 `/admin/audit-logs`；`admin.js` 新增审计日志查询接口
+- Sprint 5（数据导入）：后端新增 `/api/admin/movies/import-template` 与 `/api/admin/movies/import-excel`，支持单 sheet Excel 导入、`-` 空值占位、演员/导演/类型自动补齐与导入后 Neo4j 全量同步
 
 ### 4. UI/UX 设计 ✅
 - 现代化界面设计
@@ -243,6 +244,6 @@ npm run preview
 
 ---
 
-**文档版本**: v1.8  
+**文档版本**: v1.9  
 **更新时间**: 2026-04-20  
-**说明**: 已同步管理端运营化能力（Dashboard 聚合统计 + 审计日志页 + 后端细粒度筛选）并完成构建验证。
+**说明**: 已同步影片 Excel 导入能力（模板下载 + 可空列占位 + 知识图谱同步）并完成后端编译验证。

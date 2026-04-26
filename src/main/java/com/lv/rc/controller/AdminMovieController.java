@@ -4,11 +4,18 @@ import com.lv.rc.dto.Result;
 import com.lv.rc.entity.Movie;
 import com.lv.rc.mapper.MovieMapper;
 import com.lv.rc.security.jwt.JwtAuthUtils;
+import com.lv.rc.service.AdminAuditLogService;
+import com.lv.rc.service.MovieExcelImportService;
 import com.lv.rc.service.MovieService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
@@ -27,6 +34,12 @@ public class AdminMovieController {
 
     @Autowired
     private MovieService movieService;
+
+    @Autowired
+    private MovieExcelImportService movieExcelImportService;
+
+    @Autowired
+    private AdminAuditLogService adminAuditLogService;
 
     @GetMapping("/movies")
     public Result<Map<String, Object>> list(
@@ -157,6 +170,61 @@ public class AdminMovieController {
         } catch (Exception e) {
             log.error("删除电影失败", e);
             return Result.error("删除失败");
+        }
+    }
+
+    @GetMapping("/movies/import-template")
+    public ResponseEntity<byte[]> downloadImportTemplate() {
+        Integer adminUserId = JwtAuthUtils.getCurrentUserId();
+        if (adminUserId == null) {
+            return ResponseEntity.status(401).build();
+        }
+        byte[] body = movieExcelImportService.buildTemplate();
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=movie-import-template.xlsx")
+                .body(body);
+    }
+
+    @PostMapping("/movies/import-excel")
+    public Result<MovieExcelImportService.ImportResult> importMoviesExcel(
+            @RequestParam("file") MultipartFile file,
+            HttpServletRequest request
+    ) {
+        try {
+            Integer adminUserId = JwtAuthUtils.getCurrentUserId();
+            if (adminUserId == null) {
+                return Result.error("未登录");
+            }
+            if (file == null || file.isEmpty()) {
+                return Result.error("请上传 Excel 文件");
+            }
+            String fileName = file.getOriginalFilename() == null ? "" : file.getOriginalFilename().toLowerCase();
+            if (!fileName.endsWith(".xlsx")) {
+                return Result.error("仅支持 .xlsx 格式");
+            }
+
+            MovieExcelImportService.ImportResult data = movieExcelImportService.importExcel(file.getInputStream());
+
+            Map<String, Object> meta = new HashMap<>();
+            meta.put("fileName", file.getOriginalFilename());
+            meta.put("totalRows", data.getTotalRows());
+            meta.put("insertedCount", data.getInsertedCount());
+            meta.put("updatedCount", data.getUpdatedCount());
+            meta.put("failedCount", data.getFailedCount());
+            meta.put("neo4jSyncStatus", data.getNeo4jSyncStatus());
+            adminAuditLogService.log(
+                    adminUserId,
+                    "IMPORT_MOVIE_EXCEL",
+                    "MOVIE",
+                    null,
+                    meta,
+                    request.getRemoteAddr()
+            );
+            return Result.success(data, "导入完成");
+        } catch (Exception e) {
+            log.error("Excel 导入电影失败", e);
+            return Result.error("导入失败: " + e.getMessage());
         }
     }
 

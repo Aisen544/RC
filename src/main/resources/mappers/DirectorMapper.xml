@@ -113,6 +113,11 @@
         </foreach>
     </insert>
 
+    <delete id="deleteMovieDirectorByMovieId">
+        DELETE FROM `movie_director`
+        WHERE movie_id = #{movieId}
+    </delete>
+
     <select id="findAdminPage" resultMap="DirectorResultMap">
         SELECT
         <include refid="Base_Column_List"/>

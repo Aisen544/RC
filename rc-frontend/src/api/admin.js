@@ -179,5 +179,24 @@ export const adminApi = {
   },
   deleteMovie(id) {
     return request({ url: `/api/admin/movies/${id}`, method: 'delete' })
+  },
+  downloadMovieImportTemplate() {
+    return request({
+      url: '/api/admin/movies/import-template',
+      method: 'get',
+      responseType: 'blob'
+    })
+  },
+  importMoviesExcel(file) {
+    const formData = new FormData()
+    formData.append('file', file)
+    return request({
+      url: '/api/admin/movies/import-excel',
+      method: 'post',
+      data: formData,
+      headers: {
+        'Content-Type': 'multipart/form-data'
+      }
+    })
   }
 }

@@ -57,6 +57,11 @@ public interface ActorMapper {
      */
     int batchInsertMovieActor(@Param("movieId") Integer movieId, @Param("actorIds") List<Integer> actorIds);
 
+    /**
+     * 删除电影的演员关联
+     */
+    int deleteMovieActorByMovieId(@Param("movieId") Integer movieId);
+
     List<Actor> findAdminPage(
             @Param("offset") Integer offset,
             @Param("size") Integer size,

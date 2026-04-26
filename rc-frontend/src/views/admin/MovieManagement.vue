@@ -35,7 +35,16 @@
       <el-button type="primary" :loading="loading" @click="onSearch">查询</el-button>
       <el-button @click="onReset">重置</el-button>
       <el-button v-if="loadFailed" type="warning" @click="load">重试加载</el-button>
+      <el-button :loading="templateLoading" @click="onDownloadTemplate">下载导入模板</el-button>
+      <el-button :loading="importing" @click="onPickImportFile">导入Excel</el-button>
       <el-button type="success" @click="openCreate">新建影片</el-button>
+      <input
+        ref="importInputRef"
+        class="hidden-import-input"
+        type="file"
+        accept=".xlsx"
+        @change="onImportFileChange"
+      />
     </div>
 
     <el-card v-show="advancedVisible" class="advanced-card" shadow="never">
@@ -210,7 +219,7 @@
 
 <script setup>
 import { reactive, ref, onMounted, watch } from 'vue'
-import { ElMessageBox } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { adminApi } from '@/api/admin'
 import { useAdminPagedList } from '@/composables/useAdminPagedList'
 import { useAdminListState } from '@/composables/useAdminListState'
@@ -231,6 +240,9 @@ const filters = reactive({
 })
 const loadFailed = ref(false)
 const advancedVisible = ref(false)
+const templateLoading = ref(false)
+const importing = ref(false)
+const importInputRef = ref(null)
 
 const dialogVisible = ref(false)
 const editingId = ref(null)
@@ -427,6 +439,56 @@ async function onDelete(row) {
   }
 }
 
+async function onDownloadTemplate() {
+  templateLoading.value = true
+  try {
+    const blobData = await adminApi.downloadMovieImportTemplate()
+    const blob = blobData instanceof Blob ? blobData : new Blob([blobData])
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'movie-import-template.xlsx'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    window.URL.revokeObjectURL(url)
+  } finally {
+    templateLoading.value = false
+  }
+}
+
+function onPickImportFile() {
+  importInputRef.value?.click()
+}
+
+async function onImportFileChange(event) {
+  const target = event.target
+  const file = target?.files?.[0]
+  if (!file) return
+  const lowerName = file.name.toLowerCase()
+  if (!lowerName.endsWith('.xlsx')) {
+    ElMessage.warning('仅支持 .xlsx 文件')
+    target.value = ''
+    return
+  }
+
+  importing.value = true
+  try {
+    const res = await adminApi.importMoviesExcel(file)
+    const failedCount = res.failedCount || 0
+    const insertedCount = res.insertedCount || 0
+    const updatedCount = res.updatedCount || 0
+    const neo4jStatus = res.neo4jSyncStatus || 'UNKNOWN'
+    ElMessage.success(
+      `导入完成：新增 ${insertedCount}，更新 ${updatedCount}，失败 ${failedCount}，图谱同步 ${neo4jStatus}`
+    )
+    await load()
+  } finally {
+    importing.value = false
+    target.value = ''
+  }
+}
+
 onMounted(() => {
   restore()
   Object.assign(filters, listState.filters)
@@ -491,5 +553,9 @@ watch(
   margin-top: 16px;
   display: flex;
   justify-content: flex-end;
+}
+
+.hidden-import-input {
+  display: none;
 }
 </style>

@@ -56,6 +56,15 @@
         LIMIT 50
     </select>
 
+    <select id="findByTitleAndReleaseDate" resultMap="MovieResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM `movie`
+        WHERE title = #{title}
+          AND release_date = #{releaseDate}
+        LIMIT 1
+    </select>
+
     <!-- 插入电影 -->
     <insert id="insert" parameterType="com.lv.rc.entity.Movie" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO `movie`

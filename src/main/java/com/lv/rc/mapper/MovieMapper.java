@@ -30,6 +30,11 @@ public interface MovieMapper {
     List<Movie> findByTitleLike(@Param("title") String title);
 
     /**
+     * 根据标题和上映日期查询电影（导入幂等键）
+     */
+    Movie findByTitleAndReleaseDate(@Param("title") String title, @Param("releaseDate") LocalDate releaseDate);
+
+    /**
      * 插入电影
      */
     int insert(Movie movie);

@@ -210,6 +210,8 @@ mysql -u root -p123456 rc_movie < src/main/resources/db/add_directors_actors.sql
 - `GET /api/admin/comments` - 评论分页列表；`DELETE /api/admin/comments/{id}` - 评论软删
 - `GET /api/admin/movies` - **影片管理端分页列表**（支持 `keyword`、`source`、`releaseDateStart/end`、`ratingMin/max`、`runtimeMin/max`、`hasPoster`、`sortBy`、`sortOrder`）
 - `POST/PUT/DELETE /api/admin/movies` - **影片创建/更新/删除**（与前台 `/api/movies` 写接口二选一；前端管理页统一使用本组）
+- `GET /api/admin/movies/import-template` - 下载影片 Excel 导入模板（`movies` sheet，支持 `-` 作为空值占位）
+- `POST /api/admin/movies/import-excel` - 导入影片 Excel（幂等 upsert：`title + releaseDate`；可补齐演员/导演/类型与关系，导入后触发 Neo4j 全量同步）
 - `GET /api/admin/dashboard/stats` - Dashboard 扩展统计（用户/影片/评论总量 + 近7天新增）
 - `GET /api/admin/audit-logs`、`GET /api/admin/audit-logs/{id}` - 管理员审计日志查询（分页/筛选/排序/详情）
 - `GET /api/admin/movies/new-count` - 新增影片数量统计；`POST /api/admin/crawler/trigger` 等运营接口见 `AdminController`
